@@ -5,6 +5,7 @@ other terminal prices below the trigger. The limit over the number of dates
 holds for every finite terminal law. No random numbers are used.
 """
 
+import math
 from typing import NamedTuple
 
 from scipy import integrate
@@ -198,3 +199,50 @@ def limit_error(law: records.Law, dates: int) -> float:
 
     scale: float = law.leverage * (law.leverage - 1.0)
     return scale * (law.barrier - law.start) / dates
+
+
+def touch_tail(law: records.Law, level: float) -> tuple[float, float]:
+    """Returns the largest touch probability and the last price it uses."""
+    alive: float = 0.0
+    moment: float = 0.0
+    for price, mass in zip(law.prices[::-1], law.masses[::-1], strict=True):
+        if price < level:
+            share: float = (moment - level * alive) / (level - price)
+            if share <= mass:
+                return alive + share, price
+        alive += mass
+        moment += price * mass
+
+    return 1.0, law.prices[0]
+
+
+def date_density(law: records.Law, level: float) -> float:
+    """Returns the square root whose integral sets the optimal levels."""
+    tail, price = touch_tail(law, level)
+    scale: float = law.leverage * (law.leverage - 1.0)
+    weight: float = 1.0 / level**2 + (1.0 - 1.0 / level) / (level - price)
+    return math.sqrt(scale * tail * weight)
+
+
+def limit_constant(law: records.Law) -> float:
+    """Returns the limit of the number of dates times the gap to the limit."""
+    if law.prices[-1] <= law.barrier:
+        raise ValueError("The largest price must exceed the barrier.")
+
+    points: list[float] = []
+    alive: float = 0.0
+    moment: float = 0.0
+    for price, mass in zip(law.prices[::-1], law.masses[::-1], strict=True):
+        alive += mass
+        moment += price * mass
+        if law.start < moment / alive < law.barrier:
+            points.append(moment / alive)
+
+    root, _ = integrate.quad(
+        lambda level: date_density(law, level),
+        law.start,
+        law.barrier,
+        points=points or None,
+        epsabs=1e-12,
+    )
+    return 0.5 * root**2
