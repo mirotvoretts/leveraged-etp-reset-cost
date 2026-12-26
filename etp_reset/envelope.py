@@ -246,3 +246,38 @@ def limit_constant(law: records.Law) -> float:
         epsabs=1e-12,
     )
     return 0.5 * root**2
+
+
+def continuous_tail(law: records.Law, level: float, quote: float) -> float:
+    """Bounds a touch at a lower level for continuous paths and a quote."""
+    if not law.start < level <= law.barrier:
+        raise ValueError("Use a level above the start up to the barrier.")
+
+    best: float = touch_tail(law, level)[0]
+    # The bound is monotone between atoms, so atoms and zero suffice.
+    for strike in (0.0, *law.prices):
+        if strike < level:
+            excess: float = sum(
+                mass * max(price - strike, 0.0)
+                for price, mass in zip(law.prices, law.masses, strict=True)
+                if price < law.barrier
+            )
+            value: float = excess + (law.barrier - strike) * quote
+            best = min(best, value / (level - strike))
+
+    return best
+
+
+def continuous_upper(law: records.Law, quote: float) -> float:
+    """Bounds the cost for continuous paths under continuous observation."""
+    scale: float = law.leverage * (law.leverage - 1.0)
+
+    def missing(level: float) -> float:
+        gap: float = touch_tail(law, level)[0]
+        gap -= continuous_tail(law, level, quote)
+        return scale * (1.0 - 1.0 / level) * gap
+
+    loss, _ = integrate.quad(
+        missing, law.start, law.barrier, limit=400, epsabs=1e-10
+    )
+    return limit_upper(law) - loss
