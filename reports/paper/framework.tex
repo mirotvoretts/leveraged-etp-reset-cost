@@ -1,0 +1,208 @@
+\section{Mathematical framework and formal proofs}\label{sec:model}
+
+\subsection{The comparison at the end of the window}
+Set the clock to zero when the normalised index first touches $b$ from
+below. Write $S_0=b$, $L<0$, $K=L(L-1)$ and $d=1-1/L$. Assume
+$1<b<d$, so that an immediate reset preserves positive capital.
+We condition on this start throughout. There is no overshoot. We first
+use the algebraic payoff~\eqref{eq:payoff}, without fees, further
+resets or a floor. A reference selected in hindsight specifies a
+contractual payoff. It need not describe a feasible trade at that level.
+
+Let $S$ have positive continuous paths on $[0,h]$ and let $Z=S_h$.
+Every grid $D$ contains both endpoints. Let $M_D=\max_{t\in D}S_t$
+for a finite grid or the entire interval. Define the cost per unit
+invested before the trigger by
+\begin{equation}\label{eq:cost}
+ D_h(D)=V(b,Z)-V(M_D,Z),\qquad C(D)=\E[D_h(D)].
+\end{equation}
+For expectations assume $\E[\max_{t\le h}S_t]<\infty$.
+
+\begin{theorem}[Ordering on each path]\label{th:order}
+For two grids $D_1\subseteq D_2$ with maxima $m_1,m_2$,
+\begin{equation}\label{eq:identity}
+ D_h(D_2)-D_h(D_1)
+ =K(m_2-m_1)\left(1-\frac{Z}{m_1m_2}\right).
+\end{equation}
+The difference lies between $K(1-1/b)(m_2-m_1)$ and $K(m_2-m_1)$.
+The same bounds apply to $D_h(D_2)$ with $m_1=b$. In particular,
+the cost is positive exactly when $m_2>b$.
+\end{theorem}
+\begin{proof}
+Expand $V(x,z)=(1-L)^2+L^2z-K(x+z/x)$. Subtraction gives
+\eqref{eq:identity}. Since $0<Z\le m_2$ and $m_1\ge b>1$,
+$Z/(m_1m_2)\le1/b$. This argument also applies with the immediate
+reference $b$ in place of $m_1$, even if $Z>b$.
+\end{proof}
+
+For nested grids whose mesh tends to zero, continuity gives convergence
+of the maxima. The bounds and dominated convergence give convergence
+of mean costs. The ordering requires the right horizon. For example,
+take $L=-3$, $b=1.2$ and a window peak of $1.25$. A later close of
+$1.52$ exceeds $b\cdot1.25=1.50$. Then $V(b,1.52)=0.08$ and
+$V(1.25,1.52)=0.088$. Both are positive and the ordering reverses.
+A later price cannot be substituted for $Z$ in the inequality.
+
+\subsection{The effect of a floor}
+Consider the stylised terminal floor $V_+(x,z)=\max(V(x,z),0)$.
+Let $C_+(D)$ use this replacement in both terms of~\eqref{eq:cost}.
+This convention does not model liquidation on a first passage.
+\begin{proposition}\label{prop:floor}
+The pathwise ordering survives the terminal floor and
+\[
+ 0\le C(D)-C_+(D)\le K\,\E[(M_D-d)_+].
+\]
+\end{proposition}
+\begin{proof}
+The positive-part map is increasing and contracts distances. Thus the
+reduction on each path is between zero and $(-V(M_D,Z))_+$. At the
+peak the first factor of~\eqref{eq:payoff} equals $L(M_D-d)$ and the
+second lies in $[1,1-L]$. Multiplying gives the bound.
+\end{proof}
+
+\clearpage
+\subsection{A continuous benchmark}
+Assume $S_t=b\exp(\sigma W_t-\sigma^2t/2)$, where $W$ is standard
+Brownian motion in the post-trigger clock. For a diffusion with these
+coefficients before the trigger this restart follows from the strong
+Markov property. Put $v=\sigma\sqrt h$, with $\sigma,h>0$. Write
+$\Phi$ and $\phi$ for the standard normal distribution function and
+density. Set $M=M_{[0,h]}$ and $C_\infty=C([0,h])$.
+
+\begin{theorem}[Continuous observation]\label{th:gbm}
+Define $g(v)=(2+v^2/2)\Phi(v/2)+v\phi(v/2)$. Then
+\begin{align}
+ C_\infty
+ &=K\left\{(b-1)[g(v)-1]+v^2/2\right\},\label{eq:continuous}\\
+ &=K\left\{(b-1)\sqrt{2/\pi}\,v+(b+1)v^2/4+O(v^3)\right\}
+ \quad (v\downarrow0).\label{eq:small}
+\end{align}
+\end{theorem}
+\begin{proof}
+For any reference maximum $M$, expanding the payoff and using
+$\E[Z]=b$ gives
+\begin{equation}\label{eq:moments}
+ C=K\{b(\E[M/b]-1)+\E[Z/M]-1\}.
+\end{equation}
+Write $X_t=\log(S_t/b)$ and $A=\max_{t\le h}X_t$.
+The process $X_h-X_{h-t}$ has the same law as $X_t$ by stationarity
+and independence of increments. Thus $\log(Z/M)$ has the law of
+$-B$, where $B=-\min_{t\le h}X_t$.
+
+For $a\ge0$ put $p(a)=\Phi(-a/v-v/2)$ and $q(a)=\Phi(-a/v+v/2)$.
+The reflection principle with drift yields
+\[
+ \Pr(A>a)=p(a)+e^{-a}q(a),\qquad
+ \Pr(B>a)=q(a)+e^a p(a).
+\]
+Indeed, in variance time $v^2$ the drift is $\mu=-1/2$. For paths
+ending below $a$ after crossing it, reflect the driftless endpoint
+$x$ to $2a-x$ and weight by $\exp(\mu x-\mu^2 v^2/2)$.
+Integration over $x<a$ gives $e^{2\mu a}\Phi(-a/v-\mu v)$.
+Adding the terminal upper tail gives the first identity. Replacing
+$\mu$ by $-\mu$ gives the second.
+
+For clarity let $u=v/2$. Integrating the two tails gives
+\begin{align*}
+ \E[e^A]-1
+ &=\int_0^\infty (e^a p(a)+q(a))\,da\\
+ &=[2\Phi(u)-1]+[v\phi(u)+vu\Phi(u)],\\
+ 1-\E[e^{-B}]
+ &=\int_0^\infty (e^{-a}q(a)+p(a))\,da\\
+ &=[2\Phi(u)-1]+[v\phi(u)-vu\Phi(-u)].
+\end{align*}
+For the exponential terms integrate by parts and use
+$e^a\phi(a/v+u)=\phi(a/v-u)$. The other two integrals follow
+from the antiderivative $x\Phi(x)+\phi(x)$ of $\Phi(x)$.
+Consequently $\E[M/b]=g(v)$ and $\E[Z/M]=2+v^2/2-g(v)$.
+Substitute in~\eqref{eq:moments} and expand $\Phi$ and $\phi$ at zero.
+\end{proof}
+
+The leading term scales with the square root of the observation
+window. The coefficient uses capital before the trigger. Reporting the
+cost per unit of surviving capital instead would divide it by
+$1+L(b-1)$, which equals $0.4$ in the oil example.
+
+\clearpage
+\subsection{Equal observation intervals}
+Take $D_n=\{jh/n:0\le j\le n\}$ and write $C_n=C(D_n)$.
+Here $n$ counts intervals, so even $n=1$ includes two endpoints.
+The following calculation uses the classical identity of
+\citet{spitzer1956}. Related recursions for option pricing appear
+in \citet{petrella2004}.
+
+\begin{proposition}[Finite grid]\label{prop:grid}
+Set $G_0=H_0=1$, $a_k=2\Phi(v\sqrt{k/n}/2)$ and, for $1\le j\le n$,
+\[
+ G_j=\frac1j\sum_{k=1}^j a_k G_{j-k},\qquad
+ H_j=\frac1j\sum_{k=1}^j (2-a_k) H_{j-k}.
+\]
+Then $C_n=K\{b(G_n-1)+H_n-1\}$.
+\end{proposition}
+\begin{proof}
+Fix the step $h/n$ and extend the sampled log process to a random walk
+$Y_j=X_{jh/n}$. Its increments are independent and identically
+distributed. Let $G_j$ and $H_j$ denote the expectations of the
+exponentials of its maximum and minimum through step $j$, including
+zero. Spitzer's identity, applied coefficient by coefficient, gives
+\[
+ \sum_{j\ge0}G_j z^j=
+ \exp\left(\sum_{k\ge1}\frac{z^k}{k}
+             \E[\exp(\max(Y_k,0))]\right).
+\]
+All required moments exist. For $s=v\sqrt{k/n}$ the variable $Y_k$
+is normal with mean $-s^2/2$ and variance $s^2$. Both
+$\Pr(Y_k\le0)$ and $\E[e^{Y_k}\mathbf{1}_{Y_k>0}]$ equal $\Phi(s/2)$
+by completing the square. Their sum gives $a_k$. For the minimum,
+apply the identity to the negative walk with the opposite exponent.
+Its coefficient is $2-a_k$ since $\E[e^{Y_k}]=1$.
+Logarithmic differentiation gives the two recursions. Reversing the
+increments on this grid identifies $\E[Z/M_{D_n}]$ with $H_n$.
+Equation~\eqref{eq:moments} finishes the proof.
+\end{proof}
+
+\begin{corollary}[Fraction captured in a short window]\label{cor:ratio}
+For fixed $n$, $b>1$ and $L<0$ as above,
+\[
+ \lim_{v\downarrow0}\frac{C_n}{C_\infty}
+ =r_n=\frac{1}{2\sqrt n}\sum_{k=1}^{n}k^{-1/2}.
+\]
+\end{corollary}
+\begin{proof}
+At $v=0$ both generating functions equal $(1-z)^{-1}$ and
+$a'_k(0)=\sqrt{k/n}/\sqrt{2\pi}$. Differentiating the first series
+in $v$ and extracting the coefficient of $z^n$ gives
+$G'_n(0)=\sum_{k=1}^n k^{-1/2}/\sqrt{2\pi n}$.
+The minimum gives $H'_n(0)=-G'_n(0)$. Divide the resulting linear
+term in $C_n$ by that in~\eqref{eq:small}.
+\end{proof}
+
+For $n=1$ the endpoints capture half the leading cost.
+For $n=15$ the limit is about $0.828$. This fraction is independent
+of the leverage and trigger at leading order only. It describes a
+fixed number of intervals as volatility or horizon shrinks. It is
+distinct from a limit as sampling becomes arbitrarily frequent.
+
+\begin{table}[htbp]
+\caption{Conditional cost at the end of a 15-minute window}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Grid & Exact (pp) & Simulation (pp) & Std.\ error (pp) & Exact share (\%)\\
+\midrule
+15 minutes & 1.8541 & 1.8473 & 0.0056 & 46.87\\
+5 minutes & 2.5088 & 2.5065 & 0.0058 & 63.42\\
+1 minute & 3.2173 & 3.2127 & 0.0059 & 81.33\\
+Continuous & 3.9558 & 3.9504 & 0.0060 & 100.00\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}
+\footnotesize
+All rows use $L=-3$, $b=1.20$ and $\sigma=0.005$ per square root
+minute. The share divides the exact cost by the continuous value.
+The 240,000 paths share minute endpoints. Conditional Brownian bridge
+maxima supply continuous observations. The standard errors describe
+simulation noise only. The volatility is illustrative.
+\end{minipage}
+\end{table}

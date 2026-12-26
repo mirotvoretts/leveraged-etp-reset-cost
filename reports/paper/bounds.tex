@@ -1,0 +1,299 @@
+\section{What does a wipeout probability identify?}\label{sec:bounds}
+
+\subsection{Information and payoff}
+Consider a fixed set of dates after the trigger. There are $k\ge1$
+interior observations and one final observation. We now allow any
+discrete martingale $(S_i)_{i=0}^{k+1}$ starting at $S_0=b$ with
+$Z=S_{k+1}\in\{\ell,u\}$, where
+\[
+ 0<\ell<b<d<u,\qquad 1<b,\qquad d=1-1/L,\qquad L<0 .
+\]
+Here $M=\max_{0\le i\le k+1}S_i$. A holder receives $V_+(M,Z)$
+as in Proposition~\ref{prop:floor}. The second factor in
+\eqref{eq:payoff} is at least one, so this claim pays zero precisely
+when $M\ge d$. We fix $w=\Pr(M\ge d)$ under the same martingale
+measure as the terminal probabilities. A one-touch claim paying one
+at the end on this event would have value $w$ at zero interest.
+This input is hypothetical. The two disclosures do not estimate it.
+
+The problem relates to bounds on the expected maximum of a bounded
+martingale \citep{hill1983} and to the possible joint laws of a
+martingale and its maximum \citep{rogers1993}. In a different setting
+\citet{tsuzuki2014} bounds one continuous-monitoring touch price given
+another. Here we retain a finite observation budget, one calibrated
+touch probability and a nonlinear payoff on paths ending at the low
+state. No transition law is given.
+
+Define
+\[
+ B=b-\ell,\quad p=\frac{B}{u-\ell},\quad q=\frac{B}{d-\ell},
+ \quad A=pV_+(b,u),\qquad R=V(b,\ell).
+\]
+The martingale property fixes $\Pr(Z=u)=p$. On $Z=u$ the peak rule
+pays zero. On $Z=\ell$ the cost depends on the observed peak through
+\[
+ f(x)=K(x-b)\left(1-\frac{\ell}{bx}\right),\quad b\le x\le d,
+ \qquad f(x)=R\quad (x>d).
+\]
+Indeed $f(b)=0$, $f(d)=R$, and $f'(x)=K(1-\ell/x^2)>0$
+in the interior. Our target is therefore
+\begin{equation}\label{eq:objective}
+ C_+=\E[V_+(b,Z)-V_+(M,Z)]=A+\E[f(M)\mathbf{1}_{\{Z=\ell\}}].
+\end{equation}
+
+\subsection{Two deterministic maximisations}
+Put $x_0=b$ and let $b\le x_1\le\cdots\le x_k\le d$. Write
+\[
+ J(x)=\sum_{i=1}^{k}
+ [f(x_i)-f(x_{i-1})]\,a(x_i),
+ \qquad a(s)=\frac{1}{s-\ell}-\frac{1}{u-\ell}.
+\]
+Let $U_k$ be the maximum of $J$ on this compact simplex, and $H_k$
+its maximum subject to $x_k=d$. In particular $U_k\ge H_k$.
+The closed endpoint $d$ is deliberate even when modelling paths
+that approach the barrier without touching it. The next theorem
+explains why this relaxation gives a sharp supremum.
+
+\clearpage
+\begin{theorem}[Finite monitoring with a fixed touch probability]\label{th:sharp}
+The feasible probabilities are exactly $p\le w\le q$. For
+$t=(w-p)/(q-p)$ the sharp lower and upper values of~\eqref{eq:objective} are
+\begin{align}
+ \min C_+ &= A+(w-p)R,\label{eq:min}\\
+ \sup C_+ &= A+B\{(1-t)U_k+tH_k\}.\label{eq:max}
+\end{align}
+The minimum is attained. The supremum is attained if and only if
+$t=1$ or some maximiser for $U_k$ ends strictly below $d$.
+\end{theorem}
+
+\begin{proof}
+\emph{Feasibility and the lower bound.}
+Every $S_i=\E[Z\mid\mathcal F_i]$ lies in $[\ell,u]$. Every upper
+terminal path hits $d$ or higher. Stopping $S-\ell$ at the first
+such observation or maturity gives $p\le w\le q$.
+On a mass $w-p$ of lower terminal paths the loss is $R$. Elsewhere
+on that branch it is nonnegative. For $w=p$ keep $S=b$ until
+maturity and then split to $\ell,u$ with mean $b$. For $w=q$
+split first to $\ell,d$ with mean $b$ and resolve $d$ to
+$\ell,u$ at maturity preserving its mean. Both attain the lower
+bound. A mixture with weights $1-t,t$ proves the claim for every $w$.
+
+\emph{Changing the measure.}
+Let $Q$ denote conditioning on $Z=u$. At observation $i$ its density
+relative to the original law is $(S_i-\ell)/B$. For any nonnegative
+$\mathcal F_i$-measurable $Y$ vanishing on $S_i=\ell$, conditioning
+on $\mathcal F_i$ gives
+\[
+ \E[Y\mathbf{1}_{\{Z=\ell\}}]=B\,\E_Q[Y a(S_i)].
+\]
+Set $a(\ell)=0$ solely in this identity. Apply it to increments of
+$f(M_i)$, where $M_i$ is the maximum so far, and to first-hit
+indicators. On the lower terminal branch neither can increase at
+maturity. Consequently
+\[
+ \frac{C_+-A}{B}=\E_Q\sum_{i=1}^k
+ [f(M_i)-f(M_{i-1})]a(S_i),\qquad
+ t=\E_Q[\theta].
+\]
+Here $\theta=0$ without an interior hit, and otherwise
+$\theta=a(y)/a(d)$ for the first hit level $y\in[d,u]$.
+Indeed $Ba(d)=q-p$. Only strict records up to the hit contribute.
+
+\emph{An affine bound.}
+On paths with no interior hit the sum is at most $U_k$, padding the
+record list by repetitions. On paths with a hit, write $P$ for the
+sum before the hit and $r$ for the preceding maximum. The sum is
+\[
+ (1-\theta)P+\theta\{P+[R-f(r)]a(d)\}.
+\]
+The two terms being averaged are bounded by $U_k$ and $H_k$
+respectively. The first is strictly below $U_k$ since $r<d$ and
+there is room to append $d$. Taking expectations proves
+\eqref{eq:max}. If every free maximiser ends at $d$, equality requires
+$\theta=1$ almost surely under $Q$, hence $t=1$.
+
+\emph{Sharpness.}
+Implement any list by moving from $x_{i-1}$ to $x_i$ with probability
+$(x_{i-1}-\ell)/(x_i-\ell)$ and otherwise absorbing at $\ell$.
+At maturity split the surviving state to $\ell,u$ with its current
+mean. Under $Q$ the record list is deterministic. A list ending at
+$d$ gives $w=q$. A list ending below gives $w=p$.
+Truncate a free maximiser at $d-\varepsilon>b$ and let
+$\varepsilon$ decrease to zero. Continuity gives the free supremum.
+Mixing with the constrained maximiser finishes the proof.
+\end{proof}
+
+\clearpage
+\subsection{When a touch quote does not tighten the upper bound}
+Write
+\[
+ D_r(x)=\frac{1}{x-r}-\frac{1}{x-\ell}
+       +\frac{1}{x-\ell/r}-\frac{1}{x},\qquad
+ u_* = d+\frac{1}{D_b(d)} .
+\]
+\begin{corollary}[A threshold for the upper terminal state]\label{co:flat}
+For $u\ge u_*$ and every $k\ge1$ the supremum is constant in $w$,
+and attained only at $w=q$. For $k=1$ the condition is also necessary.
+If $k=1$ and $u<u_*$, the upper value decreases strictly in $w$
+and is attained for every feasible $w$.
+\end{corollary}
+\begin{proof}
+With penultimate record $r<d$ fixed, the last summand as a function
+of $x\in(r,d]$ is proportional to
+\[
+ \frac{x-r}{x-\ell}\,\frac{x-\ell/r}{x}\,(u-x).
+\]
+Its logarithmic derivative is $D_r(x)-1/(u-x)$, strictly decreasing
+from positive infinity since each reciprocal difference is positive
+and decreasing. Moreover
+$\partial_r D_r(x)=1/(x-r)^2-\ell/(rx-\ell)^2>0$.
+Indeed $rx-\ell>\sqrt{\ell}(x-r)$ because
+$(r-\sqrt{\ell})(x+\sqrt{\ell})>0$.
+Thus for $u\ge u_*$ the last summand has its unique maximum at $d$.
+If $r=d$ the list already ends there. Hence $U_k=H_k$ and all
+free maximisers touch. For one interior date $r=b$, and if $u<u_*$
+the derivative vanishes strictly inside $(b,d)$. Now $U_1>H_1$.
+Apply Theorem~\ref{th:sharp}.
+\end{proof}
+
+\begin{corollary}[A finite price set]\label{co:tick}
+Restrict every price to a finite set containing $\ell,b,d,u$.
+In~\eqref{eq:max} replace $U_k$ by the maximum $U_k^-$ over lists
+in the set ending strictly below $d$, and $H_k$ by its set-restricted
+version. Both bounds are attained. For $k=1$ and $u\ge u_*$ the
+upper bound is strictly increasing in $w$.
+\end{corollary}
+\begin{proof}
+Before a hit all records lie strictly below $d$, so the prefix in
+the proof is bounded by $U_k^-$, including after padding by its last
+value. The two endpoint lists and their mixtures are admissible.
+For $k=1$ strict monotonicity of the last summand gives $U_1^-<H_1$.
+\end{proof}
+
+The finite set restricts the index itself. Merely rounding an observed
+continuous price need not preserve its martingale property. A quote
+for a higher touch probability raises the minimum in both settings.
+Its effect on the upper value depends on how closely a surviving path
+can approach the barrier. This is a comparison across sets of admissible
+laws, not a causal effect of changing one contract parameter.
+
+\clearpage
+\subsection{A uniform error guarantee for the price discretisation}
+The finite-set result also gives a way to enclose the unrestricted
+answer when the number of dates makes direct path enumeration
+impractical. Let $\delta$ be the largest gap between consecutive
+allowed levels on $[b,d]$, including both endpoints. Denote the
+unrestricted supremum by $F_k(w)$ and the finite maximum by
+$F_k^{\rm grid}(w)$. The observation dates are identical in both.
+
+\begin{proposition}[A bound independent of the number of dates]\label{prop:mesh}
+For every $k\ge1$ and every $w\in[p,q]$,
+\begin{equation}\label{eq:mesh}
+ 0\le F_k(w)-F_k^{\rm grid}(w)
+ \le (1-p)\,K(1-\ell/d^2)\,\delta .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first inequality follows by inclusion. Write $D=K(1-\ell/d^2)$
+for the maximum of $f'$ on $[b,d]$ from the left. Round each entry of
+a free optimal list $x$ down to the largest grid level at most $x_i$
+and strictly below $d$, even when $x_i=d$. For the constrained
+optimum allow $d$ itself. In either case the rounded list $y$ is
+nondecreasing, admissible for its finite problem, and
+$e_i=f(x_i)-f(y_i)$ lies in $[0,D\delta]$, with $e_0=0$.
+Since $a$ decreases and the rounded increments of $f$ are nonnegative,
+\begin{align*}
+ J(x)-J(y)
+ &\le \sum_{i=1}^{k}(e_i-e_{i-1})a(x_i)\\
+ &= e_k a(x_k)+\sum_{i=1}^{k-1}e_i[a(x_i)-a(x_{i+1})]\\
+ &\le D\delta\,a(b).
+\end{align*}
+The same estimate holds for both maxima. Interpolate with weights
+$1-t,t$ and use $Ba(b)=1-p$.
+\end{proof}
+
+\subsection{Computation}
+For ordered record levels $s_0=b<\cdots<s_N=d$ initialise
+$T_0(0)=0$ and $T_0(j)=-\infty$ for $j>0$. Iterate
+\[
+ T_i(j)=\max_{0\le r\le j}
+ \{T_{i-1}(r)+[f(s_j)-f(s_r)]a(s_j)\}.
+\]
+The two endpoint objectives are $\max_{j<N}T_k(j)$ and $T_k(N)$.
+They can be reused for all touch quotes. The direct recursion costs
+$O(kN^2)$ operations and two rows of storage if rewards are computed
+as needed. The companion implementation caches the triangular reward
+matrix and therefore uses $O(N^2)$ memory. For a required absolute
+tolerance in initial wealth units, divide that tolerance by
+$(1-p)D$ to obtain a sufficient mesh size.
+
+The proof of Theorem~\ref{th:sharp} also applies to a constant
+high-state contribution and any continuous strictly increasing
+low-state loss on $[b,d]$ starting at zero and held constant above
+$d$, with $R=f(d)$. For a Lipschitz loss the same mesh argument
+uses its Lipschitz constant in place of $D$. The explicit threshold
+in Corollary~\ref{co:flat} uses the product payoff.
+
+\clearpage
+\subsection{An example and a separate numerical check}
+Fix $L=-3$, $\ell=1$, $b=1.2$, $d=4/3$ and one interior date.
+Here $q=0.6$, $R=0.6$ and $u_*=104/69$. Take $u=1.4$, so $p=0.5$.
+Set $w=0.55$. An equal mixture of the lower constructions in
+Theorem~\ref{th:sharp} gives expected cost $0.13$. Replace the
+no-interior-hit component by the following construction. Visit
+$x=1.289932$ with probability $0.2/(x-1)$ and otherwise go to 1.
+From $x$, finish at $1.4$ with probability $(x-1)/0.4$ and at
+1 otherwise. Keep the other component unchanged. The price remains a
+martingale and both $p$ and $w$ are unchanged. Expected cost rises
+to about $0.166255$. The intermediate level solves the last-summand
+first-order condition up to rounding.
+
+\begin{table}[htbp]
+\caption{Same terminal law and touch probability within each row}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+$u$ & Interior levels & $w$ & Minimum (pp) & Supremum (pp)\\
+\midrule
+1.40 & Unrestricted & 0.5000 & 10.0000 & 17.2510\\
+1.40 & Unrestricted & 0.5500 & 13.0000 & 16.6255\\
+1.40 & Unrestricted & 0.6000 & 16.0000 & 16.0000\\
+\midrule
+1.60 & Unrestricted & 1/3 & 0.0000 & 16.0000\\
+1.60 & Unrestricted & 7/15 & 8.0000 & 16.0000\\
+1.60 & Finite & 1/3 & 0.0000 & 15.3276\\
+1.60 & Finite & 7/15 & 8.0000 & 15.6638\\
+1.60 & Finite & 0.6000 & 16.0000 & 16.0000\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}
+\footnotesize
+The finite set includes $b+j/60$ for $j=0,\ldots,8$, the two terminal
+states, $(\ell+b)/2$ and $(d+u)/2$. For $u=1.60$ with unrestricted
+intermediate prices the displayed suprema at $w<q$ are not attained.
+All costs are conditional percentage points of pre-trigger wealth.
+\end{minipage}
+\end{table}
+
+For an independent check, assign a nonnegative variable to each full
+path on the finite set with either allowed terminal value. Impose unit
+mass, total hit mass $w$, and, for every observed history $\eta$,
+\[
+ \sum_{\omega:\,\omega_{0:i}=\eta}
+ \Pr(\omega)\,[S_{i+1}(\omega)-S_i(\omega)]=0 .
+\]
+Minimise and maximise the direct difference of floored payoffs. This
+linear program makes no restriction to increasing record lists. The
+companion notebook compares its answers with the two deterministic
+maximisations for one, two and three interior dates. In 30 cases (two terminal laws, three date
+counts and five equally spaced quotes per case pair), both bounds
+agreed within $10^{-12}$ units of wealth. This is a finite check.
+
+\subsection{Limits of the result}
+The change of measure works because a binary terminal law makes the
+conditional probability of the high state affine in the index.
+For three terminal states the conditional mean no longer determines
+all such probabilities. The argument does not establish an affine
+frontier in that case. These synthetic bounds should not be read as
+estimates for either 2020 event.

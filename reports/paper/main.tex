@@ -1,0 +1,51 @@
+% Compile with pdfLaTeX, BibTeX, then pdfLaTeX twice.
+% Based on the standard American Mathematical Society amsart class.
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=14pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{193451}
+\definecolor{sea}{HTML}{116663}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,
+ pdfauthor={Ilya Panov},pdftitle={The Cost of the Worst Price: Intraday Resets in Leveraged Exchange-Traded Products}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Ilya Panov}
+\fancyhead[R]{\small\color{ink}Intraday resets in leveraged products}
+\fancyfoot[L]{\footnotesize\color{ink}Working draft \enspace / \enspace 26 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{firstpage}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{2pt}
+\newcommand{\E}{\mathbb E}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\WTMarch}{\href{https://www.wisdomtree.eu/-/media/eu-media-files/other-documents/faq/3ois-restrike-methodology.pdf?hash=25FAB4AC7019BB12D9381A40E7E77E10\&sc_lang=en-ie}{March event report}}
+\newcommand{\WTApril}{\href{https://www.wisdomtree.eu/-/media/eu-media-files/other-documents/faq/3ois_website-statement_restrike-methodology.pdf?hash=AC0127D11709CE4C8A9A9AE3052952E7\&sc_lang=en-ch}{April event report}}
+\title[Intraday resets in leveraged products]{The cost of the worst price\\[4pt]
+\small Intraday resets in leveraged exchange-traded products}
+\author{Ilya Panov}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{firstpage}
+\input{introduction}
+\clearpage
+\input{framework}
+\clearpage
+\input{bounds}
+\clearpage
+\input{extension}
+\clearpage
+\begingroup
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{9pt}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi: #1}}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+\end{document}

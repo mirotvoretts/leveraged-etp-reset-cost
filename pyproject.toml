@@ -1,0 +1,34 @@
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "etp_reset"
+version = "0.0.1"
+description = "Sharp bounds and benchmarks for the cost of intraday resets in leveraged exchange-traded products."
+authors = [
+  { name = "Ilya Panov" },
+]
+license = { file = "LICENSE" }
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+]
+requires-python = "~=3.12.0"
+
+[tool.pyink]
+line-length = 80
+pyink-indentation = 4
+
+[tool.ruff]
+line-length = 80
+target-version = "py312"
+extend-exclude = ["_private"]
+
+[tool.ruff.lint]
+select = ["E", "F", "ANN", "B", "C90", "D100", "D101", "D103", "D102", "D205", "D415"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true

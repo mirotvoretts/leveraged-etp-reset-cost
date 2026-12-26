@@ -1,0 +1,131 @@
+# The Cost of the Worst Price
+
+**Intraday resets in leveraged exchange-traded products**
+
+Ilya Panov
+
+[[`Paper`](reports/paper/main.tex)] [[`Notebooks`](notebooks)] [[`Figures`](reports/figures)] [[`Tables`](reports/tables)] [[`BibTeX`](#citing-this-work)]
+
+![Sharp upper cost bound and its slope](reports/figures/curvature.png?raw=true)
+
+A leveraged product that resets during the trading day can set its new reference at the **worst price** of an observation window. This project measures what that rule costs the holder compared with an immediate reset at the trigger. It gives sharp bounds on the expected cost when only the terminal price distribution and the probability of a total loss are known. Prices in between only have to form a martingale. The plot shows the upper bound for one three-price family: the shaded interval is where it is strictly concave.
+
+<p float="left">
+  <img src="reports/figures/frontier.png?raw=true" width="49%" />
+  <img src="reports/figures/record_gap.png?raw=true" width="49%" />
+</p>
+
+## Installation
+
+The code requires `python==3.12.*`. Clone the repository locally and install from its root with
+
+```
+python -m pip install -r requirements.txt
+```
+
+This installs the `etp_reset` package, the pinned numerical libraries and JupyterLab. The following optional dependencies are necessary for formatting, lint and type checks.
+
+```
+python -m pip install -r requirements-dev.txt
+```
+
+## Getting Started
+
+The bounds can be evaluated in a few lines. Costs are fractions of initial wealth, so multiply by 100 for percentage points:
+
+```python
+from etp_reset import records
+
+law = records.family_law(0.2)
+lower = records.tail_minimum(law, 0.5)
+upper = records.family_upper(0.2, 0.5)
+print(f"{100 * lower:.2f} to {100 * upper:.2f} pp")
+```
+
+```
+11.50 to 16.44 pp
+```
+
+This is the cost range at a 50 percent hit probability when the middle price has mass 0.2. The upper end applies to one interior observation.
+
+The diffusion benchmark shows how the cost grows with the monitoring frequency. Here for a 15-minute window with 1-minute observations, and in the continuous limit:
+
+```python
+import math
+
+from etp_reset import restrike
+
+contract = restrike.Contract()
+scale = 0.005 * math.sqrt(15)
+print(f"{restrike.grid_cost_pp(contract, scale, 15):.3f} pp")
+print(f"{restrike.continuous_cost_pp(contract, scale):.3f} pp")
+```
+
+```
+3.217 pp
+3.956 pp
+```
+
+<p align="center">
+  <img src="reports/figures/monitoring.png?raw=true" width="70%" />
+</p>
+
+See the notebooks on [the diffusion benchmark](notebooks/1.0-ip-research.ipynb), [two terminal prices](notebooks/2.0-ip-bounds.ipynb) and [general terminal laws](notebooks/3.0-ip-records.ipynb) for more details.
+
+## Main Results
+
+- **Theorem 4.1:** a sharp minimum under any positive integrable terminal law of the specified mean, with at least one interior observation.
+- **Proposition 4.2 and Theorem 4.3:** linear interpolation fails for both bounds. An exact upper formula is given for the same example.
+- **Theorem 4.4:** a classification of when the one-date upper bound contains a strictly concave segment. With middle mass 0.2 this occurs between approximately 49.03 and 52.10 percent hit probability.
+- **Theorem 4.5:** a reduction of the finite grid problem to record flows. No fixed finite grid can reproduce every quote on a strictly concave segment.
+- **Theorem 4.6:** a bracket for the unrestricted maximum or supremum that preserves the hit probability in the mathematical program.
+
+All Section 4 inputs are synthetic. The results are conditional bounds under a single reset with a terminal floor. They do not measure market prices or issuer costs.
+
+## Reproducing the Results
+
+Run the tests and open the notebooks:
+
+```
+python -m unittest discover -s tests
+jupyter lab notebooks
+```
+
+Restart and run all cells. Each notebook rewrites its files in `reports/tables` and `reports/figures`. No downloads are needed after installation. Sections 3 and 4 are deterministic. The simulations for Sections 1 and 2 use `RANDOM_SEED = 20261225`.
+
+| Notebook | Paper | Module |
+|---|---|---|
+| [`1.0-ip-research`](notebooks/1.0-ip-research.ipynb) | Sections 1 and 2 | `restrike.py` |
+| [`2.0-ip-bounds`](notebooks/2.0-ip-bounds.ipynb) | Section 3 | `frontier.py` |
+| [`3.0-ip-records`](notebooks/3.0-ip-records.ipynb) | Section 4 | `records.py`, `certificate.py` |
+
+### Section 4 outputs
+
+| File | Interpretation |
+|---|---|
+| `tail_minimum.csv`, `sharp_three.csv` | Exact formulas evaluated numerically for middle mass 0.1. |
+| `record_gap.png` | Chord comparison and a rational witness for Proposition 4.2. |
+| `family_audit.csv` | 77 one-date full path checks with quote-dependent split levels. |
+| `curvature.csv`, `curvature.png` | Exact formula evaluated at 401 quotes for middle mass 0.2. The plotted slope uses finite differences. |
+| `record_audit.csv` | 45 fixed-grid checks of both extrema using two constraint systems and one solver. |
+| `record_bins.csv` | Lower and upper scores for the unrestricted supremum at several resolutions. |
+| `bracket_check.csv` | One-date comparison to Theorem 4.3. |
+
+The suffix `_pp` means percentage points. Other costs use fractions of initial wealth. The full path and bin programs use dense matrices for small validation cases. The bin error bound is independent of the number of dates, but the history count can grow combinatorially. Solver tolerances apply. The rational witness uses no linear programming.
+
+## License
+
+The code is licensed under the [MIT license](LICENSE). The paper in `reports/paper` is not covered by that license: copyright Ilya Panov, all rights reserved.
+
+## Citing This Work
+
+If you use this work in your research, please use the following BibTeX entry.
+
+```
+@unpublished{panov2026worstprice,
+  title={The Cost of the Worst Price: Intraday Resets in Leveraged Exchange-Traded Products},
+  author={Panov, Ilya},
+  note={Working draft},
+  year={2026}
+}
+```
