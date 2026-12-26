@@ -2,8 +2,6 @@
 
 **Intraday resets in leveraged exchange-traded products**
 
-Ilya Panov
-
 [[`Paper`](reports/paper/main.tex)] [[`Notebooks`](notebooks)] [[`Figures`](reports/figures)] [[`Tables`](reports/tables)] [[`BibTeX`](#citing-this-work)]
 
 ![Sharp upper cost bound and its slope](reports/figures/curvature.png?raw=true)
