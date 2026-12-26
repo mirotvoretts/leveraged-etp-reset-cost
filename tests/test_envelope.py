@@ -141,6 +141,21 @@ class EnvelopeTest(unittest.TestCase):
                 dates * (limit - value), constant, delta=0.06 / dates
             )
 
+    def test_continuous_paths(self) -> None:
+        """The quote binds for continuous paths, except at its maximum."""
+        law: records.Law = records.family_law(0.2)
+        limit: float = envelope.limit_upper(law)
+        top: float = records.family_limit(0.2)
+        # Lowest quote: the high atom balances mass at the lowest price.
+        bottom: float = law.masses[-1] * 1.2
+        values: list[float] = [
+            envelope.continuous_upper(law, quote)
+            for quote in np.linspace(bottom, top, 5).tolist()
+        ]
+        self.assertAlmostEqual(values[-1], limit, places=7)
+        self.assertTrue(np.all(np.diff(values) > 0.0))
+        self.assertLess(values[0], limit - 0.005)
+
 
 if __name__ == "__main__":
     unittest.main()
