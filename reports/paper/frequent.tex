@@ -68,8 +68,19 @@ the derivative at $d$ and the floor fall outside their assumptions. For laws of
 unbounded support they need further conditions, which we do not verify. The
 proof below does not rely on their theorem.
 \citet{lysenko2015} extends the result by mass transport to some costs that are
-not continuous. Our
-contribution is the effect of finitely many dates and of the touch quote.
+not continuous.
+
+Paths with jumps and touch quotes have also been studied together.
+\citet{forde2019} proves pathwise duality for barrier claims on such paths,
+given vanilla prices at all strikes, and adds one-touch quotes at all levels.
+The attainable laws of the maximum come from \citet{kertzrosler1990}: with jumps,
+every law between $\mu$ and the law with tail $H$ in stochastic order is possible.
+In particular, a feasible quote at $d$ does not lower the largest touch
+probability at any level below $d$. This is the reason why the limit below can
+be free of $w$. It does not control the overshoot in~\eqref{eq:strip}. Both
+results concern the maximum of the whole path and not of finitely many
+observations. Our contribution is the rate in the number of dates, its constant, and the effect of the touch quote
+at a finite number of dates.
 
 \begin{theorem}[Exact order in the number of dates]\label{th:frequent}
 For every $k\ge1$ and every feasible quote $w$,
@@ -148,8 +159,8 @@ have a corresponding criterion for general laws.
 The plans behind Theorem~\ref{th:frequent} wait just below the barrier and then
 jump across it. A continuous path cannot do this. \citet{tsuzuki2014} bounds one
 one-touch price given a second one for continuous martingales.
-\citet{liu2026} characterises all prices consistent with finitely many vanilla
-and barrier quotes for such martingales. The next estimate applies the first
+\citet{spoida2014} characterises the continuous models that match finitely many
+vanilla and barrier prices. See also \citet{liu2026}. The next estimate applies the first
 idea to our cost.
 
 \begin{proposition}[The quote binds for continuous paths]\label{prop:continuous}
