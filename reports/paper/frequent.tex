@@ -102,8 +102,10 @@ Thus the touch quote has two different roles. The minimum
 in~\eqref{eq:minimumtail} is the same for every $k$ and increases with $w$.
 The maximum varies with $w$ by at most $K(d-b)/k$. The slopes and the strict
 concavity of Sections~\ref{sec:multi} and~\ref{sec:general} therefore matter
-only when observation is sparse. A quote at $d$ alone cannot lower a robust
-upper bound by more than this amount. By Corollary~\ref{co:strip} quotes at
+only when observation is sparse. A quote at $d$ alone cannot lower this
+upper bound by more than that amount. Here a touch means a touch at an
+observation, and prices may jump between observations. Both points matter, as
+Proposition~\ref{prop:continuous} shows. By Corollary~\ref{co:strip} quotes at
 intermediate levels can.
 
 \begin{table}[htbp]
@@ -137,6 +139,46 @@ In Table~\ref{tab:dates} the range is already zero to the displayed precision
 at three dates, well before~\eqref{eq:frequent} would require it. For two
 terminal prices Corollary~\ref{co:flat} explains such behaviour. We do not
 have a corresponding criterion for general laws.
+
+\subsection{Continuous paths are different}
+The plans behind Theorem~\ref{th:frequent} wait just below the barrier and then
+jump across it. A continuous path cannot do this. \citet{tsuzuki2014} bounds one
+one-touch price given a second one for continuous martingales. The next
+estimate restates that idea for our cost.
+
+\begin{proposition}[The quote binds for continuous paths]\label{prop:continuous}
+Let paths be continuous and observed continuously, with $\Pr(M\ge d)=w$. For
+$b<m\le d$ put
+\[
+ U(m,w)=\min\Bigl\{H(m),\ \inf_{\kappa<m}
+ \frac{\E[(Z-\kappa)^+\mathbf1_{\{Z<d\}}]+(d-\kappa)w}{m-\kappa}\Bigr\}.
+\]
+Then
+\[
+ C_+\le\Lambda+K\int_b^d\Bigl(1-\frac1m\Bigr)U(m,w)\,dm .
+\]
+The right side is strictly below $F_\infty$ whenever $w<H(d)$.
+\end{proposition}
+\begin{proof}
+Let $B=\{m\le M<d\}$, so that $\Pr(M\ge m)=\Pr(B)+w$. Continuity gives
+$\E[Z\mathbf1_{\{M\ge m\}}]=m\Pr(M\ge m)$ and the same at $d$. Hence
+\[
+ \E[(Z-\kappa)\mathbf1_B]=(m-\kappa)\Pr(M\ge m)-(d-\kappa)w .
+\]
+The left side is at most $\E[(Z-\kappa)^+\mathbf1_{\{Z<d\}}]$ because $Z<d$ on
+$B$. This proves $\Pr(M\ge m)\le U(m,w)$. Insert it into~\eqref{eq:strip}.
+For the last claim take $\kappa=d-\sqrt{d-m}$ and let $m\uparrow d$. The first
+part of the ratio tends to zero and the second to $w$, so
+$\limsup U(m,w)\le w<H(d)\le H(m)$ near $d$.
+\end{proof}
+
+For $t=0.2$ continuous paths allow quotes from $0.54$ to $q\simeq0.5786$.
+Over this range the bound rises from $24.65$ to $25.20$ percentage points.
+A linear program for continuous paths on a grid of 240 levels gives values
+$0.05$ below the bound, against $0.20$ on 60 levels. This suggests that the
+bound is sharp, which we have not proved. The order of limits is thus
+essential. Many observations of a price that may jump leave the upper bound
+free of the quote. Continuous paths do not.
 
 \subsection{The sharp constant}
 Let $\mu$ now have finite support with largest price above $d$. For
