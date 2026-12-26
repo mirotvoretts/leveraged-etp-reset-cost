@@ -1,0 +1,108 @@
+"""Tests for general one-date envelopes and the frequent-date limit."""
+
+import unittest
+
+import numpy as np
+
+from etp_reset import envelope
+from etp_reset import records
+
+
+def random_law(generator: np.random.Generator, count: int) -> records.Law:
+    """Draws an admissible law with one price above the barrier."""
+    leverage: float = -float(generator.uniform(1.0, 5.0))
+    barrier: float = 1.0 - 1.0 / leverage
+    start: float = 1.0 + float(generator.uniform(0.2, 0.9)) / -leverage
+    high: float = barrier + float(generator.uniform(0.05, 0.6)) / -leverage
+    lows: list[float] = np.sort(
+        generator.uniform(0.4 * start, 0.98 * start, count)
+    ).tolist()
+    weights: records.Vector = generator.dirichlet(np.ones(count))
+    mean: float = float(weights @ np.array(lows))
+    top: float = (start - mean) / (high - mean)
+    masses: list[float] = ((1.0 - top) * weights).tolist()
+    return records.Law((*lows, high), (*masses, top), start, leverage)
+
+
+def last_quote(law: records.Law) -> float:
+    """Finds the largest feasible quote by bisection."""
+    left: float = law.masses[-1]
+    right: float = 1.0
+    for _ in range(50):
+        middle: float = 0.5 * (left + right)
+        try:
+            records.tail_minimum(law, middle)
+            left = middle
+        except ValueError:
+            right = middle
+    return left
+
+
+class EnvelopeTest(unittest.TestCase):
+    """Compares formulas with linear programs and earlier special cases."""
+
+    def test_family(self) -> None:
+        """Recovers Theorem 4.4 and its curvature window."""
+        for mass in (0.1, 0.2, 0.35):
+            law: records.Law = records.family_law(mass)
+            for part in (0.0, 0.3, 0.6, 1.0):
+                low: float = law.masses[-1]
+                quote: float = low + part * (records.family_limit(mass) - low)
+                self.assertAlmostEqual(
+                    envelope.one_date_upper(law, quote),
+                    records.family_upper(mass, quote),
+                    places=11,
+                )
+
+        window: envelope.Window | None = envelope.curvature_window(
+            (1.0, 1.1), 1.4, 1.2, -3.0
+        )
+        assert window is not None
+        self.assertAlmostEqual(window.left, 2.0 / 15.0)
+        self.assertAlmostEqual(window.right, 0.27584, places=5)
+
+    def test_random_laws(self) -> None:
+        """No grid program exceeds the formula and fine grids approach it."""
+        generator: np.random.Generator = np.random.default_rng(20261227)
+        for count in (1, 2, 3, 4):
+            law: records.Law = random_law(generator, count)
+            levels: list[float] = np.linspace(
+                law.start, law.barrier, 81
+            ).tolist()
+            grid: records.Levels = tuple(
+                sorted({*law.prices, *levels[:-1], law.barrier - 1e-8})
+            )
+            grid = (*grid[:-1], law.barrier, grid[-1])
+            end: float = last_quote(law)
+            for part in (0.1, 0.5, 0.9):
+                low: float = law.masses[-1]
+                quote: float = low + part * (end - low)
+                value: float = envelope.one_date_upper(law, quote)
+                found: float = records.record_bounds(law, grid, 1, quote).upper
+                self.assertLessEqual(found, value + 1e-9)
+                self.assertLess(value - found, 1e-3)
+
+    def test_limit(self) -> None:
+        """Checks the uniform error bound and a flat envelope at three dates."""
+        law: records.Law = records.family_law(0.2)
+        limit: float = envelope.limit_upper(law)
+        levels: list[float] = np.linspace(law.start, law.barrier, 25).tolist()
+        grid: records.Levels = tuple(
+            sorted({*law.prices, *levels[:-1], law.barrier - 1e-8, law.barrier})
+        )
+        for dates in (1, 2, 3, 4):
+            values: list[float] = [
+                records.record_bounds(law, grid, dates, quote).upper
+                for quote in (0.45, 0.51, 0.5785)
+            ]
+            self.assertLessEqual(max(values), limit + 1e-9)
+            self.assertGreater(
+                min(values) + 0.002,
+                limit - envelope.limit_error(law, dates),
+            )
+            if dates >= 3:
+                self.assertLess(max(values) - min(values), 1e-6)
+
+
+if __name__ == "__main__":
+    unittest.main()
