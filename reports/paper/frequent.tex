@@ -233,7 +233,8 @@ We may assume $D\le C/k$. Otherwise the claimed bound holds already.
 \emph{Records.} Let $c_0=b<c_1<\cdots$ be the successive records below $d$ and
 let $e_j$ be the next record, capped at $d$, if there is one. Each path has at
 most $k+1$ such pieces $[c_j,e_j]$, and
-$\int gO=\E\sum_j\int_{c_j}^{e_j}(e_j-m)g(m)\,dm$. Put
+$\int gO\ge\E\sum_j\int_{c_j}^{e_j}(e_j-m)g(m)\,dm$, since capping $e_j$ only
+lowers the overshoot. Put
 $\nu=k\sqrt{gH}/\Gamma$. For a piece of length $\ell\le C/k$ on which $q$ is
 constant, $\ell^2/2\ge\ell/\nu-1/(2\nu^2)$ yields
 \begin{equation}\label{eq:piece}
@@ -254,7 +255,8 @@ sum is at most $1+Ck^{-1/2}$.
 
 \emph{Survival carries no information.} The expectation is one for $j=0$. Take
 a record $c_j=x$. If a next record $e<d$ exists the summand grows by at
-most $\int_x^{e}dm/\{H(m)(m-q(m))\}$. Otherwise it drops by $1/H(x)$. The
+most $\int_x^{e}dm/\{H(m)(m-q(m))\}$. Otherwise it drops by $1/H(x)$. If the next
+record is at least $d$ it also drops to zero, which only helps the bound. The
 martingale property at $x$ equates the mean of $e-x$ (uncapped) on the first
 event to that of $x-Z$ on the second. Up to an error of order $\ell^2$, or
 $\ell$ if the piece contains a jump of $q$, the conditional mean change is thus
