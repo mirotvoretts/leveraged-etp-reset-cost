@@ -64,7 +64,9 @@ on the maximum, that the Az\'ema--Yor embedding maximises $\E[F(Z,M)]$ over
 uniformly integrable embeddings when $\partial_sF(z,s)/(s-z)$ increases in $z$.
 Before the barrier our cost has $\partial_sF=K(1-z/s^2)$, and the derivative of
 the ratio in $z$ is $K(1-1/s)/(s-z)^2>0$ because $s\ge b>1$. Only the jump of
-the derivative at $d$ and the floor fall outside their assumptions. Our
+the derivative at $d$ and the floor fall outside their assumptions.
+\citet{lysenko2015} extends the result by mass transport to some costs that are
+not continuous. Our
 contribution is the effect of finitely many dates and of the touch quote.
 
 \begin{theorem}[Exact order in the number of dates]\label{th:frequent}
@@ -143,8 +145,10 @@ have a corresponding criterion for general laws.
 \subsection{Continuous paths are different}
 The plans behind Theorem~\ref{th:frequent} wait just below the barrier and then
 jump across it. A continuous path cannot do this. \citet{tsuzuki2014} bounds one
-one-touch price given a second one for continuous martingales. The next
-estimate restates that idea for our cost.
+one-touch price given a second one for continuous martingales.
+\citet{liu2026} characterises all prices consistent with finitely many vanilla
+and barrier quotes for such martingales. The next estimate applies the first
+idea to our cost.
 
 \begin{proposition}[The quote binds for continuous paths]\label{prop:continuous}
 Let paths be continuous and observed continuously, with $\Pr(M\ge d)=w$. For
