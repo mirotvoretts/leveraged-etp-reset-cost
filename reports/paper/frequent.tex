@@ -128,3 +128,106 @@ In Table~\ref{tab:dates} the range is already zero to the displayed precision
 at three dates, well before~\eqref{eq:frequent} would require it. For two
 terminal prices Corollary~\ref{co:flat} explains such behaviour. We do not
 have a corresponding criterion for general laws.
+
+\subsection{The sharp constant}
+Let $\mu$ now have finite support with largest price above $d$. For
+$m\in[b,d]$ let $q(m)<m$ be the smallest price used by the upper tail of mass
+$H(m)$. Differentiating $\int_0^{H(m)}Q(s)\,ds=mH(m)$ gives
+$H'=-H/(m-q)$ outside finitely many levels. Put
+\[
+ g(m)=K\Bigl\{\frac1{m^2}+\frac{1-1/m}{m-q(m)}\Bigr\},\qquad
+ \Gamma=\int_b^d\sqrt{g(m)H(m)}\,dm .
+\]
+The functions $g$ and $H$ are bounded and bounded away from zero, and
+Lipschitz between the finitely many jumps of $q$.
+
+\begin{theorem}[Sharp constant]\label{th:constant}
+For every feasible quote $w$,
+\[
+ \lim_{k\to\infty}k\,\{F_\infty-F_k(w)\}=\frac{\Gamma^2}{2}.
+\]
+Record levels that split $\Gamma$ into $k$ equal parts attain this limit.
+\end{theorem}
+\begin{proof}
+Constants $C,c>0$ below depend only on the law and $L$. Let
+$P(m)=\Pr(M\ge m)$ and let $O(m)$ be the expected overshoot in~\eqref{eq:strip}.
+
+\emph{Attainment.} Choose $x_0=b<\cdots<x_k=d$ with
+$\int_{x_{i-1}}^{x_i}\sqrt{gH}=\Gamma/k$. Use the construction of
+Theorem~\ref{th:frequent}, but on tails stop $N$ at $d-\varepsilon$ in place of
+$x_k$. This hits only if $Z\ge d$, so every feasible $w$ is available. For
+$m\in(x_{i-1},x_i]$ we have $P(m)\ge H(x_i)$, and the overshoot is $x_i-m$ on
+the paths that reach $x_i$. Paths that end between two levels have no larger
+cost deficit. As $\varepsilon\downarrow0$ the deficit on step $i$ is at most
+$\frac12g(x_i)H(x_i)(x_i-x_{i-1})^2+Ck^{-3}$, or at most $Ck^{-2}$ on the
+finitely many steps that contain a jump of $q$. The sum is
+$\Gamma^2/(2k)+O(k^{-2})$.
+
+\emph{A bound on the deficit.} Take any admissible martingale and let
+$s(m)=\E[(q(m)-Z)^+\mathbf1_{\{M\ge m\}}]$. Optional sampling gives
+\[
+ mP+O=\E[Z\mathbf1_{\{M\ge m\}}]
+ \le q P+\E(Z-q)^+-s=mH-q(H-P)-s .
+\]
+Thus $(m-q)(H-P)\ge O+s$, and by~\eqref{eq:strip} the deficit $D$ satisfies
+\begin{equation}\label{eq:deficit}
+ D\ge\int_b^dg(m)O(m)\,dm+c\int_b^ds(m)\,dm .
+\end{equation}
+We may assume $D\le C/k$. Otherwise the claimed bound holds already.
+
+\emph{Records.} Let $c_0=b<c_1<\cdots$ be the successive records below $d$ and
+let $e_j$ be the next record, capped at $d$, if there is one. Each path has at
+most $k+1$ such pieces $[c_j,e_j]$, and
+$\int gO=\E\sum_j\int_{c_j}^{e_j}(e_j-m)g(m)\,dm$. Put
+$\nu=k\sqrt{gH}/\Gamma$. For a piece of length $\ell\le C/k$ on which $q$ is
+constant, $\ell^2/2\ge\ell/\nu-1/(2\nu^2)$ yields
+\begin{equation}\label{eq:piece}
+ \int_{c_j}^{e_j}(e_j-m)g\,dm\ge\int_{c_j}^{e_j}\frac{g}{\nu}\,dm
+ -\frac{\Gamma^2}{2k^2H(c_j)}-Ck^{-3}.
+\end{equation}
+For $\ell>C/k$ with $C$ large the left side exceeds the first integral. At most
+finitely many pieces per path contain a jump of $q$, with an error of at most
+$Ck^{-2}$ each. Summing, and using $P\le H$ and $D\le C/k$ to replace the
+measure of the levels covered by $H$, we get
+\[
+ \int gO\ge\int_b^d\frac{gH}{\nu}\,dm
+ -\frac{\Gamma^2}{2k^2}\sum_{j=0}^{k}\E\frac{\mathbf1_{\{c_j\text{ exists}\}}}{H(c_j)}
+ -Ck^{-2}.
+\]
+The first term is $\Gamma^2/k$. It remains to show that each expectation in the
+sum is at most $1+Ck^{-1/2}$.
+
+\emph{Survival carries no information.} The expectation is one for $j=0$. Take
+a record $c_j=x$. If a next record $e<d$ exists the summand grows by at
+most $\int_x^{e}dm/\{H(m)(m-q(m))\}$. Otherwise it drops by $1/H(x)$. The
+martingale property at $x$ equates the mean of $e-x$ (uncapped) on the first
+event to that of $x-Z$ on the second. Up to an error of order $\ell^2$, or
+$\ell$ if the piece contains a jump of $q$, the conditional mean change is thus
+at most
+\[
+ \E\Bigl[\frac{q(x)-Z}{(x-q(x))H(x)}\,\mathbf1_{\{\text{no next record}\}}\Bigr].
+\]
+By~\eqref{eq:deficit} the squared lengths have total expectation at most
+$C/k$, so the errors add up to at most $Ck^{-1/2}$. Each path ends once. Hence the
+rest is at most $C\,\E[(q(X)-Z)^+]$, where $X$ is the last record, on paths
+with $X<d$.
+
+This is at most $Ck^{-1/2}$. Indeed, $\int(H-P)\le C/k$, $P$ is nonincreasing
+and $H$ is Lipschitz, so $H-P\le Ck^{-1/2}$ on $[b,d-k^{-1/2}]$. Suppose
+$Z<q(X)$ and let $m_i\le X$ be the last level at which $q$ has jumped, to the
+price $z_i=q(X)$. There are finitely many such levels and each is a fixed
+number below $d$. Either $X<m_i+k^{-1/2}$, which for large $k$ has probability at
+most
+\[
+ P(m_i)-P(m_i+k^{-1/2})\le H(m_i)-H(m_i+k^{-1/2})+Ck^{-1/2}\le Ck^{-1/2}.
+\]
+Or $s(m)$ counts this path at every $m\in[m_i,m_i+k^{-1/2}]$ with a weight
+bounded away from zero. By~\eqref{eq:deficit} this has probability at most
+$Ck^{-1/2}$ as well.
+\end{proof}
+
+For $t=0.2$ the constant is $0.11973$ in units of initial wealth. The explicit
+levels give $k\{F_\infty-C_+\}=0.11402$, $0.11802$ and $0.11963$ at $k=4,16,256$.
+The proof uses that every group of surviving paths loses mass at the
+same rate $1/(m-q(m))$ near the optimum. A plan therefore cannot save
+observations for the paths that will survive longest.
