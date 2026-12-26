@@ -68,7 +68,7 @@ print(f"{restrike.continuous_cost_pp(contract, scale):.3f} pp")
   <img src="reports/figures/monitoring.png?raw=true" width="70%" />
 </p>
 
-See the notebooks on [the diffusion benchmark](notebooks/01-monitoring-cost-ipanov-27_12_2026.ipynb), [two terminal prices](notebooks/02-binary-bounds-ipanov-27_12_2026.ipynb) and [general terminal laws](notebooks/03-terminal-laws-ipanov-27_12_2026.ipynb) for more details.
+See the notebooks on [the diffusion benchmark](notebooks/01-monitoring-cost-ipanov-27_12_2026.ipynb), [two terminal prices](notebooks/02-binary-bounds-ipanov-27_12_2026.ipynb), [general terminal laws](notebooks/03-terminal-laws-ipanov-27_12_2026.ipynb) and [frequent observation](notebooks/04-date-limit-ipanov-27_12_2026.ipynb) for more details.
 
 ## Main Results
 
@@ -78,7 +78,12 @@ See the notebooks on [the diffusion benchmark](notebooks/01-monitoring-cost-ipan
 - **Theorem 4.5:** a reduction of the finite grid problem to record flows. No fixed finite grid can reproduce every quote on a strictly concave segment.
 - **Theorem 4.6:** a bracket for the unrestricted maximum or supremum that preserves the hit probability in the mathematical program.
 
-All Section 4 inputs are synthetic. The results are conditional bounds under a single reset with a terminal floor. They do not measure market prices or issuer costs.
+- **Theorem 5.4 and Corollary 5.5:** the one-date upper bound for any inverse leverage and any number of terminal prices below the trigger, with one price above the barrier. A criterion for strict concavity, and an explicit window for three prices.
+- **Theorem 5.6:** a fixed price grid for one date has error of order N^-2, and this order is optimal.
+- **Proposition 6.1:** the expected cost equals a strip of one-touch probabilities minus an overshoot term.
+- **Theorem 6.3:** the gap between the upper bound with k dates and its limit has exact order 1/k. The limit does not depend on the hit probability, so the curvature above matters only when observation is sparse.
+
+All inputs of Sections 4 to 6 are synthetic. The results are conditional bounds under a single reset with a terminal floor. They do not measure market prices or issuer costs.
 
 ## Reproducing the Results
 
@@ -89,13 +94,14 @@ python -m unittest discover -s tests
 jupyter lab notebooks
 ```
 
-Restart and run all cells. Each notebook rewrites its files in `reports/tables` and `reports/figures`. No downloads are needed after installation. Sections 3 and 4 are deterministic. The simulations for Sections 1 and 2 use `RANDOM_SEED = 20261225`.
+Restart and run all cells. Each notebook rewrites its files in `reports/tables` and `reports/figures`. No downloads are needed after installation. Sections 3 to 6 are deterministic. The simulations for Sections 1 and 2 use `RANDOM_SEED = 20261225`.
 
 | Notebook | Paper | Module |
 |---|---|---|
 | [`01-monitoring-cost`](notebooks/01-monitoring-cost-ipanov-27_12_2026.ipynb) | Sections 1 and 2 | `restrike.py` |
 | [`02-binary-bounds`](notebooks/02-binary-bounds-ipanov-27_12_2026.ipynb) | Section 3 | `frontier.py` |
 | [`03-terminal-laws`](notebooks/03-terminal-laws-ipanov-27_12_2026.ipynb) | Section 4 | `records.py`, `certificate.py` |
+| [`04-date-limit`](notebooks/04-date-limit-ipanov-27_12_2026.ipynb) | Section 6 | `envelope.py` |
 
 ### Section 4 outputs
 
