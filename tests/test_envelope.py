@@ -38,6 +38,21 @@ def last_quote(law: records.Law) -> float:
     return left
 
 
+def watched_cost(law: records.Law, levels: list[float]) -> float:
+    """Costs the extremal martingale when only these levels are watched."""
+    cost: float = 0.0
+    ends: list[float] = [
+        1.0 - envelope.touch_tail(law, level)[0] for level in levels[1:]
+    ]
+    ends = [0.0, *ends, 1.0]
+    sums: list[float] = [0.0, *np.cumsum(law.masses).tolist()]
+    for level, left, right in zip(levels, ends[:-1], ends[1:], strict=True):
+        for index, price in enumerate(law.prices):
+            mass: float = min(right, sums[index + 1]) - max(left, sums[index])
+            cost += max(0.0, mass) * law.cost(max(level, price), price)
+    return cost
+
+
 class EnvelopeTest(unittest.TestCase):
     """Compares formulas with linear programs and earlier special cases."""
 
@@ -102,6 +117,29 @@ class EnvelopeTest(unittest.TestCase):
             )
             if dates >= 3:
                 self.assertLess(max(values) - min(values), 1e-6)
+
+    def test_limit_constant(self) -> None:
+        """An explicit sequence of record levels attains the constant."""
+        law: records.Law = records.family_law(0.2)
+        constant: float = envelope.limit_constant(law)
+        self.assertAlmostEqual(constant, 0.11973, places=5)
+        limit: float = envelope.limit_upper(law)
+        fine: records.Vector = np.linspace(law.start, law.barrier, 4001)
+        density: records.Vector = np.array(
+            [envelope.date_density(law, float(x)) for x in fine]
+        )
+        total: records.Vector = np.concatenate(
+            [[0.0], np.cumsum(0.5 * (density[1:] + density[:-1]))]
+        )
+
+        for dates in (64, 256):
+            steps: records.Vector = np.linspace(0.0, total[-1], dates + 1)
+            levels: list[float] = np.interp(steps, total, fine).tolist()
+            levels[-1] = law.barrier
+            value: float = watched_cost(law, levels)
+            self.assertAlmostEqual(
+                dates * (limit - value), constant, delta=0.06 / dates
+            )
 
 
 if __name__ == "__main__":
