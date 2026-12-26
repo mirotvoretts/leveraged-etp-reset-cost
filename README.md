@@ -82,6 +82,7 @@ See the notebooks on [the diffusion benchmark](notebooks/01-monitoring-cost-ipan
 - **Theorem 5.6:** a fixed price grid for one date has error of order N^-2, and this order is optimal.
 - **Proposition 6.1:** the expected cost equals a strip of one-touch probabilities minus an overshoot term.
 - **Theorem 6.3:** the gap between the upper bound with k dates and its limit has exact order 1/k. The limit does not depend on the hit probability, so the curvature above matters only when observation is sparse.
+- **Theorem 6.4:** the sharp constant of that rate for finite terminal laws, with record levels that attain it.
 
 All inputs of Sections 4 to 6 are synthetic. The results are conditional bounds under a single reset with a terminal floor. They do not measure market prices or issuer costs.
 
