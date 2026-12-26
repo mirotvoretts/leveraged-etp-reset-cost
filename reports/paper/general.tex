@@ -1,0 +1,259 @@
+\section{General laws with one interior date}\label{sec:general}
+
+\subsection{Reduction to one resource}
+This section extends Theorem~\ref{th:family} to other prices, leverage and
+barriers. Without a touch constraint, maximising an expected function of
+$(X,Z)$ over a free law of $X$ under the martingale condition is the linear
+receiver problem of \citet{kcw2025}, who show that plans with at most two
+terminal outcomes per interior price suffice for smooth objectives. Our object
+is the dependence of the value on the touch probability.
+
+Keep one interior date. Let $L<0$, $K=L(L-1)$, $d=1-1/L$ and $1<b<d$.
+The terminal law has one atom $u>d$ of mass $p$ and atoms
+\[
+ 0<z_1<\cdots<z_n<b,\quad \Pr(Z=z_j)=m_j>0,\quad
+ p+\sum_j m_j=1,\quad pu+\sum_j m_jz_j=b .
+\]
+For $z<b$ and $b\le x\le d$ put
+\[
+ f_z(x)=K(x-b)\Bigl(1-\frac{z}{bx}\Bigr),\quad
+ r_z(x)=\frac{x-z}{u-x},\quad
+ D_z(x)=\frac{f_z'(x)}{r_z'(x)}
+       =\frac{K(1-z/x^2)(u-x)^2}{u-z},
+\]
+$g_z=f_z(d)$ and $R_z=r_z(d)$. Write $f_j,r_j,D_j,g_j,R_j$ for $z=z_j$.
+Let $C_0=pV_+(b,u)$ and let $F(w)$ be the supremum of the expected cost at
+hit probability $w$.
+
+\begin{lemma}[Reduction to one resource]\label{le:resource}
+$F(w)-C_0$ is the maximum of
+$\sum_j h_jg_j+\sum_j\int_{[b,d]}f_j\,d\nu_j$ over $0\le h_j\le m_j$ with
+$\sum_jh_j=w-p$ and nonnegative measures $\nu_j$ on $[b,d]$ of mass at most
+$m_j-h_j$, subject to
+$\sum_jh_jR_j+\sum_j\int r_j\,d\nu_j\le p$.
+\end{lemma}
+\begin{proof}
+Given the interior price $X=x<u$, the martingale equation equates the sum of
+the lower conditional masses weighted by $r_j(x)$ to the conditional mass of
+$u$. Integrating over any set of $x$ gives a nonnegative number, and over all
+$x<u$ at most $p$. An extra loss needs $X>b$. For $X\in(b,d)$ it is $f_j(X)$.
+For $X\ge d$ it is $g_j$ and uses at least $R_j$, since $r_j$ increases. The
+upper atom always hits. This gives the upper bound.
+
+Conversely, pair the mass of $z_j$ at $x$ with $r_j(x)$ times that mass of $u$.
+Reveal unused lower mass and unused upper mass directly at the interior date.
+The result is a martingale with the given terminal law. A pair at $x=d$ that
+is counted in $\nu_j$ is replaced by a pair at $d-\varepsilon$. It needs less
+of $u$ and its loss converges as $\varepsilon\downarrow0$.
+\end{proof}
+
+\begin{lemma}[Shape of one resource curve]\label{le:shape}
+For each $z<b$ the ratio $f_z/r_z$ has a unique maximiser $y_z$ on $[b,d]$,
+and $y_z>b$. Let $\eta_z$ be the maximum. Then $\eta_z$ increases strictly in
+$z$. If $y_z<d$, then $u\le y_z^2$, $\eta_z=D_z(y_z)$, and $D_z$ decreases
+strictly on $[y_z,d]$.
+\end{lemma}
+\begin{proof}
+The sign of $D_z'$ is that of $zu-x^3$, so $D_z$ increases and then decreases,
+where either part may be empty. The derivative of $f_z/r_z$ has the sign of
+$G=D_zr_z-f_z$. We have $G(b)>0$ and $G'=D_z'r_z$. Hence $G$ has at most one
+zero, and it lies where $D_z$ decreases. This proves all claims except the
+two inequalities. Since
+\[
+ \frac{f_z(x)}{r_z(x)}=\frac{K(x-b)(u-x)}{bx}\cdot\frac{bx-z}{x-z}
+\]
+and $b>1$, the ratio increases strictly in $z$ for each $x\in(b,d]$. So does
+its maximum. If $y=y_z<d$, the first-order condition for the logarithm is
+\[
+ \frac1{u-y}=T(z),\qquad
+ T(z)=\frac1{y-b}-\frac1{y-z}+\frac1{y-z/b}-\frac1y .
+\]
+From $bx-z>\sqrt b\,(x-z)$ one gets $T'(z)<0$ for $z\le b$. Therefore
+$T(z)\ge T(b)=1/(y(y-1))$, that is $u\le y^2$.
+\end{proof}
+
+For a resource price $\rho\ge0$ define
+\[
+ \beta_z(\rho)=\max\Bigl(0,\max_{b\le x\le d}\{f_z(x)-\rho r_z(x)\}\Bigr),
+ \qquad \chi_z(\rho)=g_z-\rho R_z-\beta_z(\rho)\le0 .
+\]
+The number $\chi_z$ is the advantage of a hit over the best use without a hit.
+Let $e_z(\rho)$ be $r_z$ at the maximiser. It is zero for $\rho>\eta_z$,
+decreases strictly from $R_z$ to $A_z=r_z(y_z)$ as $\rho$ goes from
+$\kappa_z=D_z(d)$ to $\eta_z$ if $y_z<d$, and equals $R_z$ below that range.
+At $\rho=\eta_z$ every value in $[0,A_z]$ is optimal on average.
+
+\begin{lemma}[Higher prices hit first]\label{le:order}
+If $\rho\ge\eta_{z_1}$, then $\chi_z(\rho)$ is nondecreasing in
+$z\in[z_1,b)$. It is strictly increasing wherever it is negative.
+\end{lemma}
+\begin{proof}
+$\chi_z(\rho)$ is locally Lipschitz in $z$, so we check its derivative.
+If the maximiser is $d$, then $\chi_z=0$, its largest possible value.
+If zero is optimal, the derivative is $\rho/(u-d)-K(d-b)/(bd)$. It is positive
+because
+\[
+ \rho\ge\eta_{z_1}\ge\frac{g_{z_1}}{R_{z_1}}
+ =\frac{K(d-b)(u-d)}{bd}\cdot\frac{bd-z_1}{d-z_1}
+ >\frac{K(d-b)(u-d)}{bd}.
+\]
+Otherwise the maximiser is some $x\in[y_z,d)$ with $\rho=D_z(x)$. By the
+envelope theorem the derivative is
+\[
+ (d-x)\left(\frac{\rho}{(u-d)(u-x)}-\frac{K}{xd}\right).
+\]
+Substituting $\rho=D_z(x)$, it is positive exactly when
+$d(x^2-z)(u-x)>x(u-z)(u-d)$. Lemma~\ref{le:shape} gives $x^2\ge y_z^2\ge u$,
+hence $x^2-z\ge u-z$. Also $d(u-x)>x(u-d)$ since $d>x$.
+\end{proof}
+
+Let $h_n,h_{n-1},\ldots$ be filled in this order until their sum is $w-p$.
+Put $E=p-\sum_jh_jR_j$. The largest feasible quote is reached when $E=0$, which
+agrees with Theorem~\ref{th:tail}. Define the \emph{critical atom} $i$ by
+\[
+ \sum_{j>i}m_jR_j\le p<\sum_{j\ge i}m_jR_j .
+\]
+It exists because the mean condition reads $p=\sum_jm_jr_j(b)$.
+
+\begin{theorem}[General upper envelope and curvature]\label{th:general}
+For every feasible quote $w$,
+\begin{equation}\label{eq:general}
+ F(w)=C_0+\sum_jh_jg_j
+ +\min_{\rho\ge0}\Bigl\{\rho E+\sum_j(m_j-h_j)\beta_j(\rho)\Bigr\}.
+\end{equation}
+Suppose $y_{z_i}<d$ for the critical atom $i$. Then $F$ has a strictly concave
+open segment if and only if
+\begin{equation}\label{eq:criterion}
+ p>m_iA_i+\sum_{j>i}m_je_j(\eta_i).
+\end{equation}
+If the inequality fails, $F$ is piecewise affine with at most $n$ pieces.
+\end{theorem}
+\begin{proof}
+\emph{Formula.} Let $\rho$ minimise the bracket. Total use at a price $\rho$ is
+$\sum_jh_jR_j+\sum_j(m_j-h_j)e_j(\rho)$. For $\rho<\eta_1$ every $e_j\ge A_j
+>r_j(b)$ and $R_j\ge A_j$, so use exceeds $\sum_jm_jr_j(b)=p$. Thus
+$\rho\ge\eta_1$. Let $\theta=\chi_l(\rho)$ for the atom $l$ filled last. By
+weak duality for Lemma~\ref{le:resource},
+\[
+ F(w)-C_0\le\rho p+\theta(w-p)
+ +\sum_jm_j\max\{\beta_j(\rho),\,g_j-\rho R_j-\theta\}.
+\]
+By Lemma~\ref{le:order} the second entry attains the maximum for $j>l$, the
+first for $j<l$, and they agree for $j=l$. The right side equals the value
+in~\eqref{eq:general}. Choosing optimal levels at $\rho$, mixed with direct
+revelation if $\rho=\eta_j$ for some $j$, uses exactly $E$ and attains it.
+
+\emph{Path of the price.} While atom $l$ is being hit, an increase $dh$ lowers
+$E$ by $R_l\,dh$ and the demand of the rest by $e_l(\rho)\,dh$. As
+$e_l\le R_l$, a minimiser $\rho(w)$ can be chosen nondecreasing. The slope of
+$F$ is $\chi_l(\rho(w))$. It is constant while $\rho$ is constant. If $\rho$
+increases then $e_l(\rho)<R_l$, and $\chi_l$ decreases strictly since
+$\chi_l'=e_l-R_l$.
+
+We claim $\rho(w)\le\eta_i$ can be chosen for all $w$. For $\rho>\eta_i$ only
+atoms $j>i$ have positive demand, at most $\sum_{j>i}(m_j-h_j)R_j$. While these
+atoms are being hit this is at most $E$ by the definition of $i$. When atom $i$
+is being hit they are exhausted.
+
+\emph{Sufficiency.} The right side of~\eqref{eq:criterion} is the largest
+demand at $\eta_i$ when $w=p$. If~\eqref{eq:criterion} holds, then
+$\rho(p)<\eta_i$. Let $q$ be the largest quote. There $E=0$ and, by the definition of $i$, a
+positive mass $\mu$ of atom $i$ has not been hit. If $\rho(w)$ stayed below
+some $\eta'<\eta_i$ as $w\uparrow q$, the demand would stay above
+$\mu e_i(\eta')>0$ while $E\to0$. Hence $\rho(w)\to\eta_i$.
+For $\rho\in(\kappa_i,\eta_i)$ the demand $e_i$ is continuous and strictly
+decreasing, so the minimiser is unique and continuous in $w$ there.
+Hence $\rho(w)$ passes continuously through the nonempty
+interval $(\max\{\rho(p),\kappa_i\},\eta_i)$. It may rest at some values, but there are
+finitely many pieces on each of which $\rho$ is constant or strictly
+increasing. On an increasing piece the slope of $F$ decreases strictly.
+
+\emph{Necessity.} If~\eqref{eq:criterion} fails, then $\rho(p)=\eta_i$ is an
+admissible choice. By monotonicity and the claim, $\rho(w)=\eta_i$ throughout.
+The slope is $\chi_l(\eta_i)$ while atom $l$ is hit, so $F$ has at most one
+affine piece per atom.
+\end{proof}
+
+\begin{corollary}[Every three-price law of this type]\label{co:triple}
+Let $n=2$, $a=z_1<c=z_2<b$ and let $t$ be the mass at $c$. Put
+\[
+ u_c=d+\Bigl(\frac1{d-b}-\frac1{d-c}+\frac1{d-c/b}-\frac1d\Bigr)^{-1}.
+\]
+If $u\ge u_c$ the upper envelope is piecewise affine for every $t$. If
+$d<u<u_c$ it has a strictly concave segment exactly when
+\begin{equation}\label{eq:window}
+ \frac{b-a}{(c-a)+(u-a)R_c}<t<\frac{b-a}{(c-a)+(u-a)A_c},
+\end{equation}
+where $R_c=(d-c)/(u-d)$, $A_c=(y-c)/(u-y)$ and $y\in(b,d)$ is the unique root of
+$D_c(y)r_c(y)=f_c(y)$. This window is never empty.
+\end{corollary}
+\begin{proof}
+The condition $u<u_c$ is $y_c<d$ by the first-order condition in
+Lemma~\ref{le:shape}. For $u\ge u_c$ also $y_a=d$, because $T$ decreases in $z$.
+Then every $e_j$ takes only the values $0$ and $R_j$, and $F$ is piecewise
+affine. Let $u<u_c$. The mean gives $p=\{(b-a)-t(c-a)\}/(u-a)$. If $c$ is
+critical, that is $p<tR_c$, then~\eqref{eq:criterion} reads $p>tA_c$. These are
+the two bounds. If $a$ is critical and $y_a<d$, the right side
+of~\eqref{eq:criterion} is at least $m_aA_a+tA_c>m_ar_a(b)+tr_c(b)=p$, so it
+fails. If $a$ is critical and $y_a=d$, then $\rho(w)\ge\eta_a$ by the first
+step of the previous proof and $\rho(w)\le\eta_a$ by the claim, so $F$ is
+piecewise affine. Finally $A_c<R_c$.
+\end{proof}
+For $L=-3$, $b=6/5$ and prices $1,11/10,7/5$ the window is
+$2/15<t<1/(2A+1/2)$, as in Theorem~\ref{th:family}.
+
+\subsection{The optimal rate of a fixed price grid}
+The bound $K\delta$ in Theorem~\ref{th:boxes} covers every number of dates.
+For one date a grid that contains $d$ does better.
+
+Let $G\ni b,d$ be a finite set of interior levels in $[b,d]$ with mesh
+$\delta$. Direct revelation of terminal prices is always allowed. Let $F_G$ be
+the value of the program in Lemma~\ref{le:resource} with every $\nu_j$ carried
+by $G$. It keeps the terminal law and the quote exact, and level $d$ may be
+used without counting a hit.
+
+\begin{theorem}[Second-order rate]\label{th:rate}
+For every feasible quote
+\[
+ 0\le F(w)-F_G(w)\le C\delta^2,\qquad
+ C=\frac18\sum_jm_j\Bigl(\max_{[b,d]}r_j'\Bigr)^2
+   \max_{[b,d]}\frac{|D_j'|}{r_j'} .
+\]
+If $F$ has a strictly concave segment, there is $c>0$ such that every set $G$
+of $N$ interior levels satisfies $\sup_w\{F(w)-F_G(w)\}\ge cN^{-2}$ for large
+$N$. The order $N^{-2}$ is therefore optimal for a grid used at all quotes.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{le:resource} gives $F_G\le F$. In an optimal plan for $F$ replace
+mass of atom $j$ at $x$ by a mixture of the two neighbouring grid levels that
+preserves $r_j$. Resource use and hits do not change. As a function of
+$e=r_j(x)$ the loss has second derivative $D_j'/r_j'$. The error of linear
+interpolation on a step of length at most $\delta\max r_j'$ gives $C$, with the
+maxima taken for each $j$.
+
+For the lower bound take a compact part of the curved segment on which one
+atom $l$ is being hit, the price $\rho(w)$ increases strictly and avoids all
+$\eta_j$, and the remaining mass of some atom $s$ with interior level
+$x_s(\rho(w))$ is at least $\mu>0$. Such an atom exists, since otherwise demand
+would be locally constant and $\rho$ could not adjust. Use the duals
+$(\rho(w),\theta(w))$ of the unrestricted problem. The loss of any plan on $G$
+is at least the sum of its complementary slackness gaps. If at least $\mu/2$ of
+the mass of $s$ does not hit, the gap is at least $(\mu/2)c_1\min\{\Delta^2,1\}$
+where $\Delta$ is the distance from $x_s(\rho(w))$ to $G$. This uses the
+strict decrease of $D_s$ and $\beta_s(\rho)>0$. Otherwise at least $\mu/2$
+more of $s$ hits than in the optimal plan. If $s<l$, its hits cost
+$\theta-\chi_s>0$ per unit. If $s=l$, equal mass must be withdrawn from the
+hits of atoms $j>l$, at cost $\chi_j-\theta>0$ per unit. Both are bounded below
+on the compact part by Lemma~\ref{le:order}, as $\chi_l<0$ there. The levels
+$x_s(\rho(w))$ fill an interval, and $N$ points leave some point of it at
+distance at least $c_2/N$.
+\end{proof}
+
+\paragraph{What remains open.}
+The argument needs one interior date, one terminal atom above $b$ and
+$b>1$. With several upper atoms the shadow price of the mean is a minimum of
+several functions of $x$, and Lemma~\ref{le:order} has no direct analogue.
+Atoms between $b$ and $d$ can supply mean to lower atoms. With several
+interior dates a unit of lower mass can collect loss at more than one record,
+so the problem no longer separates in this way. Section~\ref{sec:frequent}
+shows how much of the touch effect survives when dates are added.

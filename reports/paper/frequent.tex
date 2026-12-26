@@ -1,0 +1,130 @@
+\section{Frequent observation}\label{sec:frequent}
+
+\subsection{The cost as a strip of one-touch claims}
+The curvature results above use one interior date. We now ask what remains
+when observations are frequent. Let $\mu$ be any integrable law on
+$(0,\infty)$ with mean $b$, $1<b<d$, and let $M=\max(S_0,\ldots,S_{k+1})$
+include the terminal price. For $m>b$ let $\tau_m$ be the first date with
+$S\ge m$. Write $C_+$ for the expected cost and
+\[
+ \Lambda=\int \max\{0,-V(b,z)\}\,\mu(dz),
+\]
+which depends on the terminal law alone.
+
+\begin{proposition}[Strip identity]\label{prop:strip}
+Every martingale with $S_0=b$ and terminal law $\mu$ satisfies
+\begin{equation}\label{eq:strip}
+ C_+=\Lambda+K\int_b^d\Bigl\{\Bigl(1-\frac1m\Bigr)\Pr(M\ge m)
+ -\frac{\E[(S_{\tau_m}-m)\mathbf1_{\{M\ge m\}}]}{m^2}\Bigr\}\,dm .
+\end{equation}
+If paths are continuous and observed continuously, the last term is zero.
+The terminal law and the one-touch probabilities at all levels in $(b,d]$
+then determine the expected cost.
+\end{proposition}
+\begin{proof}
+For fixed $z$ we have $-\partial_xV(x,z)=K(1-z/x^2)$, and $V(d,z)=0$.
+For $M\ge Z$ this gives on each path
+\[
+ V_+(b,Z)-V_+(M,Z)=\max\{0,-V(b,Z)\}
+ +K\int_b^d\Bigl(1-\frac{Z}{m^2}\Bigr)\mathbf1_{\{M\ge m\}}\,dm .
+\]
+Indeed, if $M\ge d$ the integral is $V(b,Z)$. If $M<d$ then $Z<d$, both
+wealths are nonnegative and the integral is $V(b,Z)-V(M,Z)$. The event
+$\{M\ge m\}$ is known at $\tau_m$, so optional sampling replaces $Z$ by
+$S_{\tau_m}$ in the expectation. Split $S_{\tau_m}=m+(S_{\tau_m}-m)$.
+\end{proof}
+Payoffs of the maximum that are linear in the terminal price are classical
+candidates for such representations. See \citet{hobson1998} for the lookback
+option. Equation~\eqref{eq:strip} applies this idea to the reset and keeps
+the overshoot of a discretely observed path, which drives the rate below.
+
+\begin{corollary}[Finitely many touch quotes]\label{co:strip}
+Let paths be continuous and observed continuously. Suppose the one-touch
+probabilities are known at $N$ equally spaced levels in $(b,d]$ ending at $d$,
+where the value is $w$. Then the terminal law and these quotes determine $C_+$
+up to an interval of length at most
+$K(1-1/d)(1-w)(d-b)/N$.
+\end{corollary}
+\begin{proof}
+The touch probability is nonincreasing in the level and at most one. Bound it
+on each cell by its two end values. The differences telescope.
+\end{proof}
+
+\subsection{The touch quote loses its effect on the upper bound}
+Let $H(m)$ be the largest value of $\Pr(M\ge m)$ over martingales with terminal
+law $\mu$. By Theorem~\ref{th:tail}, with $m$ in place of $d$, $H(m)$ is the
+largest $h\in[0,1]$ with $\int_0^hQ(s)\,ds\ge mh$. Put
+\[
+ F_\infty=\Lambda+K\int_b^d\Bigl(1-\frac1m\Bigr)H(m)\,dm .
+\]
+
+\begin{theorem}[Exact order in the number of dates]\label{th:frequent}
+For every $k\ge1$ and every feasible quote $w$,
+\begin{equation}\label{eq:frequent}
+ \frac{K(d-b)^2}{2d^2}\,\frac{w}{k+1}
+ \;\le\; F_\infty-F_k(w)\;\le\;\frac{K(d-b)}{k}.
+\end{equation}
+Hence $F_k(w)$ converges to a limit that does not depend on $w$. If some
+feasible quote is positive, the order $1/k$ is exact for each such quote.
+\end{theorem}
+\begin{proof}
+\emph{Lower estimate.} In~\eqref{eq:strip} use $\Pr(M\ge m)\le H(m)$ and
+$m\le d$. It remains to bound $\int_b^d(S_{\tau_m}-m)\,dm$ from below on
+$\{M\ge d\}$. The successive records of such a path cut $[b,d]$ into at most
+$k+1$ pieces. On a piece of length $\ell$ the integral is at least
+$\ell^2/2$. By the Cauchy--Schwarz inequality the sum is at least
+$(d-b)^2/\{2(k+1)\}$. This event has probability $w$.
+
+\emph{Upper estimate.} The Az\'ema--Yor construction \citep{azemayor1979}
+gives a continuous martingale $N$ from $b$ with terminal value $Z\sim\mu$
+whose maximum has the tail $H$ at every level at once. By~\eqref{eq:strip} its
+cost is $F_\infty$. Put $x_j=b+j(d-b)/k$. At date $j<k$ let the observed price
+be $N$ stopped at its first visit to $x_j$ or at its end. At date $k$ toss an
+independent coin. On heads observe $N$ stopped at $x_k=d$. On tails repeat the
+price of date $k-1$. At maturity reveal $Z$. This is a martingale with
+terminal law $\mu$. Paths with $Z\ge d$ hit in either case. The hit probability
+is $p$ on tails and $H(d)$ on heads, so a coin exists for every feasible $w$.
+On each path the observed maximum, capped at $d$, is below the capped maximum
+of $N$ by at most $(d-b)/k$. The cost is nondecreasing in the capped maximum
+with slope at most $K$.
+\end{proof}
+
+Thus the touch quote has two different roles. The minimum
+in~\eqref{eq:minimumtail} is the same for every $k$ and increases with $w$.
+The maximum varies with $w$ by at most $K(d-b)/k$. The slopes and the strict
+concavity of Sections~\ref{sec:multi} and~\ref{sec:general} therefore matter
+only when observation is sparse. A quote at $d$ alone cannot lower a robust
+upper bound by more than this amount. By Corollary~\ref{co:strip} quotes at
+intermediate levels can.
+
+\begin{table}[htbp]
+\caption{Upper bound over all feasible touch quotes, middle mass 0.2}
+\label{tab:dates}
+\centering\small
+\begin{tabular*}{0.9\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Interior dates & Largest & Smallest & Range\\
+\midrule
+1 & 16.8019 & 15.4286 & 1.3734\\
+2 & 19.8354 & 19.7597 & 0.0757\\
+3 & 21.4514 & 21.4514 & 0.0000\\
+4 & 22.3482 & 22.3482 & 0.0000\\
+6 & 23.2657 & 23.2657 & 0.0000\\
+8 & 23.7314 & 23.7314 & 0.0000\\
+\midrule
+Limit & 25.2003 & 25.2003 & 0\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{0.9\linewidth}\footnotesize
+Percentage points of pre-trigger wealth. The rows are record programs of
+Theorem~\ref{th:record} at six quotes on one grid of 24 equal steps in $[b,d]$
+plus a level $10^{-7}$ below $d$. They are lower estimates of $F_k(w)$.
+The limit is $F_\infty$.
+\end{minipage}
+\end{table}
+
+In Table~\ref{tab:dates} the range is already zero to the displayed precision
+at three dates, well before~\eqref{eq:frequent} would require it. For two
+terminal prices Corollary~\ref{co:flat} explains such behaviour. We do not
+have a corresponding criterion for general laws.

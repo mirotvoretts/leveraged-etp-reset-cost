@@ -77,7 +77,9 @@ to the return and realised variance of the underlying.
 a target leverage ratio. In both cases the economic question differs
 from the one here. Even with zero trading costs and a single reset, the
 holder's payoff depends on which observation sets the new reference
-level. Jumps add a separate risk, since the underlying can remain
+level. \citet{coxkinsley2019} derive robust bounds for European options on a
+continuously rebalanced leveraged fund. They do not study a reset at an
+observed extreme. Jumps add a separate risk, since the underlying can remain
 positive while a leveraged claim loses its entire value
 \citep{figueroa2018}.
 
@@ -121,6 +123,11 @@ a lower envelope for general terminal laws, an exact upper bound for a
 three-price family and two linear programs for finite terminal support.
 Changing only the terminal masses can turn a piecewise linear upper
 bound into one with a strictly concave segment.
+Section~\ref{sec:general} gives the exact criterion for this curvature with one
+observation, any inverse leverage and any number of prices below the trigger.
+Section~\ref{sec:frequent} shows its limits. As the number $k$ of observations
+grows, the upper bound loses its dependence on the touch probability, and the
+gap to the limit has exact order $1/k$. The lower bound keeps its dependence.
 The diffusion calculations in Section~\ref{sec:model} serve
 as benchmarks. The leading sampling fraction there reflects the
 classical Brownian maximum calculation of \citet{janssen2009}.
