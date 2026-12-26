@@ -68,7 +68,7 @@ print(f"{restrike.continuous_cost_pp(contract, scale):.3f} pp")
   <img src="reports/figures/monitoring.png?raw=true" width="70%" />
 </p>
 
-See the notebooks on [the diffusion benchmark](notebooks/1.0-ip-research.ipynb), [two terminal prices](notebooks/2.0-ip-bounds.ipynb) and [general terminal laws](notebooks/3.0-ip-records.ipynb) for more details.
+See the notebooks on [the diffusion benchmark](notebooks/01-monitoring-cost-ipanov-27_12_2026.ipynb), [two terminal prices](notebooks/02-binary-bounds-ipanov-27_12_2026.ipynb) and [general terminal laws](notebooks/03-terminal-laws-ipanov-27_12_2026.ipynb) for more details.
 
 ## Main Results
 
@@ -93,9 +93,9 @@ Restart and run all cells. Each notebook rewrites its files in `reports/tables` 
 
 | Notebook | Paper | Module |
 |---|---|---|
-| [`1.0-ip-research`](notebooks/1.0-ip-research.ipynb) | Sections 1 and 2 | `restrike.py` |
-| [`2.0-ip-bounds`](notebooks/2.0-ip-bounds.ipynb) | Section 3 | `frontier.py` |
-| [`3.0-ip-records`](notebooks/3.0-ip-records.ipynb) | Section 4 | `records.py`, `certificate.py` |
+| [`01-monitoring-cost`](notebooks/01-monitoring-cost-ipanov-27_12_2026.ipynb) | Sections 1 and 2 | `restrike.py` |
+| [`02-binary-bounds`](notebooks/02-binary-bounds-ipanov-27_12_2026.ipynb) | Section 3 | `frontier.py` |
+| [`03-terminal-laws`](notebooks/03-terminal-laws-ipanov-27_12_2026.ipynb) | Section 4 | `records.py`, `certificate.py` |
 
 ### Section 4 outputs
 
