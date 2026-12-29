@@ -123,18 +123,19 @@ For every feasible quote $w$,
  F(w)=C_0+\sum_jh_jg_j
  +\min_{\rho\ge0}\Bigl\{\rho E+\sum_j(m_j-h_j)\beta_j(\rho)\Bigr\}.
 \end{equation}
-Suppose $y_{z_i}<d$ for the critical atom $i$. Then $F$ has a strictly concave
-open segment if and only if
+For the critical atom $i$, $F$ has a strictly concave open segment if and only if
 \begin{equation}\label{eq:criterion}
  p>m_iA_i+\sum_{j>i}m_je_j(\eta_i).
 \end{equation}
-If the inequality fails, $F$ is piecewise affine with at most $n$ pieces.
+If the inequality fails, $F$ is piecewise affine with at most $n$ pieces. In
+particular it fails whenever $y_{z_i}=d$.
 \end{theorem}
 \begin{proof}
 \emph{Formula.} Let $\rho$ minimise the bracket. Total use at a price $\rho$ is
 $\sum_jh_jR_j+\sum_j(m_j-h_j)e_j(\rho)$. For $\rho<\eta_1$ every $e_j\ge A_j
 >r_j(b)$ and $R_j\ge A_j$, so use exceeds $\sum_jm_jr_j(b)=p$. Thus
-$\rho\ge\eta_1$. Let $\theta=\chi_l(\rho)$ for the atom $l$ filled last. By
+$\rho\ge\eta_1$. Let $\theta=\chi_l(\rho)$ for the atom $l$ filled last, with
+$l=n$ and $h_n=0$ if $w=p$. By
 weak duality for Lemma~\ref{le:resource},
 \[
  F(w)-C_0\le\rho p+\theta(w-p)
@@ -157,12 +158,20 @@ atoms $j>i$ have positive demand, at most $\sum_{j>i}(m_j-h_j)R_j$. While these
 atoms are being hit this is at most $E$ by the definition of $i$. When atom $i$
 is being hit they are exhausted.
 
+\emph{The case $y_{z_i}=d$.} We show that~\eqref{eq:criterion} fails. Here
+$A_i=R_i$ and $\eta_i=g_i/R_i$. The function $G$ of Lemma~\ref{le:shape} is
+nonnegative at $d$ for $z=z_i$, so $\kappa_i\ge\eta_i$. Let $j>i$. If $y_{z_j}=d$,
+then $e_j(\eta_i)=R_j$ because $\eta_j>\eta_i$. If $y_{z_j}<d$, then
+$u\le y_{z_j}^2<d^2$. In this case $D_z(d)=K(1-z/d^2)(u-d)^2/(u-z)$ increases
+strictly in $z$, so $\kappa_j>\kappa_i\ge\eta_i$ and again $e_j(\eta_i)=R_j$. The
+right side of~\eqref{eq:criterion} is therefore $\sum_{j\ge i}m_jR_j$, which exceeds
+$p$ by the definition of $i$.
+
 \emph{Sufficiency.} The right side of~\eqref{eq:criterion} is the largest
-demand at $\eta_i$ when $w=p$. If~\eqref{eq:criterion} holds, then
-$\rho(p)<\eta_i$. Let $q$ be the largest quote. There $E=0$ and, by the definition of $i$, a
-positive mass $\mu$ of atom $i$ has not been hit. If $\rho(w)$ stayed below
+demand at $\eta_i$ when $w=p$. If~\eqref{eq:criterion} holds, then $y_{z_i}<d$ and
+$\rho(p)<\eta_i$. Let $q$ be the largest quote. There $E=0$ and, by the definition of $i$, a positive mass $\bar m$ of atom $i$ has not been hit. If $\rho(w)$ stayed below
 some $\eta'<\eta_i$ as $w\uparrow q$, the demand would stay above
-$\mu e_i(\eta')>0$ while $E\to0$. Hence $\rho(w)\to\eta_i$.
+$\bar m e_i(\eta')>0$ while $E\to0$. Hence $\rho(w)\to\eta_i$.
 For $\rho\in(\kappa_i,\eta_i)$ the demand $e_i$ is continuous and strictly
 decreasing, so the minimiser is unique and continuous in $w$ there.
 Hence $\rho(w)$ passes continuously through the nonempty
@@ -170,8 +179,9 @@ interval $(\max\{\rho(p),\kappa_i\},\eta_i)$. It may rest at some values, but th
 finitely many pieces on each of which $\rho$ is constant or strictly
 increasing. On an increasing piece the slope of $F$ decreases strictly.
 
-\emph{Necessity.} If~\eqref{eq:criterion} fails, then $\rho(p)=\eta_i$ is an
-admissible choice. By monotonicity and the claim, $\rho(w)=\eta_i$ throughout.
+\emph{Necessity.} If~\eqref{eq:criterion} fails, then $\rho(p)=\eta_i$ is an admissible
+choice. Indeed the largest demand at $\eta_i$ is at least $p$, and the smallest is
+$\sum_{j>i}m_je_j(\eta_i)\le\sum_{j>i}m_jR_j\le p$. By monotonicity and the claim, $\rho(w)=\eta_i$ throughout.
 The slope is $\chi_l(\eta_i)$ while atom $l$ is hit, so $F$ has at most one
 affine piece per atom.
 \end{proof}
@@ -236,18 +246,24 @@ maxima taken for each $j$.
 For the lower bound take a compact part of the curved segment on which one
 atom $l$ is being hit, the price $\rho(w)$ increases strictly and avoids all
 $\eta_j$, and the remaining mass of some atom $s$ with interior level
-$x_s(\rho(w))$ is at least $\mu>0$. Such an atom exists, since otherwise demand
+$x_s(\rho(w))$ is at least $\bar m>0$. Such an atom exists, since otherwise demand
 would be locally constant and $\rho$ could not adjust. Use the duals
 $(\rho(w),\theta(w))$ of the unrestricted problem. The loss of any plan on $G$
-is at least the sum of its complementary slackness gaps. If at least $\mu/2$ of
-the mass of $s$ does not hit, the gap is at least $(\mu/2)c_1\min\{\Delta^2,1\}$
-where $\Delta$ is the distance from $x_s(\rho(w))$ to $G$. This uses the
-strict decrease of $D_s$ and $\beta_s(\rho)>0$. Otherwise at least $\mu/2$
+is at least the sum of its complementary slackness gaps. If at least $\bar m/2$ of
+the mass of $s$ does not hit, the gap is at least $(\bar m/2)c_1\min\{\Delta^2,1\}$
+where $\Delta$ is the distance from $x_s(\rho(w))$ to $G$. To see this, note
+that mass of $s$ at a level $x$ loses
+$\beta_s(\rho)-f_s(x)+\rho r_s(x)$ against the dual bound. The derivative of this
+loss in $x$ is $(\rho-D_s(x))r_s'(x)$. It vanishes at $x_s(\rho)$, and $D_s$
+decreases there with a slope bounded away from zero, so the loss is at least a
+multiple of the squared distance. Mass of $s$ that is revealed directly loses
+$\beta_s(\rho)>0$. Otherwise at least $\bar m/2$
 more of $s$ hits than in the optimal plan. If $s<l$, its hits cost
 $\theta-\chi_s>0$ per unit. If $s=l$, equal mass must be withdrawn from the
 hits of atoms $j>l$, at cost $\chi_j-\theta>0$ per unit. Both are bounded below
-on the compact part by Lemma~\ref{le:order}, as $\chi_l<0$ there. The levels
-$x_s(\rho(w))$ fill an interval, and $N$ points leave some point of it at
+on the compact part by Lemma~\ref{le:order}, as $\chi_l<0$ there. The level $x_s(\rho)$ is
+continuous and strictly monotone in $\rho$, and $\rho(w)$ is continuous and strictly
+increasing. The levels $x_s(\rho(w))$ therefore fill an interval, and $N$ points leave some point of it at
 distance at least $c_2/N$.
 \end{proof}
 
