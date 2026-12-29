@@ -5,9 +5,12 @@ other terminal prices below the trigger. The limit over the number of dates
 holds for every finite terminal law. No random numbers are used.
 """
 
+import dataclasses
 import math
-from typing import NamedTuple
+from typing import NamedTuple, Self
 
+import numpy as np
+from numpy import typing as npt
 from scipy import integrate
 from scipy import optimize
 
@@ -246,6 +249,118 @@ def limit_constant(law: records.Law) -> float:
         epsabs=1e-12,
     )
     return 0.5 * root**2
+
+
+@dataclasses.dataclass(frozen=True)
+class Tail:
+    """Largest touch probabilities for a law with many prices.
+
+    Between two neighbouring tail means the last price used is constant, so
+    the probability is an explicit function of the level.
+    """
+
+    law: records.Law
+    edges: records.Vector
+    lows: records.Vector
+    weights: records.Vector
+
+    @classmethod
+    def build(cls, law: records.Law) -> Self:
+        """Finds the levels at which the last price of the tail changes."""
+        prices: records.Vector = np.array(law.prices[::-1])
+        masses: records.Vector = np.array(law.masses[::-1])
+        alive: records.Vector = np.cumsum(masses)
+        means: records.Vector = np.cumsum(prices * masses) / alive
+        inside: records.Vector = np.array(
+            [x for x in means[::-1] if law.start < x < law.barrier]
+        )
+        edges: records.Vector = np.concatenate(
+            ([law.start], inside, [law.barrier])
+        )
+        middle: records.Vector = 0.5 * (edges[1:] + edges[:-1])
+        order: npt.NDArray[np.intp] = np.searchsorted(-means, -middle)
+        order = np.minimum(order, len(prices) - 1)
+        lows: records.Vector = prices[order]
+        above: records.Vector = alive[order] * (means[order] - lows)
+        return cls(law, edges, lows, above)
+
+    def probability(self, level: records.Vector) -> records.Vector:
+        """Returns the largest touch probability at each level."""
+        cell: npt.NDArray[np.intp] = self.cell(level)
+        return self.weights[cell] / (level - self.lows[cell])
+
+    def cell(self, level: records.Vector) -> npt.NDArray[np.intp]:
+        """Returns the interval of each level."""
+        found: npt.NDArray[np.intp] = np.searchsorted(
+            self.edges, level, side="right"
+        )
+        return np.clip(found - 1, 0, len(self.lows) - 1)
+
+    def nodes(self) -> tuple[records.Vector, records.Vector]:
+        """Returns Gauss points and weights on every interval."""
+        points, weights = np.polynomial.legendre.leggauss(12)
+        half: records.Vector = 0.5 * np.diff(self.edges)[:, None]
+        centre: records.Vector = self.edges[:-1, None] + half
+        return centre + half * points, half * weights
+
+    def density(self, level: records.Vector) -> records.Vector:
+        """Returns the square root whose integral sets the optimal levels."""
+        scale: float = self.law.leverage * (self.law.leverage - 1.0)
+        gap: records.Vector = level - self.lows[self.cell(level)]
+        weight: records.Vector = 1.0 / level**2 + (1.0 - 1.0 / level) / gap
+        return np.sqrt(scale * self.probability(level) * weight)
+
+    def immediate(self, price: float) -> float:
+        """Returns wealth after a reset at the trigger without a floor."""
+        lever: float = self.law.leverage
+        equity: float = 1.0 + lever * (self.law.start - 1.0)
+        return equity * (1.0 + lever * (price / self.law.start - 1.0))
+
+    def baseline(self) -> float:
+        """Returns the cost that depends on the terminal law alone."""
+        return sum(
+            mass * max(0.0, -self.immediate(price))
+            for price, mass in zip(
+                self.law.prices, self.law.masses, strict=True
+            )
+        )
+
+    def limit(self) -> float:
+        """Returns the upper bound for frequent observation."""
+        level, weight = self.nodes()
+        scale: float = self.law.leverage * (self.law.leverage - 1.0)
+        value: records.Vector = (1.0 - 1.0 / level) * self.probability(level)
+        return self.baseline() + scale * float(np.sum(weight * value))
+
+    def constant(self) -> float:
+        """Returns the limit of the number of dates times the gap."""
+        level, weight = self.nodes()
+        return 0.5 * float(np.sum(weight * self.density(level))) ** 2
+
+    def plan_cost(self, dates: int) -> float:
+        """Returns the cost of the levels that split the integral equally."""
+        fine: records.Vector = np.linspace(
+            self.law.start, self.law.barrier, 200_001
+        )
+        middle: records.Vector = 0.5 * (fine[1:] + fine[:-1])
+        step: float = fine[1] - fine[0]
+        total: records.Vector = np.concatenate(
+            ([0.0], np.cumsum(self.density(middle)) * step)
+        )
+        levels: records.Vector = np.interp(
+            np.linspace(0.0, total[-1], dates + 1), total, fine
+        )
+        if np.any(self.lows[self.cell(levels[1:])] >= levels[:-1]):
+            raise ValueError("Use more dates for this law.")
+
+        target: records.Vector = levels[
+            np.clip(np.searchsorted(levels, middle), 1, dates)
+        ]
+        chance: records.Vector = self.probability(target)
+        value: records.Vector = (1.0 - 1.0 / middle) * chance
+        value -= (target - middle) * chance / middle**2
+        scale: float = self.law.leverage * (self.law.leverage - 1.0)
+        return self.baseline() + scale * float(np.sum(value)) * step
 
 
 def continuous_tail(law: records.Law, level: float, quote: float) -> float:

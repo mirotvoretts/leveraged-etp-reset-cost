@@ -141,6 +141,23 @@ class EnvelopeTest(unittest.TestCase):
                 dates * (limit - value), constant, delta=0.06 / dates
             )
 
+    def test_many_prices(self) -> None:
+        """The vectorised tail agrees with the scalar functions."""
+        generator: np.random.Generator = np.random.default_rng(3)
+        for count in (1, 3, 8, 20):
+            law: records.Law = random_law(generator, count)
+            tail: envelope.Tail = envelope.Tail.build(law)
+            for level in generator.uniform(law.start, law.barrier, 20):
+                chance, _ = envelope.touch_tail(law, float(level))
+                found: records.Vector = tail.probability(np.array([level]))
+                self.assertAlmostEqual(float(found[0]), chance, places=10)
+            limit: float = envelope.limit_upper(law)
+            constant: float = envelope.limit_constant(law)
+            self.assertAlmostEqual(tail.limit(), limit, places=9)
+            self.assertAlmostEqual(tail.constant(), constant, places=9)
+            gap: float = 512 * (limit - tail.plan_cost(512))
+            self.assertAlmostEqual(gap / constant, 1.0, delta=0.02)
+
     def test_continuous_paths(self) -> None:
         """The quote binds for continuous paths, except at its maximum."""
         law: records.Law = records.family_law(0.2)
