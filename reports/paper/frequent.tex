@@ -135,16 +135,15 @@ in~\eqref{eq:minimumtail} is the same for every $k$ and increases with $w$.
 The maximum varies with $w$ by at most $K(d-b)/k$. The slopes and the strict
 concavity of Sections~\ref{sec:multi} and~\ref{sec:general} therefore matter
 only when observation is sparse. A quote at $d$ alone cannot lower this
-upper bound by more than that amount. Here a touch means a touch at an
-observation. This matters, as Proposition~\ref{prop:continuous} shows.
+upper bound by more than that amount. By Corollary~\ref{co:strip} quotes at
+intermediate levels can. Here a touch means a touch at an observation. This matters, as Proposition~\ref{prop:continuous} shows.
 
 The theorem does not need jumps. Any martingale $(S_0,\ldots,S_{k+1})$ has the
 law of a continuous martingale seen at $k+2$ fixed times. To see this, embed the
 conditional law of each step in a Brownian motion by a stopping time that keeps
 the stopped motion uniformly integrable, and run it on a finite clock between the
 two times. Hence $F_k(w)$ is the same for continuous paths, as long as only the
-$k+2$ prices are observed. By Corollary~\ref{co:strip} quotes at
-intermediate levels can.
+$k+2$ prices are observed.
 
 \begin{table}[htbp]
 \caption{Upper bound over all feasible touch quotes, middle mass 0.2}
@@ -233,8 +232,8 @@ essential. Many observations at discrete dates leave the upper bound free of the
 limit. Observation of a continuous path at all times does not.
 
 \subsection{The sharp constant}
-Suppose now that $\mu$ puts positive mass strictly above $d$. An atom at $d$ alone
-is not enough. For $m\in[b,d)$ let
+Suppose now that $\mu$ puts positive mass strictly above $d$. The proof below does not
+cover an atom at $d$ alone. For $m\in[b,d)$ let
 $q(m)\le m$ be the lowest price in the upper tail of mass $H(m)$, taken right
 continuous in $m$, and let $q(d)=q(d-)$. It is nondecreasing, and $q(b)$ is the lower end of the support
 of $\mu$. If $Q(s)>d$ then $\int_0^sQ\ge ms$, so $s\le H(m)$. The upper tail
