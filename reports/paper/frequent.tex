@@ -37,7 +37,7 @@ $\{M\ge m\}$ is known at $\tau_m$, so optional sampling replaces $Z$ by
 $S_{\tau_m}$ in the expectation. Split $S_{\tau_m}=m+(S_{\tau_m}-m)$.
 \end{proof}
 Payoffs of the maximum that are linear in the terminal price are classical
-candidates for such representations. See \citet{hobson1998} for the lookback
+candidates for such representations. See Hobson~\cite{hobson1998} for the lookback
 option. Equation~\eqref{eq:strip} applies this idea to the reset and keeps
 the overshoot of a discretely observed path, which drives the rate below.
 
@@ -61,7 +61,7 @@ largest $h\in[0,1]$ with $\int_0^hQ(s)\,ds\ge mh$. Put
  F_\infty=\Lambda+K\int_b^d\Bigl(1-\frac1m\Bigr)H(m)\,dm .
 \]
 
-The value $F_\infty$ itself is close to known results. \citet{hobsonklimmek2013}
+The value $F_\infty$ itself is close to known results. Hobson and Klimmek~\cite{hobsonklimmek2013}
 show, for laws of bounded support and a continuously differentiable dependence
 on the maximum, that the Az\'ema--Yor embedding maximises $\E[F(Z,M)]$ over
 uniformly integrable embeddings when $\partial_sF(z,s)/(s-z)$ increases in $z$.
@@ -70,13 +70,13 @@ the ratio in $z$ is $K(1-1/s)/(s-z)^2>0$ because $s\ge b>1$. The jump of
 the derivative at $d$ and the floor fall outside their assumptions. For laws of
 unbounded support they need further conditions, which we do not verify. The
 proof below does not rely on their theorem.
-\citet{lysenko2015} extends the result by mass transport to some costs that are
+Lysenko~\cite{lysenko2015} extends the result by mass transport to some costs that are
 not continuous.
 
 Paths with jumps and touch quotes have also been studied together.
-\citet{forde2019} proves pathwise duality for barrier claims on such paths,
+Forde~\cite{forde2019} proves pathwise duality for barrier claims on such paths,
 given vanilla prices at all strikes, and adds one-touch quotes at all levels.
-The attainable laws of the maximum come from \citet{kertzrosler1990}: with jumps,
+The attainable laws of the maximum come from Kertz and R\"osler~\cite{kertzrosler1990}: with jumps,
 every law between $\mu$ and the law with tail $H$ in stochastic order is possible.
 In particular, a feasible quote at $d$ does not lower the largest touch
 probability at any level below $d$. This is the reason why the limit below can
@@ -102,7 +102,7 @@ $k+1$ pieces. On a piece of length $\ell$ the integral is at least
 $\ell^2/2$. By the Cauchy--Schwarz inequality the sum is at least
 $(d-b)^2/\{2(k+1)\}$. This event has probability $w$.
 
-\emph{Upper estimate.} The Az\'ema--Yor construction \citep{azemayor1979}
+\emph{Upper estimate.} The Az\'ema--Yor construction~\cite{azemayor1979}
 gives a continuous martingale $N$ from $b$ with terminal value $Z\sim\mu$
 whose maximum has the tail $H$ at every level at once. By~\eqref{eq:strip} its
 cost is $F_\infty$. Put $x_j=b+j(d-b)/k$. At date $j<k$ let the observed price
@@ -166,10 +166,10 @@ have a corresponding criterion for general laws.
 
 \subsection{Continuous paths are different}
 The plans behind Theorem~\ref{th:frequent} wait just below the barrier and then
-jump across it. A continuous path cannot do this. \citet{tsuzuki2014} bounds one
+jump across it. A continuous path cannot do this. Tsuzuki~\cite{tsuzuki2014} bounds one
 one-touch price given a second one for continuous martingales.
-\citet{spoida2014} characterises the continuous models that match finitely many
-vanilla and barrier prices. See also \citet{liu2026}. The next estimate applies the first
+Spoida~\cite{spoida2014} characterises the continuous models that match finitely many
+vanilla and barrier prices. See also Liu~\cite{liu2026}. The next estimate applies the first
 idea to our cost.
 
 \begin{proposition}[The quote binds for continuous paths]\label{prop:continuous}
@@ -246,14 +246,33 @@ $\int_{x_{i-1}}^{x_i}\sqrt{gH}=\Gamma/k$. Use the construction of
 Theorem~\ref{th:frequent}, but on tails stop $N$ at $d-\varepsilon$ in place of
 $x_k$. The terminal law is still $\mu$. Tails now hit only if $Z\ge d$, and heads
 hit with probability $H(d)$, so one coin gives the exact quote $w$ for every
-$\varepsilon$. Let $m\in(x_{i-1},x_i]$. A path of $N$ whose maximum is below
-$x_i$ ends at or below $q(x_i)$. For large $k$ the steps are shorter than the
-lower bound on $m-q$, so $q(x_i)<x_{i-1}$ and such a path is never observed at
-$m$. Hence $P(m)=H(x_i)$ and $O(m)=(x_i-m)H(x_i)$, up to an error on the last
-step that comes from the tails and vanishes as $\varepsilon\downarrow0$. By
-$H'=-H/(m-q)$ the deficit on step $i$ is then at most
-$\frac12g(x_i)H(x_i)(x_i-x_{i-1})^2+C(k^{-1}+\omega_i)k^{-2}$, where $\omega_i$
-is the increase of $q$ on the step. The sum is
+$\varepsilon$.
+
+Let $m\in(x_{i-1},x_i]$. A path of $N$ whose maximum is below $x_i$ ends at or
+below $q(x_i)$. For large $k$ the steps are shorter than the lower bound on
+$m-q$, so $q(x_i)<x_{i-1}$ and such a path is never observed at $m$ or above. A
+path whose maximum is at least $x_i$ is observed at most at $x_{i-1}$ before
+date $i$ and exactly at $x_i$ at date $i$. For $i<k$, and for $i=k$ on heads, the
+event $\{M\ge m\}$ is therefore $\{\max N\ge x_i\}$, and $S_{\tau_m}=x_i$ on it.
+This gives $P(m)=H(x_i)$ and $O(m)=(x_i-m)H(x_i)$. On tails the same argument
+holds for $m\le d-\varepsilon$ with $d-\varepsilon$ in place of $x_k$. The levels
+in $(d-\varepsilon,d]$ add at most $C\varepsilon$ to the deficit. Since $H$ is
+continuous, the deficit of the last step on tails tends to that on heads as
+$\varepsilon\downarrow0$ with $k$ fixed.
+
+Up to this vanishing term, \eqref{eq:strip} gives the deficit on step $i$ as
+\[
+ K\int_{x_{i-1}}^{x_i}\Bigl\{\Bigl(1-\frac1m\Bigr)\{H(m)-H(x_i)\}
+ +\frac{(x_i-m)H(x_i)}{m^2}\Bigr\}\,dm .
+\]
+Here $H(m)-H(x_i)=\int_m^{x_i}H(u)/(u-q(u))\,du$.
+Let $\omega_i$ be the increase of $q$ on the step. There $H(m)$, $1/m$ and
+$1/(m-q(m))$ differ from their values at $x_i$ by at most $C(k^{-1}+\omega_i)$.
+With these values frozen the braces equal $g(x_i)H(x_i)(x_i-m)/K$. The deficit is
+thus at most
+$\frac12g(x_i)H(x_i)(x_i-x_{i-1})^2+C(k^{-1}+\omega_i)k^{-2}$. In the same way
+$\sqrt{g(x_i)H(x_i)}\,(x_i-x_{i-1})\le\Gamma/k+C(k^{-1}+\omega_i)k^{-1}$. Since
+$\sum_i\omega_i\le d$, the sum over the steps is at most
 $\Gamma^2/(2k)+O(k^{-2})$.
 
 \emph{A bound on the deficit.} Take any admissible martingale and let
@@ -273,15 +292,31 @@ let $e_j$ be the next record, capped at $d$, if there is one. Each path has at
 most $k+1$ such pieces $[c_j,e_j]$, and
 $\int gO\ge\E\sum_j\int_{c_j}^{e_j}(e_j-m)g(m)\,dm$, since capping $e_j$ only
 lowers the overshoot. Put
-$\nu=k\sqrt{gH}/\Gamma$. For a piece of length $\ell\le C/k$ on which $q$
-increases by $\omega$, $\ell^2/2\ge\ell/\nu-1/(2\nu^2)$ yields
+$\nu=k\sqrt{gH}/\Gamma$, so that $g/(2\nu^2)=\Gamma^2/(2k^2H)$. Consider a piece of
+length $\ell\le C/k$ on which $q$ increases by $\omega$. Since
+$\ell^2/2\ge\ell/\nu-1/(2\nu^2)$, we have at $c=c_j$
+\[
+ g(c)\frac{\ell^2}2\ge\frac{g(c)}{\nu(c)}\,\ell-\frac{\Gamma^2}{2k^2H(c)} .
+\]
+Replacing $g(c)$ by $g(m)$ under the integral on the left costs at most
+$C(\ell+\omega)\ell^2$. Replacing $g(c)/\nu(c)$ by $g(m)/\nu(m)$ on the right
+costs at most $C(\ell+\omega)\ell/k$. Hence
 \begin{equation}\label{eq:piece}
  \int_{c_j}^{e_j}(e_j-m)g\,dm\ge\int_{c_j}^{e_j}\frac{g}{\nu}\,dm
  -\frac{\Gamma^2}{2k^2H(c_j)}-C(k^{-1}+\omega)k^{-2}.
 \end{equation}
-For $\ell>C/k$ with $C$ large the left side exceeds the first integral. The
-increases $\omega$ along one path add up to at most $2d$. Summing, and using $P\le H$ and $D\le C/k$ to replace the
-measure of the levels covered by $H$, we get
+For a longer piece the left side is at least $\frac12\ell^2\inf g$ and the first
+integral is at most $C'\ell/k$, where $C'$ depends only on the bounds for $g$ and
+$H$. The left side is the larger one once $\ell>2C'/(k\inf g)$, so
+\eqref{eq:piece} holds for all lengths. The increases $\omega$ along one path add
+up to at most $d$. The pieces of a path cover the levels up to $\min(M,d)$, so
+\[
+ \E\sum_j\int_{c_j}^{e_j}\frac g\nu\,dm=\int_b^d\frac g\nu P\,dm
+ =\int_b^d\frac{gH}{\nu}\,dm-\int_b^d\frac g\nu(H-P)\,dm .
+\]
+By~\eqref{eq:strip} and $b>1$ we have $\int_b^d(H-P)\,dm\le CD\le C/k$. As
+$g/\nu\le C/k$, the last integral is at most $C/k^2$. Summing~\eqref{eq:piece}
+gives
 \[
  \int gO\ge\int_b^d\frac{gH}{\nu}\,dm
  -\frac{\Gamma^2}{2k^2}\sum_{j=0}^{k}\E\frac{\mathbf1_{\{c_j\text{ exists}\}}}{H(c_j)}
@@ -292,16 +327,26 @@ sum is at most $1+\eta_k$ with $\eta_k\to0$.
 
 \emph{Survival carries no information.} The expectation is one for $j=0$. Take
 a record $c_j=x$. It occurs at a stopping time, and the next record or maturity,
-whichever comes first, is a later one. Condition on the information at $c_j$. If a next record $e<d$ exists the summand grows by at
-most $\int_x^{e}dm/\{H(m)(m-q(m))\}$. Otherwise it drops by $1/H(x)$. If the next
-record is at least $d$ it also drops to zero, which only helps the bound. The
-martingale property at $x$ equates the mean of $e-x$ (uncapped) over all paths
-with a next record, of any size, to that of $x-Z$ over the paths without one.
-The part with $e<d$ is no larger. Up to an error of order
-$\ell(\ell+\omega)$ the conditional mean change is thus at most
+whichever comes first, is a later one. Condition on the information at $c_j$. If a next record $e<d$ exists, the summand grows by
 \[
- \E\Bigl[\frac{q(x)-Z}{(x-q(x))H(x)}\,\mathbf1_{\{\text{no next record}\}}\Bigr].
+ \frac1{H(e)}-\frac1{H(x)}=\int_x^e\frac{dm}{H(m)(m-q(m))}
+ \le\frac{e-x}{H(x)(x-q(x))}+C\ell(\ell+\omega),\qquad \ell=e-x .
 \]
+This holds for steps of every size, because the integrand is bounded and varies
+by at most $C(\ell+\omega)$. If there is no next record the summand drops by
+$1/H(x)$. If the next record is at least $d$ it also drops to zero, which only
+helps the bound. Let $A$ be the event that there is no next record. The
+martingale property at $x$ gives
+\[
+ \E[(e-x)\mathbf1_{A^c}]=\E[(x-Z)\mathbf1_A],
+\]
+where $e$ is the next record of any size, without a cap. The part with $e<d$ is no
+larger. Up to the error above, the conditional mean change is thus at most
+\[
+ \frac{\E[(x-Z)\mathbf1_A]}{(x-q(x))H(x)}-\frac{\Pr(A)}{H(x)}
+ =\frac{\E[(q(x)-Z)\mathbf1_A]}{(x-q(x))H(x)} ,
+\]
+because $x-Z=(x-q(x))+(q(x)-Z)$.
 By~\eqref{eq:deficit} the squared lengths $\ell^2$ along a path have total
 expectation at most $C/k$. By the Cauchy--Schwarz inequality the products
 $\ell\omega$ have total expectation at most $Ck^{-1/2}$. Each path ends once. Hence
@@ -320,8 +365,9 @@ second is
 \[
  \int_{(b,d)}\Pr(y\le X<\min(y+\delta,d))\,dq(y).
 \]
-Since $\int(H-P)\le C/k$, $P$ is nonincreasing and $H$ is Lipschitz, we have
-$H-P\le Ck^{-1/2}$ on $[b,d-\delta]$. For $y\le d-2\delta$ the probability is
+Let $a=H(m)-P(m)$ at some $m\le d-\delta$ and let $C_H$ be the Lipschitz constant
+of $H$. As $P$ is nonincreasing, $H-P\ge a-C_H\delta$ on $[m,m+\delta]$. Integration
+and $\int(H-P)\le C/k$ give $a\le C_H\delta+C/(k\delta)\le Ck^{-1/2}$. For $y\le d-2\delta$ the probability is
 therefore at most $H(y)-P(y+\delta)\le Ck^{-1/2}$. The other levels contribute
 at most $q(d-)-q(d-2\delta)$, which tends to zero. Altogether
 $\eta_k\le C\{k^{-1/2}+q(d-)-q(d-2k^{-1/2})\}$ for every martingale with
