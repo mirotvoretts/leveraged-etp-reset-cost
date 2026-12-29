@@ -53,7 +53,7 @@ For $w=0$ simply wait until maturity. The case $w=1$ is infeasible.
 Monotonicity of the integrand in~\eqref{eq:minimumtail} gives convexity.
 \end{proof}
 The feasibility condition is the familiar upper-tail constraint for
-martingale maxima. See \citet{hlo2012} for related bounds with several
+martingale maxima. See Henry-Labord\`ere et al.~\cite{hlo2012} for related bounds with several
 marginals. Here a single intermediate split also attains the cost minimum.
 
 \subsection{A rational counterexample for both envelopes}
@@ -190,7 +190,7 @@ interior prices to a finite set $G$ containing $T$ and $b$. There are
 no further constraints on the timing of transitions. Because the
 objective depends only on the maximum and terminal price, most of a
 path can be discarded. Related work on efficient computation for
-lookbacks uses an enlarged state space \citep{ekk2024}. The reduction
+lookbacks uses an enlarged state space~\cite{ekk2024}. The reduction
 below changes the clock and requires freedom over the intermediate laws.
 
 \begin{theorem}[Record flow]\label{th:record}
@@ -232,7 +232,7 @@ The exact size depends on which levels are reachable. On a restricted
 price set the branch means in Theorem~\ref{th:tail} need not be
 available, so that formula is then only a lower bound.
 
-\paragraph{No single finite grid suffices.}
+\paragraph{No single finite grid suffices}
 Take a closed interval of length $\ell>0$ strictly inside the curved
 region of Theorem~\ref{th:family} with $F_t''\le-\kappa<0$.
 A fixed finite grid feasible throughout has a piecewise affine upper
@@ -244,7 +244,7 @@ Thus exactness at every quote is impossible.
 
 \subsection{An enclosure for unrestricted interior prices}
 The next program keeps the terminal law and hit probability exact.
-For comparison, \citet{guo2017} study discretised marginals with
+For comparison, Guo and Ob{\l}\'oj~\cite{guo2017} study discretised marginals with
 relaxed martingale constraints and a separate exact-martingale scheme.
 
 Partition $[b,d)$ into $N$ consecutive half-open intervals of width

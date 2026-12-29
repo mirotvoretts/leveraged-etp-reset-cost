@@ -4,7 +4,7 @@ On 2 April 2020, the crude oil futures index underlying WisdomTree's
 three-times inverse oil product rose by 23.36\%. Multiplying that return
 by $-3$ suggests a loss of 70.08\%. The product lost 91.62\%.
 Two weeks earlier, a slightly larger rise in the same index had produced
-a smaller loss of 70.45\% \citep{wtapr,wtmar}. What accounts for the
+a smaller loss of 70.45\%~\cite{wtapr,wtmar}. What accounts for the
 reversal in the ranking of these two days?
 
 The answer lies in how the product restored its leverage during the
@@ -18,8 +18,7 @@ how much the holder stands to recover if prices reverse.
 
 For 3OIS, touching the 20\% threshold triggered a 15-minute observation
 window. The issuer described the reference level as generally the most
-adverse index level during the window, subject to contractual adjustments
-\citep{wtapr,wtmar}. For an inverse product this is the highest level.
+adverse index level during the window, subject to contractual adjustments~\cite{wtapr,wtmar}. For an inverse product this is the highest level.
 On 2 April the index crossed the threshold at 136.38, the issuer used
 148.83 for the reset, and the index closed at 140.20. The product
 therefore participated in the subsequent decline from a much smaller
@@ -46,7 +45,7 @@ The prior closes of the NASDAQ Commodity Crude Oil Excess Return Index
 were 116.56 and 113.65, respectively. Linear applies $-3$ to the index
 return. At trigger assumes one immediate reset at 120\% of the prior
 close. Both are hypothetical, frictionless comparisons. The issuer
-reports the reference levels and realised returns \citep{wtapr,wtmar}.
+reports the reference levels and realised returns~\cite{wtapr,wtmar}.
 \end{minipage}
 \end{table}
 
@@ -69,22 +68,21 @@ cannot necessarily transact at the barrier, and the window maximum is
 known only once the window ends.
 
 The distinction matters for the interpretation of existing results on
-leveraged funds. \citet{avellaneda2010} relate multi-day leveraged returns
+leveraged funds. Avellaneda and Zhang~\cite{avellaneda2010} relate multi-day leveraged returns
 to the return and realised variance of the underlying.
-\citet{guasoni2023} study how trading costs affect the replication of
+Guasoni and Mayerhofer~\cite{guasoni2023} study how trading costs affect the replication of
 a target leverage ratio. In both cases the economic question differs
 from the one here. Even with zero trading costs and a single reset, the
 holder's payoff depends on which observation sets the new reference
-level. \citet{coxkinsley2019} derive robust bounds for European options on a
+level. Cox and Kinsley~\cite{coxkinsley2019} derive robust bounds for European options on a
 continuously rebalanced leveraged fund. They do not study a reset at an
 observed extreme. Jumps add a separate risk, since the underlying can remain
-positive while a leveraged claim loses its entire value
-\citep{figueroa2018}.
+positive while a leveraged claim loses its entire value~\cite{figueroa2018}.
 
 A closer mathematical precedent comes from lookback options.
-\citet{heynen1995} study discrete and partial monitoring, and
-\citet{broadie1999} connect discrete and continuous prices for claims
-that depend on extrema. \citet{kim2018} allow a barrier crossing to
+Heynen and Kat~\cite{heynen1995} study discrete and partial monitoring, and
+Broadie, Glasserman and Kou~\cite{broadie1999} connect discrete and continuous prices for claims
+that depend on extrema. Kim and Jeon~\cite{kim2018} allow a barrier crossing to
 activate a lookback option. Here the extreme enters both the capital
 left at the reset and the denominator of the next return. With the
 prior close normalised to one, signed leverage $L$, reference level
@@ -100,8 +98,7 @@ For the algebraic payoff in~\eqref{eq:payoff}, the leading cost for an
 inverse product at an upper barrier $b>1$ is proportional to the square
 root of the window length $h$. In units of initial wealth it is
 $L(L-1)(b-1)\sigma\sqrt{2h/\pi}$, where $\sigma$ is volatility per
-square root unit of time. A paired Brownian-bridge experiment
-\citep{glasserman2004} evaluates how much of this effect a discrete
+square root unit of time. A paired Brownian-bridge experiment~\cite{glasserman2004} evaluates how much of this effect a discrete
 grid misses. The benchmark excludes a zero floor, further triggers,
 fees and jumps. Establishing how much protection the rule buys against
 a complete loss requires those features and the probability of reaching
@@ -126,15 +123,14 @@ terminal law with mass above $d$,
 where $\Gamma$ is an integral over index levels between the trigger and $d$.
 The proof also gives observation levels that attain the constant. The order
 differs from the classical one. For a Brownian path observed at $k$ equally
-spaced dates the expected maximum is missed by an amount of order $k^{-1/2}$
-\citep{broadie1999,janssen2009}. Here the process is chosen to make the cost
+spaced dates the expected maximum is missed by an amount of order $k^{-1/2}$~\cite{broadie1999,janssen2009}. Here the process is chosen to make the cost
 large, and it can place its moves where the observations are.
 
 \subsection*{What the wipeout probability adds}
 Suppose we also know the probability $w$ that the product finishes worthless,
 for example from a one-touch price. With jumps, neither the limit nor the
 constant depends on $w$. That the limit is free of $w$ is close to the
-characterisation of the laws of the maximum by \citet{kertzrosler1990}. The
+characterisation of the laws of the maximum by Kertz and R\"osler~\cite{kertzrosler1990}. The
 rate and the constant do not follow from it. Two facts restrict the statement.
 The lower bound keeps its dependence on $w$ for every $k$. For continuous paths
 the quote can lower the upper bound as well (Proposition~\ref{prop:continuous}).

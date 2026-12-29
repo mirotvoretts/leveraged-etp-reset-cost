@@ -201,3 +201,7 @@ cython_debug/
 *.out
 *.synctex.gz
 *.toc
+
+# SIAM macros, fetched by reports/paper/build.sh
+/reports/paper/siamart*.cls
+/reports/paper/siamplain.bst
