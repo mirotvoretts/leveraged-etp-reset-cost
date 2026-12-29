@@ -57,8 +57,6 @@ to an immediate reset? The reported returns fell short of that benchmark
 on both days. These two observations illustrate the distinction. They
 cannot establish the average cost of protection.
 
-\newpage
-\noindent
 This paper asks how the length of the observation window and the
 frequency of index observations affect the expected payoff after a
 trigger. We define the cost of the reference rule as the expected wealth
@@ -109,26 +107,52 @@ fees and jumps. Establishing how much protection the rule buys against
 a complete loss requires those features and the probability of reaching
 the barrier in the first place.
 
-Our main question is what one can infer without specifying the
-dynamics between observations. Suppose we know the distribution of
-the index at the end of the window and the probability that the
-product finishes worthless. Do these data determine the expected
-cost of the reset? Section~\ref{sec:bounds} gives sharp bounds for a
-two-point terminal distribution with a fixed number of observations.
-The upper bound can be insensitive to the probability of a total loss
-even when the lower bound rises strictly with it. We give an explicit
-condition for this behaviour and distinguish a maximum from a
-supremum. Section~\ref{sec:multi} shows how the binary conclusion fails. We give
-a lower envelope for general terminal laws, an exact upper bound for a
-three-price family and two linear programs for finite terminal support.
-Changing only the terminal masses can turn a piecewise linear upper
-bound into one with a strictly concave segment.
+Our main question is what one can infer without specifying the dynamics
+between observations. Suppose we know the distribution of the index at the end
+of the window, but not the path that led there. How large can the expected cost
+of the reset be, and how does the answer depend on the number $k$ of
+observations before the end?
+
+\subsection*{Main result}
+Consider an inverse product and let $d$ be the index level at which the holder
+is wiped out. Let $F_k$ be the largest expected cost over all martingales with
+the given terminal law and $k$ observation dates. Theorem~\ref{th:frequent}
+shows that $F_k$ approaches a limit $F_\infty$ and that the gap has exact order
+$1/k$. Theorem~\ref{th:constant} finds the constant. For every
+terminal law with mass above $d$,
+\[
+ F_k=F_\infty-\frac{\Gamma^2}{2k}+o\Bigl(\frac1k\Bigr),
+\]
+where $\Gamma$ is an integral over index levels between the trigger and $d$.
+The proof also gives observation levels that attain the constant. The order
+differs from the classical one. For a Brownian path observed at $k$ equally
+spaced dates the expected maximum is missed by an amount of order $k^{-1/2}$
+\citep{broadie1999,janssen2009}. Here the process is chosen to make the cost
+large, and it can place its moves where the observations are.
+
+\subsection*{What the wipeout probability adds}
+Suppose we also know the probability $w$ that the product finishes worthless,
+for example from a one-touch price. With jumps, neither the limit nor the
+constant depends on $w$. That the limit is free of $w$ is close to the
+characterisation of the laws of the maximum by \citet{kertzrosler1990}. The
+rate and the constant do not follow from it. Two facts restrict the statement.
+The lower bound keeps its dependence on $w$ for every $k$. For continuous paths
+the quote lowers the upper bound as well (Proposition~\ref{prop:continuous}).
+
+\subsection*{Few observations}
+When $k$ is small the wipeout probability matters for both bounds.
+Section~\ref{sec:bounds} gives sharp bounds for a two-point terminal
+distribution. The upper bound can be insensitive to $w$ even when the lower
+bound rises strictly with it. We give an explicit condition for this behaviour
+and distinguish a maximum from a supremum. Section~\ref{sec:multi} shows how
+the binary conclusion fails. It contains a lower envelope for general terminal
+laws, an exact upper bound for a three-price family and two linear programs for
+finite terminal support. Changing only the terminal masses can turn a piecewise
+linear upper bound into one with a strictly concave segment.
 Section~\ref{sec:general} gives the exact criterion for this curvature with one
 observation, any inverse leverage and any number of prices below the trigger.
-Section~\ref{sec:frequent} shows its limits. As the number $k$ of observations
-grows, the upper bound loses its dependence on the touch probability, and the
-gap to the limit has exact order $1/k$ with an explicit constant. The lower bound keeps its dependence. This rests on jumps across the barrier.
-For continuous paths the quote still lowers the upper bound.
-The diffusion calculations in Section~\ref{sec:model} serve
-as benchmarks. The leading sampling fraction there reflects the
-classical Brownian maximum calculation of \citet{janssen2009}.
+Section~\ref{sec:frequent} contains the main result.
+
+The diffusion calculations in Section~\ref{sec:model} serve as benchmarks. All
+bounds condition on the trigger and take the terminal law as given. We do not
+estimate that law from market data.

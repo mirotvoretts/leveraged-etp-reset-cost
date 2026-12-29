@@ -14,7 +14,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\color{ink}Ilya Panov}
 \fancyhead[R]{\small\color{ink}Intraday resets in leveraged products}
-\fancyfoot[L]{\footnotesize\color{ink}Working draft \enspace / \enspace 27 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Working draft \enspace / \enspace 29 December 2026}
 \fancyfoot[R]{\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \fancypagestyle{firstpage}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
@@ -32,6 +32,20 @@
 \author{Ilya Panov}
 \date{}
 \begin{document}
+\begin{abstract}
+Some leveraged exchange-traded products reset their exposure during the day at
+the worst index level seen in a short window. We measure the cost of this rule
+against an immediate reset and ask how large it can be when only the
+distribution of the index at the end of the window is known. For an inverse
+product observed at $k$ dates before the end of the window, the largest
+expected cost falls short of its limit by an amount of exact order $1/k$. For
+every terminal law with mass above the wipeout level we find the constant, $\Gamma^2/2$, and the observation levels that attain it. The integral
+$\Gamma$ is explicit in the terminal law and the leverage. The probability of a
+total loss does not change this constant when prices may jump. It does lower the
+bound when paths are continuous. For a small number of dates we give sharp
+bounds that use this probability, an exact criterion for their curvature and
+linear programs that compute them.
+\end{abstract}
 \maketitle
 \thispagestyle{firstpage}
 \input{introduction}
@@ -45,6 +59,7 @@
 \input{general}
 \clearpage
 \input{frequent}
+\input{conclusion}
 \clearpage
 \begingroup
 \renewcommand{\bibfont}{\small}
