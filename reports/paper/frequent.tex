@@ -120,7 +120,7 @@ price of date $k-1$. At maturity reveal $Z$. The coin is independent of $N$, and
 in either case the prices are $N$ at nondecreasing stopping times followed by
 its terminal value. This is a martingale with terminal law $\mu$ given each
 side of the coin, and hence without conditioning. Paths with $Z\ge d$ hit in either case. The hit probability
-is $p$ on tails and $H(d)$ on heads, so a coin exists for every feasible $w$.
+is $p=\mu([d,\infty))$ on tails and $H(d)$ on heads, so a coin exists for every feasible $w$.
 On each path the observed maximum, capped at $d$, is below the capped maximum
 of $N$ by at most $(d-b)/k$. The cost is nondecreasing in the capped maximum
 with slope at most $K$.
@@ -212,7 +212,8 @@ part of the ratio tends to zero and the second to $w$, so
 $\limsup U(m,w)\le w<H(d)\le H(m)$ near $d$.
 \end{proof}
 
-For $t=0.2$ continuous observation of continuous paths allows quotes from $0.54$ to $q\simeq0.5786$.
+For $t=0.2$ continuous observation of continuous paths allows quotes from $0.54$ to
+$H(d)\simeq0.5786$.
 Over this range the bound rises from $24.65$ to $25.20$ percentage points.
 A linear program gives feasible costs. Take levels $b=x_0<\cdots<x_n=d$ and let
 $e_{iz}\ge0$ be the mass that reaches $x_i$ but not $x_{i+1}$ and ends at
@@ -259,7 +260,8 @@ Let $\mu$ be an integrable law with mean $b$ and $\mu((d,\infty))>0$. For every 
 \[
  \lim_{k\to\infty}k\,\{F_\infty-F_k(w)\}=\frac{\Gamma^2}{2}.
 \]
-Record levels that split $\Gamma$ into $k$ equal parts attain this limit.
+Record levels that split $\Gamma$ into $k$ equal parts attain this limit, if on part
+of the paths the last level is $d-\varepsilon_k$ with $\varepsilon_k=o(1/k)$.
 \end{theorem}
 \begin{proof}
 Constants $C,c>0$ below depend only on the law and $L$. They do not depend on
@@ -268,9 +270,10 @@ admissible martingales. Let
 $P(m)=\Pr(M\ge m)$ and let $O(m)$ be the expected overshoot in~\eqref{eq:strip}.
 
 \emph{Attainment.} Choose $x_0=b<\cdots<x_k=d$ with
-$\int_{x_{i-1}}^{x_i}\sqrt{gH}=\Gamma/k$. Use the construction of
+$\int_{x_{i-1}}^{x_i}\sqrt{gH}=\Gamma/k$. Since $gH$ is bounded below, the steps are at
+most $C/k$. Use the construction of
 Theorem~\ref{th:frequent}, but on tails stop $N$ at $d-\varepsilon$ in place of
-$x_k$. The terminal law is still $\mu$. Tails now hit only if $Z\ge d$, and heads
+$x_k$, with $0<\varepsilon<d-x_{k-1}$. The terminal law is still $\mu$. Tails now hit only if $Z\ge d$, and heads
 hit with probability $H(d)$, so one coin gives the exact quote $w$ for every
 $\varepsilon$.
 
@@ -354,7 +357,7 @@ sum is at most $1+\eta_k$ with $\eta_k\to0$.
 
 \emph{Survival carries no information.} The expectation is one for $j=0$. Take
 a record $c_j=x$. It occurs at a stopping time, and the next record or maturity,
-whichever comes first, is another one. Condition on the information at $c_j$. If a next record $e<d$ exists, the summand grows by
+whichever comes first, is no earlier. Condition on the information at $c_j$. If a next record $e<d$ exists, the summand grows by
 \[
  \frac1{H(e)}-\frac1{H(x)}=\int_x^e\frac{dm}{H(m)(m-q(m))}
  \le\frac{e-x}{H(x)(x-q(x))}+C\ell(\ell+\omega),\qquad \ell=e-x .
