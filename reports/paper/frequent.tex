@@ -70,14 +70,16 @@ the ratio in $z$ is $K(1-1/s)/(s-z)^2>0$ because $s\ge b>1$. The jump of
 the derivative at $d$ and the floor fall outside their assumptions. For laws of
 unbounded support they need further conditions, which we do not verify. The
 proof below does not rely on their theorem.
-Lysenko~\cite{lysenko2015} extends the result by mass transport to some costs that are
-not continuous.
+Lysenko~\cite{lysenko2015} studies such problems by mass transport and treats a
+class of supermodular costs that includes some discontinuous ones.
 
 Paths with jumps and touch quotes have also been studied together.
 Forde~\cite{forde2019} proves pathwise duality for barrier claims on such paths,
 given vanilla prices at all strikes, and adds one-touch quotes at all levels.
-The attainable laws of the maximum come from Kertz and R\"osler~\cite{kertzrosler1990}: with jumps,
-every law between $\mu$ and the law with tail $H$ in stochastic order is possible.
+The attainable laws of the maximum come from
+Kertz and R\"osler~\cite{kertzrosler1990}. For a martingale that starts at $b$ and
+may jump, every law between that of $\max(b,Z)$ and the law with tail $H$ in
+stochastic order is possible.
 In particular, a feasible quote at $d$ does not lower the largest touch
 probability at any level below $d$. This is the reason why the limit below can
 be free of $w$. It does not control the overshoot in~\eqref{eq:strip}. Both
@@ -102,7 +104,8 @@ $k+1$ pieces. On a piece of length $\ell$ the integral is at least
 $\ell^2/2$. By the Cauchy--Schwarz inequality the sum is at least
 $(d-b)^2/\{2(k+1)\}$. This event has probability $w$.
 
-\emph{Upper estimate.} The Az\'ema--Yor construction~\cite{azemayor1979}
+\emph{Upper estimate.} The Az\'ema--Yor construction (\cite{azemayor1979},
+and \cite[Theorem 5.1]{obloj2004} for integrable laws)
 gives a continuous martingale $N$ from $b$ with terminal value $Z\sim\mu$
 whose maximum has the tail $H$ at every level at once. By~\eqref{eq:strip} its
 cost is $F_\infty$. Put $x_j=b+j(d-b)/k$. At date $j<k$ let the observed price
