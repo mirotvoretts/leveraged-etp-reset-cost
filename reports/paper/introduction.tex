@@ -120,7 +120,10 @@ terminal law with mass above $d$,
 \[
  F_k=F_\infty-\frac{\Gamma^2}{2k}+o\Bigl(\frac1k\Bigr),
 \]
-where $\Gamma$ is an integral over index levels between the trigger and $d$.
+where $\Gamma$ is an integral over index levels between the trigger and $d$. The
+limit itself is close to known results on the maximum of a martingale
+\cite{hobsonklimmek2013,kertzrosler1990}. The rate, the constant and the levels
+are the contribution.
 The proof also gives observation levels that attain the constant. The order
 differs from the classical one. For a Brownian path observed at $k$ equally
 spaced dates the expected maximum is missed by an amount of order $k^{-1/2}$~\cite{janssen2009}. Here the process is chosen to make the cost
@@ -128,12 +131,14 @@ large, and it can place its moves where the observations are.
 
 \subsection*{What the wipeout probability adds}
 Suppose we also know the probability $w$ that the product finishes worthless,
-for example from a one-touch price. With jumps, neither the limit nor the
-constant depends on $w$. That the limit is free of $w$ is close to the
+for example from a one-touch price. If the product is
+observed at $k$ dates, neither the limit nor the constant depends on $w$, for
+continuous paths as well as for paths with jumps. That the limit is free of $w$ is close to the
 characterisation of the laws of the maximum by Kertz and R\"osler~\cite{kertzrosler1990}. The
 rate and the constant do not follow from it. Two facts restrict the statement.
-The lower bound keeps its dependence on $w$ for every $k$. For continuous paths
-the quote can lower the upper bound as well (Proposition~\ref{prop:continuous}).
+The lower bound keeps its dependence on $w$ for every $k$. If a
+continuous path is observed at all times, the quote can lower the upper bound as
+well (Proposition~\ref{prop:continuous}).
 
 \subsection*{Few observations}
 When $k$ is small the wipeout probability can matter for both bounds.

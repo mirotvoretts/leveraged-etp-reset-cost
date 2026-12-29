@@ -9,7 +9,9 @@ $S\ge m$. Write $C_+$ for the expected cost and
 \[
  \Lambda=\int \max\{0,-V(b,z)\}\,\mu(dz),
 \]
-which depends on the terminal law alone. The window is finite and includes its
+which depends on the terminal law alone. In this section $H$, $q$ and $g$ are
+functions of a price level and replace the earlier meanings of these letters. The
+window is finite and includes its
 end, so every martingale below satisfies $S_t=\E[Z\mid\mathcal F_t]$. It is
 uniformly integrable, and optional sampling applies at every stopping time in
 the window, with discrete or continuous observation.
@@ -54,7 +56,10 @@ on each cell by its two end values. The differences telescope.
 \end{proof}
 
 \subsection{The rate in the number of dates}
-Let $H(m)$ be the largest value of $\Pr(M\ge m)$ over martingales with terminal
+A quote $w$ is feasible if it satisfies the condition of Theorem~\ref{th:tail}. For
+such $w$ let $F_k(w)$ be the supremum of $C_+$ over all martingales
+$(S_0,\ldots,S_{k+1})$ with $S_0=b$, $S_{k+1}\sim\mu$ and $\Pr(M\ge d)=w$. Let
+$H(m)$ be the largest value of $\Pr(M\ge m)$ over martingales with terminal
 law $\mu$. By Theorem~\ref{th:tail}, with $m$ in place of $d$, $H(m)$ is the
 largest $h\in[0,1]$ with $\int_0^hQ(s)\,ds\ge mh$. Put
 \[
@@ -131,8 +136,14 @@ The maximum varies with $w$ by at most $K(d-b)/k$. The slopes and the strict
 concavity of Sections~\ref{sec:multi} and~\ref{sec:general} therefore matter
 only when observation is sparse. A quote at $d$ alone cannot lower this
 upper bound by more than that amount. Here a touch means a touch at an
-observation, and prices may jump between observations. Both points matter, as
-Proposition~\ref{prop:continuous} shows. By Corollary~\ref{co:strip} quotes at
+observation. This matters, as Proposition~\ref{prop:continuous} shows.
+
+The theorem does not need jumps. Any martingale $(S_0,\ldots,S_{k+1})$ has the
+law of a continuous martingale seen at $k+2$ fixed times. To see this, embed the
+conditional law of each step in a Brownian motion by a stopping time that keeps
+the stopped motion uniformly integrable, and run it on a finite clock between the
+two times. Hence $F_k(w)$ is the same for continuous paths, as long as only the
+$k+2$ prices are observed. By Corollary~\ref{co:strip} quotes at
 intermediate levels can.
 
 \begin{table}[htbp]
@@ -167,15 +178,16 @@ at three dates, well before~\eqref{eq:frequent} would require it. For two
 terminal prices Corollary~\ref{co:flat} explains such behaviour. We do not
 have a corresponding criterion for general laws.
 
-\subsection{Continuous paths are different}
+\subsection{Continuous observation is different}
 The plans behind Theorem~\ref{th:frequent} wait just below the barrier and then
-jump across it. A continuous path cannot do this. Tsuzuki~\cite{tsuzuki2014} bounds one
+jump across it from one observation to the next. A continuous path that is observed
+at all times cannot do this. Tsuzuki~\cite{tsuzuki2014} bounds one
 one-touch price given a second one for continuous martingales.
 Spoida~\cite{spoida2014} characterises the continuous models that match finitely many
 vanilla and barrier prices. See also Liu~\cite{liu2026}. The next estimate applies the first
 idea to our cost.
 
-\begin{proposition}[The quote binds for continuous paths]\label{prop:continuous}
+\begin{proposition}[The quote binds under continuous observation]\label{prop:continuous}
 Let paths be continuous and observed continuously, with $\Pr(M\ge d)=w$. For
 $b<m\le d$ put
 \[
@@ -201,16 +213,28 @@ part of the ratio tends to zero and the second to $w$, so
 $\limsup U(m,w)\le w<H(d)\le H(m)$ near $d$.
 \end{proof}
 
-For $t=0.2$ continuous paths allow quotes from $0.54$ to $q\simeq0.5786$.
+For $t=0.2$ continuous observation of continuous paths allows quotes from $0.54$ to $q\simeq0.5786$.
 Over this range the bound rises from $24.65$ to $25.20$ percentage points.
-A linear program for continuous paths on a grid of 240 levels gives values
-$0.05$ below the bound, against $0.20$ on 60 levels. This suggests that the
+A linear program gives feasible costs. Take levels $b=x_0<\cdots<x_n=d$ and let
+$e_{iz}\ge0$ be the mass that reaches $x_i$ but not $x_{i+1}$ and ends at
+$z\le x_i$. At $i=n$ any $z$ is allowed. Require
+\[
+ \sum_ie_{iz}=\mu(\{z\}),\qquad
+ \sum_{j\ge i}\sum_z(z-x_i)\,e_{jz}=0\quad(0\le i\le n),\qquad
+ \sum_ze_{nz}=w .
+\]
+The second condition says that paths at $x_i$ have mean $x_i$. A continuous
+martingale that moves from level to level or leaves for its final price realises
+every such mass. Its cost is at least $\sum_{i,z}e_{iz}c(x_i,z)$, with $c$ as in
+Section~\ref{sec:multi}. The largest value is $0.05$ below the bound on 240 equal
+steps and $0.20$ below it on 60. This suggests that the
 bound is sharp, which we have not proved. The order of limits is thus
-essential. Many observations of a price that may jump leave the upper bound
-free of the quote. Continuous paths do not.
+essential. Many observations at discrete dates leave the upper bound free of the quote in the
+limit. Observation of a continuous path at all times does not.
 
 \subsection{The sharp constant}
-Suppose now that $\mu$ puts positive mass above $d$. For $m\in[b,d)$ let
+Suppose now that $\mu$ puts positive mass strictly above $d$. An atom at $d$ alone
+is not enough. For $m\in[b,d)$ let
 $q(m)\le m$ be the lowest price in the upper tail of mass $H(m)$, taken right
 continuous in $m$, and let $q(d)=q(d-)$. It is nondecreasing, and $q(b)$ is the lower end of the support
 of $\mu$. If $Q(s)>d$ then $\int_0^sQ\ge ms$, so $s\le H(m)$. The upper tail
@@ -224,7 +248,7 @@ from zero. Its inverse $H$ is therefore Lipschitz, with $H'=-H/(m-q)$ almost
 everywhere. Put
 \[
  g(m)=K\Bigl\{\frac1{m^2}+\frac{1-1/m}{m-q(m)}\Bigr\},\qquad
- \Gamma=\int_b^d\sqrt{g(m)H(m)}\,dm .
+ \Gamma=\int_b^d\bigl(g(m)H(m)\bigr)^{1/2}\,dm .
 \]
 We have $\mu((d,\infty))\le H\le1$, and $g$ lies between $K/d^2$ and a finite
 constant by the bound on $m-q$. On an interval of length $\ell$ the function $g$ varies by at most
@@ -288,7 +312,8 @@ Thus $(m-q)(H-P)\ge O+s$, and by~\eqref{eq:strip} the deficit $D$ satisfies
 \begin{equation}\label{eq:deficit}
  D\ge\int_b^dg(m)O(m)\,dm+c\int_b^ds(m)\,dm .
 \end{equation}
-We may assume $D\le C/k$. Otherwise the claimed bound holds already.
+We may assume $D\le C/k$ with a fixed $C\ge\Gamma^2/2$. Otherwise the claimed bound
+holds already.
 
 \emph{Records.} Let $c_0=b<c_1<\cdots$ be the successive records below $d$ and
 let $e_j$ be the next record, capped at $d$, if there is one. Each path has at
@@ -330,7 +355,7 @@ sum is at most $1+\eta_k$ with $\eta_k\to0$.
 
 \emph{Survival carries no information.} The expectation is one for $j=0$. Take
 a record $c_j=x$. It occurs at a stopping time, and the next record or maturity,
-whichever comes first, is a later one. Condition on the information at $c_j$. If a next record $e<d$ exists, the summand grows by
+whichever comes first, is another one. Condition on the information at $c_j$. If a next record $e<d$ exists, the summand grows by
 \[
  \frac1{H(e)}-\frac1{H(x)}=\int_x^e\frac{dm}{H(m)(m-q(m))}
  \le\frac{e-x}{H(x)(x-q(x))}+C\ell(\ell+\omega),\qquad \ell=e-x .
@@ -352,9 +377,10 @@ larger. Up to the error above, the conditional mean change is thus at most
 because $x-Z=(x-q(x))+(q(x)-Z)$.
 By~\eqref{eq:deficit} the squared lengths $\ell^2$ along a path have total
 expectation at most $C/k$. By the Cauchy--Schwarz inequality the products
-$\ell\omega$ have total expectation at most $Ck^{-1/2}$. Each path ends once. Hence
-the rest is at most $C\,\E[(q(X)-Z)^+]$, where $X$ is the last record, on paths with
-$X<d$.
+$\ell\omega$ have total expectation at most $Ck^{-1/2}$. The event $A$ occurs
+at most once on a path, and only if no price reaches $d$. Then the last record is
+$X=M<d$. Paths whose next record is at least $d$ do not contribute. Hence the rest
+is at most $C\,\E[(q(X)-Z)^+\mathbf1_{\{M<d\}}]$ with $X=M$.
 
 It remains to show that this expectation tends to zero. Set $\delta=k^{-1/2}$
 and $q(m)=q(b)$ for $m<b$. Then
@@ -366,7 +392,7 @@ vanishes below $b$ because $Z\ge q(b)$. By~\eqref{eq:deficit} the first term has
 expectation at most $\delta^{-1}\int s\,dm\le Ck^{-1/2}$. The expectation of the
 second is
 \[
- \int_{(b,d)}\Pr(y\le X<\min(y+\delta,d))\,dq(y).
+ \int_{(b,d)}\Pr(y\le M<\min(y+\delta,d))\,dq(y).
 \]
 Let $a=H(m)-P(m)$ at some $m\le d-\delta$ and let $C_H$ be the Lipschitz constant
 of $H$. As $P$ is nonincreasing, $H-P\ge a-C_H\delta$ on $[m,m+\delta]$. Integration

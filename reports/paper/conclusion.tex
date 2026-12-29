@@ -4,13 +4,14 @@ the whole path. If only the terminal law is known, the largest expected cost
 for an inverse product grows with the number of observation dates and settles at
 a finite limit. The gap to that limit is of order $1/k$, and for terminal laws
 with mass above the wipeout level it is $\Gamma^2/(2k)$ to
-first order. A contract designer can therefore compute the worst case for
-continuous observation and correct it for the number of dates with one integral.
+first order. Given the
+terminal law, one can therefore compute the worst case for continuous observation
+and correct it for the number of dates with one integral.
 
 The probability of a wipeout is informative in some settings and not in others.
 It moves the lower bound for every number of dates. It can move the upper
-bound when dates are few or paths are continuous. With many dates and possible jumps
-its effect on the upper bound is at most of order $1/k$ and vanishes from the
+bound when dates are few or when continuous paths are observed at all times. With
+many dates its effect on the upper bound is at most of order $1/k$ and vanishes from the
 leading term of the gap.
 
 In observed windows of coin prices the mean cost lay between $61\%$ and
@@ -21,5 +22,7 @@ Several questions remain open. We have not proved that the bound for continuous
 paths is sharp. We do not know the next term after $\Gamma^2/(2k)$, nor
 the constant when no mass lies above the wipeout level. The results concern
 one reset, no floor other than zero, and no trading costs. Finally, a
-price bound for a traded product needs a terminal law from option prices or from a
-model. The empirical law of Section~\ref{sec:market} does not provide it.
+price bound for a traded product needs the law of the index at the end of the
+window, given that the trigger was touched. Vanilla option prices give the law at a
+fixed date without this condition, so they do not determine it. A model or
+further contracts are needed. The empirical law of Section~\ref{sec:market} does not provide it.
