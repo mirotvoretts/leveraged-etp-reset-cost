@@ -5,12 +5,13 @@ Keep $k\ge1$ interior dates, $S_0=b$, $1<b<d$ and $Z=S_{k+1}$.
 Let $\mu$ be any integrable law on $(0,\infty)$ with mean $b$.
 No intermediate marginals are prescribed. We optimise over martingales
 with that terminal law, allowing atoms to split. All probabilities use
-the same measure. Put $H=\{M\ge d\}$, $w=\Pr(H)$,
+the same measure. As before $M=\max_{0\le i\le k+1}S_i$. Put $H=\{M\ge d\}$, $w=\Pr(H)$,
 $p=\mu([d,\infty))$ and
 \[
  c(x,z)=V_+(b,z)-V_+(\max(x,z),z),\quad
- g(z)=V_+(\max(b,z),z),\quad C_0=\int c(b,z)\,\mu(dz).
+ g(z)=V_+(\max(b,z),z),
 \]
+and $C_0=\int c(b,z)\,\mu(dz)$.
 Here $x$ is the largest price before maturity, including the trigger.
 The extra loss on a hit is $g(z)$. Below $b$ this equals $V(b,z)$,
 between $b$ and $d$ it equals $1+L(z-1)$, and from $d$ onward it
@@ -165,7 +166,8 @@ $\lambda r_z(X)+\beta_z$ to bound its extra loss. For $d\le X<u$
 charge the same plus $\gamma_z$, which suffices since $r_z$ increases.
 At either type of node the conditional weighted sum of the $r_z$
 equals the conditional upper mass. For $X\le b$ the extra loss is
-zero and the unused charges are nonnegative. At $X=u$ only $u$ is
+zero. The charges at such a node add up to $\lambda$ times its upper mass plus
+$\beta_c$ times its mass at $c$, which is nonnegative. At $X=u$ only $u$ is
 possible. Thus the budget is at most $p\lambda+\beta_c/10$ plus
 the two hit charges. Of the required $w-p$ lower hit mass, allocating
 as much as possible to $c$ maximises the bound.
@@ -294,9 +296,12 @@ replace the node by a hit child of its parent with the same terminal
 mass. Otherwise the hit part has mean strictly above $d$ because
 all other exits are below $d$. Transfer a sufficiently small positive
 fraction of the hit part to a hit child of the parent, pooling there
-if necessary. The remaining mean lies strictly between the last
-bin's lower endpoint and $d$. No ancestor moment, terminal total,
-touch mass or lower score changes. This repairs each such node without
+if necessary. That child has mean at least $d$, as the hit part does, and its
+history is as long as that of the node, so at most $k$. The remaining mean lies strictly between the last
+bin's lower endpoint and $d$. No ancestor moment or terminal total
+changes. The transferred mass hit before and still does, so the touch mass is the
+same. The lower score does not fall, since $c(x,z)$ is nondecreasing in $x$ and the
+new node scores at $d$. This repairs each such node without
 adding a date and proves the lower bound.
 \end{proof}
 The program has at most $n\sum_{j=0}^{\min(k,N)}\binom{N}{j}$ exit
