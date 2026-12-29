@@ -9,7 +9,10 @@ $S\ge m$. Write $C_+$ for the expected cost and
 \[
  \Lambda=\int \max\{0,-V(b,z)\}\,\mu(dz),
 \]
-which depends on the terminal law alone.
+which depends on the terminal law alone. The window is finite and includes its
+end, so every martingale below satisfies $S_t=\E[Z\mid\mathcal F_t]$. It is
+uniformly integrable, and optional sampling applies at every stopping time in
+the window, with discrete or continuous observation.
 
 \begin{proposition}[Strip identity]\label{prop:strip}
 Every martingale with $S_0=b$ and terminal law $\mu$ satisfies
@@ -105,13 +108,19 @@ whose maximum has the tail $H$ at every level at once. By~\eqref{eq:strip} its
 cost is $F_\infty$. Put $x_j=b+j(d-b)/k$. At date $j<k$ let the observed price
 be $N$ stopped at its first visit to $x_j$ or at its end. At date $k$ toss an
 independent coin. On heads observe $N$ stopped at $x_k=d$. On tails repeat the
-price of date $k-1$. At maturity reveal $Z$. This is a martingale with
-terminal law $\mu$. Paths with $Z\ge d$ hit in either case. The hit probability
+price of date $k-1$. At maturity reveal $Z$. The coin is independent of $N$, and
+in either case the prices are $N$ at nondecreasing stopping times followed by
+its terminal value. This is a martingale with terminal law $\mu$ given each
+side of the coin, and hence without conditioning. Paths with $Z\ge d$ hit in either case. The hit probability
 is $p$ on tails and $H(d)$ on heads, so a coin exists for every feasible $w$.
 On each path the observed maximum, capped at $d$, is below the capped maximum
 of $N$ by at most $(d-b)/k$. The cost is nondecreasing in the capped maximum
 with slope at most $K$.
 \end{proof}
+The two sides of~\eqref{eq:frequent} depend on $d-b$ in different ways because
+the upper estimate is crude. It charges every path the full step, while the
+lower estimate averages the overshoot over a step. Theorem~\ref{th:constant}
+closes this gap to first order.
 
 Thus the touch quote has two different roles. The minimum
 in~\eqref{eq:minimumtail} is the same for every $k$ and increases with $w$.
@@ -201,15 +210,21 @@ free of the quote. Continuous paths do not.
 Suppose now that $\mu$ puts positive mass above $d$. For $m\in[b,d)$ let
 $q(m)\le m$ be the lowest price in the upper tail of mass $H(m)$, taken right
 continuous in $m$, and let $q(d)=q(d-)$. It is nondecreasing, and $q(b)$ is the lower end of the support
-of $\mu$. Since $\int_0^{H}(Q-q)\,ds=(m-q)H$ and $q\le d$, the
-difference $m-q(m)$ is at least $\E(Z-d)^+>0$. Differentiating
-$\int_0^{H(m)}Q(s)\,ds=mH(m)$ gives $H'=-H/(m-q)$ almost everywhere. Put
+of $\mu$. If $Q(s)>d$ then $\int_0^sQ\ge ms$, so $s\le H(m)$. The upper tail
+therefore contains all mass above $d$. Since $q\le d$ and $H\le1$,
+\[
+ m-q(m)\ge(m-q(m))H(m)=\int_0^{H(m)}(Q-q(m))\,ds\ge\E(Z-d)^+>0 .
+\]
+This holds up to both ends of $[b,d]$ and with atoms. The average
+$h^{-1}\int_0^hQ$ has derivative $-(m-q)/H$ at $h=H(m)$, which is bounded away
+from zero. Its inverse $H$ is therefore Lipschitz, with $H'=-H/(m-q)$ almost
+everywhere. Put
 \[
  g(m)=K\Bigl\{\frac1{m^2}+\frac{1-1/m}{m-q(m)}\Bigr\},\qquad
  \Gamma=\int_b^d\sqrt{g(m)H(m)}\,dm .
 \]
-The functions $g$ and $H$ are bounded and bounded away from zero, and $H$ is
-Lipschitz. On an interval of length $\ell$ the function $g$ varies by at most
+We have $\mu((d,\infty))\le H\le1$, and $g$ lies between $K/d^2$ and a finite
+constant by the bound on $m-q$. On an interval of length $\ell$ the function $g$ varies by at most
 $C(\ell+\omega)$, where $\omega$ is the increase of $q$ there. Over disjoint
 intervals the increases $\omega$ add up to at most $d$.
 
@@ -221,16 +236,22 @@ Let $\mu$ be an integrable law with mean $b$ and $\mu((d,\infty))>0$. For every 
 Record levels that split $\Gamma$ into $k$ equal parts attain this limit.
 \end{theorem}
 \begin{proof}
-Constants $C,c>0$ below depend only on the law and $L$. Let
+Constants $C,c>0$ below depend only on the law and $L$. They do not depend on
+$k$, on $w$ or on the martingale, so every estimate is uniform over the
+admissible martingales. Let
 $P(m)=\Pr(M\ge m)$ and let $O(m)$ be the expected overshoot in~\eqref{eq:strip}.
 
 \emph{Attainment.} Choose $x_0=b<\cdots<x_k=d$ with
 $\int_{x_{i-1}}^{x_i}\sqrt{gH}=\Gamma/k$. Use the construction of
 Theorem~\ref{th:frequent}, but on tails stop $N$ at $d-\varepsilon$ in place of
-$x_k$. This hits only if $Z\ge d$, so every feasible $w$ is available. For
-$m\in(x_{i-1},x_i]$ we have $P(m)\ge H(x_i)$, and the overshoot is $x_i-m$ on
-the paths that reach $x_i$. For large $k$, paths that end between two levels have
-no larger cost deficit. As $\varepsilon\downarrow0$ the deficit on step $i$ is at most
+$x_k$. The terminal law is still $\mu$. Tails now hit only if $Z\ge d$, and heads
+hit with probability $H(d)$, so one coin gives the exact quote $w$ for every
+$\varepsilon$. Let $m\in(x_{i-1},x_i]$. A path of $N$ whose maximum is below
+$x_i$ ends at or below $q(x_i)$. For large $k$ the steps are shorter than the
+lower bound on $m-q$, so $q(x_i)<x_{i-1}$ and such a path is never observed at
+$m$. Hence $P(m)=H(x_i)$ and $O(m)=(x_i-m)H(x_i)$, up to an error on the last
+step that comes from the tails and vanishes as $\varepsilon\downarrow0$. By
+$H'=-H/(m-q)$ the deficit on step $i$ is then at most
 $\frac12g(x_i)H(x_i)(x_i-x_{i-1})^2+C(k^{-1}+\omega_i)k^{-2}$, where $\omega_i$
 is the increase of $q$ on the step. The sum is
 $\Gamma^2/(2k)+O(k^{-2})$.
@@ -270,7 +291,8 @@ The first term is $\Gamma^2/k$. It remains to show that each expectation in the
 sum is at most $1+\eta_k$ with $\eta_k\to0$.
 
 \emph{Survival carries no information.} The expectation is one for $j=0$. Take
-a record $c_j=x$. If a next record $e<d$ exists the summand grows by at
+a record $c_j=x$. It occurs at a stopping time, and the next record or maturity,
+whichever comes first, is a later one. Condition on the information at $c_j$. If a next record $e<d$ exists the summand grows by at
 most $\int_x^{e}dm/\{H(m)(m-q(m))\}$. Otherwise it drops by $1/H(x)$. If the next
 record is at least $d$ it also drops to zero, which only helps the bound. The
 martingale property at $x$ equates the mean of $e-x$ (uncapped) over all paths
@@ -301,7 +323,10 @@ second is
 Since $\int(H-P)\le C/k$, $P$ is nonincreasing and $H$ is Lipschitz, we have
 $H-P\le Ck^{-1/2}$ on $[b,d-\delta]$. For $y\le d-2\delta$ the probability is
 therefore at most $H(y)-P(y+\delta)\le Ck^{-1/2}$. The other levels contribute
-at most $q(d-)-q(d-2\delta)$, which tends to zero.
+at most $q(d-)-q(d-2\delta)$, which tends to zero. Altogether
+$\eta_k\le C\{k^{-1/2}+q(d-)-q(d-2k^{-1/2})\}$ for every martingale with
+$D\le C/k$. The lower bound on $D$ therefore holds for the infimum over
+admissible martingales.
 \end{proof}
 
 For $t=0.2$ the constant is $0.11973$ in units of initial wealth. The explicit
