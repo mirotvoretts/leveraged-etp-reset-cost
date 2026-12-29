@@ -68,7 +68,7 @@ print(f"{restrike.continuous_cost_pp(contract, scale):.3f} pp")
   <img src="reports/figures/monitoring.png?raw=true" width="70%" />
 </p>
 
-See the notebooks on [the diffusion benchmark](notebooks/01-monitoring-cost-ipanov-27_12_2026.ipynb), [two terminal prices](notebooks/02-binary-bounds-ipanov-27_12_2026.ipynb), [general terminal laws](notebooks/03-terminal-laws-ipanov-27_12_2026.ipynb) and [frequent observation](notebooks/04-date-limit-ipanov-27_12_2026.ipynb) for more details.
+See the notebooks on [the diffusion benchmark](notebooks/01-monitoring-cost-ipanov-27_12_2026.ipynb), [two terminal prices](notebooks/02-binary-bounds-ipanov-27_12_2026.ipynb), [general terminal laws](notebooks/03-terminal-laws-ipanov-27_12_2026.ipynb) [frequent observation](notebooks/04-date-limit-ipanov-27_12_2026.ipynb) and [observed windows](notebooks/05-market-windows-ipanov-29_12_2026.ipynb) for more details.
 
 ## Main Results
 
@@ -85,7 +85,9 @@ See the notebooks on [the diffusion benchmark](notebooks/01-monitoring-cost-ipan
 - **Proposition 6.4:** for continuous paths the hit probability still lowers the upper bound.
 - **Theorem 6.5:** the sharp constant of that rate for every terminal law with mass above the wipeout level, with record levels that attain it.
 
-All inputs of Sections 4 to 6 are synthetic. The results are conditional bounds under a single reset with a terminal floor. They do not measure market prices or issuer costs.
+- **Section 7:** in 8515 windows of coin prices the mean cost of a hypothetical product with these terms is between 61 and 68 percent of the worst case at one observation per minute.
+
+All inputs of Sections 4 to 6 are synthetic. Section 7 uses public spot prices from Binance. The results are conditional bounds under a single reset with a terminal floor. They do not measure option prices or issuer costs.
 
 ## Reproducing the Results
 
@@ -96,7 +98,7 @@ python -m unittest discover -s tests
 jupyter lab notebooks
 ```
 
-Restart and run all cells. Each notebook rewrites its files in `reports/tables` and `reports/figures`. No downloads are needed after installation. Sections 3 to 6 are deterministic. The simulations for Sections 1 and 2 use `RANDOM_SEED = 20261225`.
+Restart and run all cells. Each notebook rewrites its files in `reports/tables` and `reports/figures`. No downloads are needed after installation. To rebuild the event table of Section 7 from public prices, delete `data/raw` and run `python -m etp_reset.market`, which takes about 20 minutes. Sections 3 to 6 are deterministic. The simulations for Sections 1 and 2 and the bootstrap of Section 7 use `RANDOM_SEED = 20261225`.
 
 | Notebook | Paper | Module |
 |---|---|---|
@@ -104,6 +106,7 @@ Restart and run all cells. Each notebook rewrites its files in `reports/tables` 
 | [`02-binary-bounds`](notebooks/02-binary-bounds-ipanov-27_12_2026.ipynb) | Section 3 | `frontier.py` |
 | [`03-terminal-laws`](notebooks/03-terminal-laws-ipanov-27_12_2026.ipynb) | Section 4 | `records.py`, `certificate.py` |
 | [`04-date-limit`](notebooks/04-date-limit-ipanov-27_12_2026.ipynb) | Section 6 | `envelope.py` |
+| [`05-market-windows`](notebooks/05-market-windows-ipanov-29_12_2026.ipynb) | Section 7 | `market.py`, `envelope.py` |
 
 ### Section 4 outputs
 

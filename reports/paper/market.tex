@@ -1,0 +1,78 @@
+\section{Observed windows}\label{sec:market}
+The bounds describe a worst case. This section asks how far observed prices are
+from it. We found no public intraday record of the oil index, and it reached
+the trigger on few days. We therefore apply the terms of the oil product to
+prices that make such moves more often. The product is hypothetical. The index is
+the spot price of a coin against USDT on Binance~\cite{binance}, the prior close
+is the last price of the previous UTC day, $L=-3$, $b=1.2$ and the window lasts
+15 minutes.
+
+\subsection{Sample and measurement}
+We take all pairs against USDT with an ASCII symbol, including delisted ones, and
+omit leveraged tokens. An event is the first second of a day between 1 January
+2020 and 30 November 2026 whose high is at least 20\% above the prior close. The
+turnover of the previous day must be at least ten million USDT. This gives 9141
+events. Closing prices of single seconds are divided by the price at the first
+second and multiplied by $b$, so every window starts at $b$ as in the model.
+
+In some events the price reached the trigger only within a second and was far from
+it at the end of that second. The main sample keeps the 8515 windows whose first
+price is within 1\% of the trigger. We chose this filter after seeing the data,
+and Table~\ref{tab:market} also reports all events.
+
+Let $\hat\mu$ be the empirical law of the terminal price in the pooled sample. Its
+mean is $1.1993$, with a 95\% interval from $1.1980$ to $1.2006$. The data do not
+reject the mean $b$ that the martingale condition requires. We rescale $\hat\mu$
+to this mean before computing the bounds. The law puts mass $0.022$ above $d$, so
+Theorem~\ref{th:constant} applies.
+
+\begin{table}[htbp]
+\caption{Mean cost in observed windows and upper bounds}
+\label{tab:market}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& Main & 95\% interval & All events & 2023 to 2026\\
+\midrule
+Events & 8515 & & 9141 & 3842\\
+Mean cost, one price per minute & 6.61 & 6.41 to 6.83 & 6.75 & 6.32\\
+Mean cost, one price per second & 8.33 & 8.10 to 8.62 & 8.61 & 8.09\\
+\midrule
+Plan of Theorem~\ref{th:constant}, 14 dates & 9.76 & 9.36 to 10.25 & 10.08 & 9.75\\
+Limit $F_\infty$ & 10.78 & 10.37 to 11.28 & 11.11 & 10.78\\
+Constant $\Gamma^2/2$ & 14.86 & 14.68 to 15.04 & 14.98 & 14.92\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Percentage points of pre-trigger wealth, with the terminal floor. The lower rows
+use the empirical terminal law of each sample. The intervals come from 200
+bootstrap samples of whole days, since many coins reach the trigger together. The
+main sample has 1920 days and 573 coins.
+\end{minipage}
+\end{table}
+
+\subsection{Results}
+With one price per minute the window has 14 interior dates. The mean cost is
+$6.61$ percentage points of initial wealth. A martingale with the same terminal
+law can reach at least $9.76$ points on 14 dates, by the explicit plan. The
+observed mean is $68\%$ of this value, with an interval from $65\%$ to $70\%$. The plan
+is feasible and $F_\infty$ is an upper bound, so the observed mean lies between
+$61\%$ and $68\%$ of the largest cost on 14 dates.
+With one price per second the mean cost is $8.33$ points, or $77\%$ of
+$F_\infty$, with an interval from $74\%$ to $80\%$.
+
+The correction for the number of dates matters at the frequency of one minute.
+Theorem~\ref{th:constant} gives $\Gamma^2/(2\cdot14)=1.06$ points, and the explicit
+plan falls short of the limit by $1.03$. At one second the correction is $0.02$
+points. The observed cost depends more strongly on the frequency than the bound.
+It rises by $1.72$ points between the two frequencies, and the bound by about one.
+
+\subsection{Limits of this evidence}
+The law $\hat\mu$ is measured from past windows and is not a pricing measure. The
+bound therefore limits an average historical cost and not a price. It pools windows
+with different volatility. A mixture of martingales that start at $b$ is again
+a martingale, so the bound for the pooled law is at least the average of the bounds
+for the groups in the pool, if each group has mean $b$. Bounds that condition on
+volatility could be closer to the observed cost. Coin prices need not behave like
+the oil index, and no product with these terms on these coins is claimed to exist.
