@@ -50,7 +50,7 @@ The touch probability is nonincreasing in the level and at most one. Bound it
 on each cell by its two end values. The differences telescope.
 \end{proof}
 
-\subsection{The touch quote loses its effect on the upper bound}
+\subsection{The rate in the number of dates}
 Let $H(m)$ be the largest value of $\Pr(M\ge m)$ over martingales with terminal
 law $\mu$. By Theorem~\ref{th:tail}, with $m$ in place of $d$, $H(m)$ is the
 largest $h\in[0,1]$ with $\int_0^hQ(s)\,ds\ge mh$. Put
@@ -198,19 +198,23 @@ essential. Many observations of a price that may jump leave the upper bound
 free of the quote. Continuous paths do not.
 
 \subsection{The sharp constant}
-Let $\mu$ now have finite support with largest price above $d$. For
-$m\in[b,d]$ let $q(m)<m$ be the smallest price used by the upper tail of mass
-$H(m)$. Differentiating $\int_0^{H(m)}Q(s)\,ds=mH(m)$ gives
-$H'=-H/(m-q)$ outside finitely many levels. Put
+Suppose now that $\mu$ puts positive mass above $d$. For $m\in[b,d)$ let
+$q(m)\le m$ be the lowest price in the upper tail of mass $H(m)$, taken right
+continuous in $m$. It is nondecreasing, and $q(b)$ is the lower end of the support
+of $\mu$. Since $\int_0^{H}(Q-q)\,ds=(m-q)H$ and $q\le d$, the
+difference $m-q(m)$ is at least $\E(Z-d)^+>0$. Differentiating
+$\int_0^{H(m)}Q(s)\,ds=mH(m)$ gives $H'=-H/(m-q)$ almost everywhere. Put
 \[
  g(m)=K\Bigl\{\frac1{m^2}+\frac{1-1/m}{m-q(m)}\Bigr\},\qquad
  \Gamma=\int_b^d\sqrt{g(m)H(m)}\,dm .
 \]
-The functions $g$ and $H$ are bounded and bounded away from zero, and
-Lipschitz between the finitely many jumps of $q$.
+The functions $g$ and $H$ are bounded and bounded away from zero, and $H$ is
+Lipschitz. On an interval of length $\ell$ the function $g$ varies by at most
+$C(\ell+\omega)$, where $\omega$ is the increase of $q$ there. Over disjoint
+intervals the increases $\omega$ add up to at most $d$.
 
 \begin{theorem}[Sharp constant]\label{th:constant}
-For every feasible quote $w$,
+Let $\mu$ be an integrable law with mean $b$ and $\mu((d,\infty))>0$. For every feasible quote $w$,
 \[
  \lim_{k\to\infty}k\,\{F_\infty-F_k(w)\}=\frac{\Gamma^2}{2}.
 \]
@@ -227,8 +231,8 @@ $x_k$. This hits only if $Z\ge d$, so every feasible $w$ is available. For
 $m\in(x_{i-1},x_i]$ we have $P(m)\ge H(x_i)$, and the overshoot is $x_i-m$ on
 the paths that reach $x_i$. Paths that end between two levels have no larger
 cost deficit. As $\varepsilon\downarrow0$ the deficit on step $i$ is at most
-$\frac12g(x_i)H(x_i)(x_i-x_{i-1})^2+Ck^{-3}$, or at most $Ck^{-2}$ on the
-finitely many steps that contain a jump of $q$. The sum is
+$\frac12g(x_i)H(x_i)(x_i-x_{i-1})^2+C(k^{-1}+\omega_i)k^{-2}$, where $\omega_i$
+is the increase of $q$ on the step. The sum is
 $\Gamma^2/(2k)+O(k^{-2})$.
 
 \emph{A bound on the deficit.} Take any admissible martingale and let
@@ -248,15 +252,14 @@ let $e_j$ be the next record, capped at $d$, if there is one. Each path has at
 most $k+1$ such pieces $[c_j,e_j]$, and
 $\int gO\ge\E\sum_j\int_{c_j}^{e_j}(e_j-m)g(m)\,dm$, since capping $e_j$ only
 lowers the overshoot. Put
-$\nu=k\sqrt{gH}/\Gamma$. For a piece of length $\ell\le C/k$ on which $q$ is
-constant, $\ell^2/2\ge\ell/\nu-1/(2\nu^2)$ yields
+$\nu=k\sqrt{gH}/\Gamma$. For a piece of length $\ell\le C/k$ on which $q$
+increases by $\omega$, $\ell^2/2\ge\ell/\nu-1/(2\nu^2)$ yields
 \begin{equation}\label{eq:piece}
  \int_{c_j}^{e_j}(e_j-m)g\,dm\ge\int_{c_j}^{e_j}\frac{g}{\nu}\,dm
- -\frac{\Gamma^2}{2k^2H(c_j)}-Ck^{-3}.
+ -\frac{\Gamma^2}{2k^2H(c_j)}-C(k^{-1}+\omega)k^{-2}.
 \end{equation}
-For $\ell>C/k$ with $C$ large the left side exceeds the first integral. At most
-finitely many pieces per path contain a jump of $q$, with an error of at most
-$Ck^{-2}$ each. Summing, and using $P\le H$ and $D\le C/k$ to replace the
+For $\ell>C/k$ with $C$ large the left side exceeds the first integral. The
+increases $\omega$ along one path add up to at most $2d$. Summing, and using $P\le H$ and $D\le C/k$ to replace the
 measure of the levels covered by $H$, we get
 \[
  \int gO\ge\int_b^d\frac{gH}{\nu}\,dm
@@ -264,40 +267,47 @@ measure of the levels covered by $H$, we get
  -Ck^{-2}.
 \]
 The first term is $\Gamma^2/k$. It remains to show that each expectation in the
-sum is at most $1+Ck^{-1/2}$.
+sum is at most $1+\eta_k$ with $\eta_k\to0$.
 
 \emph{Survival carries no information.} The expectation is one for $j=0$. Take
 a record $c_j=x$. If a next record $e<d$ exists the summand grows by at
 most $\int_x^{e}dm/\{H(m)(m-q(m))\}$. Otherwise it drops by $1/H(x)$. If the next
 record is at least $d$ it also drops to zero, which only helps the bound. The
 martingale property at $x$ equates the mean of $e-x$ (uncapped) on the first
-event to that of $x-Z$ on the second. Up to an error of order $\ell^2$, or
-$\ell$ if the piece contains a jump of $q$, the conditional mean change is thus
-at most
+event to that of $x-Z$ on the second. Up to an error of order
+$\ell(\ell+\omega)$ the conditional mean change is thus at most
 \[
  \E\Bigl[\frac{q(x)-Z}{(x-q(x))H(x)}\,\mathbf1_{\{\text{no next record}\}}\Bigr].
 \]
-By~\eqref{eq:deficit} the squared lengths have total expectation at most
-$C/k$, so the errors add up to at most $Ck^{-1/2}$. Each path ends once. Hence the
-rest is at most $C\,\E[(q(X)-Z)^+]$, where $X$ is the last record, on paths
-with $X<d$.
+By~\eqref{eq:deficit} the squared lengths $\ell^2$ along a path have total
+expectation at most $C/k$. By the Cauchy--Schwarz inequality the products
+$\ell\omega$ have total expectation at most $Ck^{-1/2}$. Each path ends once. Hence
+the rest is at most $C\,\E[(q(X)-Z)^+]$, where $X$ is the last record, on paths with
+$X<d$.
 
-This is at most $Ck^{-1/2}$. Indeed, $\int(H-P)\le C/k$, $P$ is nonincreasing
-and $H$ is Lipschitz, so $H-P\le Ck^{-1/2}$ on $[b,d-k^{-1/2}]$. Suppose
-$Z<q(X)$ and let $m_i\le X$ be the last level at which $q$ has jumped, to the
-price $z_i=q(X)$. There are finitely many such levels and each is a fixed
-number below $d$. Either $X<m_i+k^{-1/2}$, which for large $k$ has probability at
-most
+It remains to show that this expectation tends to zero. Set $\delta=k^{-1/2}$
+and $q(m)=q(b)$ for $m<b$. Then
 \[
- P(m_i)-P(m_i+k^{-1/2})\le H(m_i)-H(m_i+k^{-1/2})+Ck^{-1/2}\le Ck^{-1/2}.
+ (q(X)-Z)^+\le(q(X-\delta)-Z)^++\{q(X)-q(X-\delta)\}.
 \]
-Or $s(m)$ counts this path at every $m\in[m_i,m_i+k^{-1/2}]$ with a weight
-bounded away from zero. By~\eqref{eq:deficit} this has probability at most
-$Ck^{-1/2}$ as well.
+On $[X-\delta,X]$ the integrand of $s$ is at least the first term, and it
+vanishes below $b$ because $Z\ge q(b)$. By~\eqref{eq:deficit} the first term has
+expectation at most $\delta^{-1}\int s\,dm\le Ck^{-1/2}$. The expectation of the
+second is
+\[
+ \int_{(b,d)}\Pr(y\le X<\min(y+\delta,d))\,dq(y).
+\]
+Since $\int(H-P)\le C/k$, $P$ is nonincreasing and $H$ is Lipschitz, we have
+$H-P\le Ck^{-1/2}$ on $[b,d-\delta]$. For $y\le d-2\delta$ the probability is
+therefore at most $H(y)-P(y+\delta)\le Ck^{-1/2}$. The other levels contribute
+at most $q(d-)-q(d-2\delta)$, which tends to zero.
 \end{proof}
 
 For $t=0.2$ the constant is $0.11973$ in units of initial wealth. The explicit
 levels give $k\{F_\infty-C_+\}=0.11402$, $0.11802$ and $0.11963$ at $k=4,16,256$.
+The approximation $F_\infty-\Gamma^2/(2k)$ is already close for few dates. It
+gives $23.205$ and $23.704$ percentage points at $k=6$ and $k=8$, against
+$23.266$ and $23.731$ in Table~\ref{tab:dates}.
 The proof uses that every group of surviving paths loses mass at the
 same rate $1/(m-q(m))$ near the optimum. A plan therefore cannot save
 observations for the paths that will survive longest.
