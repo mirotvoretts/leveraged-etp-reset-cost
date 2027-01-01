@@ -173,6 +173,19 @@ class EnvelopeTest(unittest.TestCase):
         self.assertTrue(np.all(np.diff(values) > 0.0))
         self.assertLess(values[0], limit - 0.005)
 
+    def test_continuous_program(self) -> None:
+        """Feasible costs approach the bound for continuous paths from below."""
+        law: records.Law = records.family_law(0.2)
+        for quote in (0.54, 0.56, 0.578):
+            bound: float = envelope.continuous_upper(law, quote)
+            gaps: list[float] = [
+                bound - envelope.continuous_program(law, quote, steps)
+                for steps in (30, 60)
+            ]
+            self.assertGreater(gaps[1], 0.0)
+            self.assertLess(gaps[1], 0.0021)
+            self.assertAlmostEqual(gaps[0] / gaps[1], 2.0, delta=0.1)
+
 
 if __name__ == "__main__":
     unittest.main()

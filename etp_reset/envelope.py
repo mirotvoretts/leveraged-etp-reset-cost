@@ -396,3 +396,37 @@ def continuous_upper(law: records.Law, quote: float) -> float:
         missing, law.start, law.barrier, limit=400, epsabs=1e-10
     )
     return limit_upper(law) - loss
+
+
+def continuous_program(law: records.Law, quote: float, steps: int) -> float:
+    """Returns a cost that continuous paths can reach at a given quote.
+
+    A variable is the mass that reaches one of the equally spaced levels but
+    not the next one and ends at one terminal price.
+    """
+    levels: records.Vector = np.linspace(law.start, law.barrier, steps + 1)
+    prices: records.Vector = np.array(law.prices)
+    allowed: npt.NDArray[np.bool_] = prices[None, :] <= levels[:, None]
+    allowed[-1] = True
+    rows, columns = np.nonzero(allowed)
+    ends: records.Vector = prices[columns]
+
+    totals: records.Vector = (columns == np.arange(len(prices))[:, None]) * 1.0
+    means: records.Vector = np.where(
+        rows >= np.arange(steps + 1)[:, None], ends - levels[:, None], 0.0
+    )
+    hit: records.Vector = (rows == steps)[None, :] * 1.0
+    costs: list[float] = [
+        law.cost(float(level), float(end))
+        for level, end in zip(levels[rows], ends, strict=True)
+    ]
+    result = optimize.linprog(
+        -np.array(costs),
+        A_eq=np.concatenate([totals, means, hit]),
+        b_eq=np.array([*law.masses, *[0.0] * (steps + 1), quote]),
+        method="highs",
+    )
+    if not result.success or result.fun is None:
+        raise RuntimeError(result.message)
+
+    return -float(result.fun)
