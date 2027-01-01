@@ -66,6 +66,24 @@ class FrontierTest(unittest.TestCase):
             self.assertLess(result.upper, 0.16)
             previous = result.upper
 
+    def test_endpoint_level(self) -> None:
+        """Without a level near the barrier the grid error is first order."""
+        market: model.Market = model.Market(1.6)
+        best: float = model.one_date(market, 0.0).upper
+        for count in (32, 128):
+            step: float = (market.barrier - market.start) / count
+            grid: list[float] = [
+                market.start + index * step for index in range(count)
+            ]
+            ends: list[float] = [1.0, market.barrier, 1.6]
+            plain: model.Levels = tuple(sorted({*grid, *ends}))
+            near: float = market.barrier - step**2
+            finer: model.Levels = tuple(sorted({*grid, near, *ends}))
+            error: float = best - model.grid_bounds(market, plain, 1, 0.0).upper
+            self.assertAlmostEqual(error / step, 0.32, delta=0.7 / count)
+            error = best - model.grid_bounds(market, finer, 1, 0.0).upper
+            self.assertLess(error, 12.0 * step**2)
+
     def test_irregular_levels(self) -> None:
         """Checks the formulas outside the oil example and on uneven grids."""
         market: model.Market = model.Market(1.8, 0.85, 1.1, -2.0)
