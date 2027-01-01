@@ -93,16 +93,12 @@ $x$ and terminal index level $y$, one unit of initial wealth becomes
 The joint behaviour of the maximum and the subsequent proportional
 decline therefore determines the cost.
 
-We begin with a zero-carry geometric Brownian motion and one reset.
-For the algebraic payoff in~\eqref{eq:payoff}, the leading cost for an
-inverse product at an upper barrier $b>1$ is proportional to the square
-root of the window length $h$. In units of initial wealth it is
-$L(L-1)(b-1)\sigma\sqrt{2h/\pi}$, where $\sigma$ is volatility per
-square root unit of time. A paired Brownian-bridge experiment~\cite{glasserman2004} evaluates how much of this effect a discrete
-grid misses. The benchmark excludes a zero floor, further triggers,
-fees and jumps. Establishing how much protection the rule buys against
-a complete loss requires those features and the probability of reaching
-the barrier in the first place.
+A diffusion gives a first idea of the size. For a zero-carry geometric Brownian motion
+and the algebraic payoff in~\eqref{eq:payoff}, the leading cost for an inverse product
+at an upper barrier $b>1$ is $L(L-1)(b-1)\sigma\sqrt{2h/\pi}$ in units of initial
+wealth, where $h$ is the window length and $\sigma$ is volatility per square root unit
+of time. Appendix~\ref{app:diffusion} gives the exact cost for continuous observation
+and for equal intervals.
 
 Our main question is what one can infer without specifying the dynamics
 between observations. Suppose we know the distribution of the index at the end
@@ -114,26 +110,29 @@ observations before the end?
 Consider an inverse product and let $d$ be the index level at which the holder
 is wiped out. Let $F_k$ be the largest expected cost over all martingales with
 the given terminal law and $k$ observation dates. Theorem~\ref{th:frequent}
-shows that $F_k$ approaches a limit $F_\infty$ and that the gap has exact order
-$1/k$. Theorem~\ref{th:constant} finds the constant. For every
-terminal law with mass above $d$,
+shows that $F_k$ approaches a limit $F_\infty$ at least as fast as $1/k$, and no faster
+if the product can be wiped out with positive probability. Theorem~\ref{th:constant}
+finds the constant. For every terminal law with mass above $d$,
 \[
  F_k=F_\infty-\frac{\Gamma^2}{2k}+o\Bigl(\frac1k\Bigr),
 \]
 where $\Gamma$ is an integral over index levels between the trigger and $d$. The
 limit itself is close to known results on the maximum of a martingale
-\cite{hobsonklimmek2013,kertzrosler1990}. The rate, the constant and the levels
-are the contribution.
-The proof also gives observation levels that attain the constant. The order
-differs from the classical one. For a Brownian path observed at $k$ equally
+\cite{hobsonklimmek2013,kertzrosler1990}. The order $1/k$ has a precedent in the
+sharp bound of Hill and Kertz~\cite{hill1983} for the expected maximum of a bounded
+martingale. The contribution is the constant for a general terminal law and this
+payoff, the levels that attain it and the lower estimate for every admissible
+martingale.
+The order differs from that for a fixed process. For a Brownian path observed at $k$ equally
 spaced dates the expected maximum is missed by an amount of order $k^{-1/2}$~\cite{janssen2009}. Here the process is chosen to make the cost
 large, and it can place its moves where the observations are.
 
 \subsection*{What the wipeout probability adds}
 Suppose we also know the probability $w$ that the product finishes worthless,
-for example from a one-touch price. If the product is
-observed at $k$ dates, neither the limit nor the constant depends on $w$, for
-continuous paths as well as for paths with jumps. That the limit is free of $w$ is close to the
+for example from a one-touch price. If the
+product is observed at $k$ dates, neither the limit nor the constant depends on $w$,
+for continuous paths as well as for paths with jumps, and the convergence is uniform
+in $w$. That the limit is free of $w$ is close to the
 characterisation of the laws of the maximum by Kertz and R\"osler~\cite{kertzrosler1990}. The
 rate and the constant do not follow from it. Two facts restrict the statement.
 The lower bound keeps its dependence on $w$ for every $k$. If a
@@ -142,21 +141,22 @@ well (Proposition~\ref{prop:continuous}).
 
 \subsection*{Few observations}
 When $k$ is small the wipeout probability can matter for both bounds.
-Section~\ref{sec:bounds} gives sharp bounds for a two-point terminal
-distribution. The upper bound can be insensitive to $w$ even when the lower
-bound rises strictly with it. We give an explicit condition for this behaviour
-and distinguish a maximum from a supremum. Section~\ref{sec:multi} shows how
-the binary conclusion fails. It contains a lower envelope for general terminal
-laws, an exact upper bound for a three-price family and two linear programs for
-finite terminal support. Changing only the terminal masses can turn a piecewise
-linear upper bound into one with a strictly concave segment.
-Section~\ref{sec:general} gives the exact criterion for this curvature with one
-observation, any inverse leverage and any number of prices below the trigger.
-Section~\ref{sec:frequent} contains the main result.
-Section~\ref{sec:market} compares the bounds with observed windows of coin
-prices.
+Section~\ref{sec:few} describes the upper bound for one observation, any inverse
+leverage and a terminal law with one price above $d$ and any number of prices below the
+trigger. Changing only the terminal masses can turn a piecewise linear bound into one
+with a strictly concave segment, and we give the exact criterion. A price grid for
+this problem has an error of second order in the mesh, if it contains one level just below
+$d$, and this order is optimal.
 
-The diffusion calculations in Section~\ref{sec:model} serve as benchmarks. All
-bounds condition on the trigger and take the terminal law as given.
+\subsection*{Organisation}
+Section~\ref{sec:model} defines the cost and gives the sharp lower bound and the strip
+identity. Section~\ref{sec:frequent} contains the main result.
+Section~\ref{sec:continuous} treats continuous observation and Section~\ref{sec:few} few
+observations. Section~\ref{sec:numerics} shows the convergence and compares the bounds
+with observed windows of coin prices. The appendices contain the diffusion
+benchmark, the case of two terminal prices, the proofs for one observation, linear
+programs for finite terminal support and the data.
+
+All bounds condition on the trigger and take the terminal law as given.
 Section~\ref{sec:market} uses the empirical law of past windows. We do not
 estimate a pricing measure.

@@ -1,0 +1,174 @@
+\section{Model and preliminary results}\label{sec:model}
+
+\subsection{The comparison at the end of the window}
+Set the clock to zero when the normalised index first touches $b$ from
+below. Write $S_0=b$, $L<0$, $K=L(L-1)$ and $d=1-1/L$. Assume
+$1<b<d$, so that an immediate reset preserves positive capital.
+We condition on this start throughout. There is no overshoot. We first
+use the algebraic payoff~\eqref{eq:payoff}, without fees, further
+resets or a floor. A reference selected in hindsight specifies a
+contractual payoff. It need not describe a feasible trade at that level.
+
+Let $S$ have positive paths on $[0,h]$ and let $Z=S_h$.
+Every grid $D$ contains both endpoints. Let $M_D=\max_{t\in D}S_t$
+for a finite grid or, if the paths are continuous, for the entire interval. Define the cost per unit
+invested before the trigger by
+\begin{equation}\label{eq:cost}
+ D_h(D)=V(b,Z)-V(M_D,Z),\qquad C(D)=\E[D_h(D)].
+\end{equation}
+For expectations assume $\E[\max_{t\le h}S_t]<\infty$.
+
+\begin{theorem}[Ordering on each path]\label{th:order}
+For two grids $D_1\subseteq D_2$ with maxima $m_1,m_2$,
+\begin{equation}\label{eq:identity}
+ D_h(D_2)-D_h(D_1)
+ =K(m_2-m_1)\left(1-\frac{Z}{m_1m_2}\right).
+\end{equation}
+The difference lies between $K(1-1/b)(m_2-m_1)$ and $K(m_2-m_1)$.
+The same bounds apply to $D_h(D_2)$ with $m_1=b$. In particular,
+the cost is positive exactly when $m_2>b$.
+\end{theorem}
+\begin{proof}
+Expand $V(x,z)=(1-L)^2+L^2z-K(x+z/x)$. Subtraction gives
+\eqref{eq:identity}. Since $0<Z\le m_2$ and $m_1\ge b>1$,
+$Z/(m_1m_2)\le1/b$. This argument also applies with the immediate
+reference $b$ in place of $m_1$, even if $Z>b$.
+\end{proof}
+
+For nested grids whose mesh tends to zero, continuity gives convergence
+of the maxima. The bounds and dominated convergence give convergence
+of mean costs. The ordering requires the right horizon. For example,
+take $L=-3$, $b=1.2$ and a window peak of $1.25$. A later close of
+$1.52$ exceeds $b\cdot1.25=1.50$. Then $V(b,1.52)=0.08$ and
+$V(1.25,1.52)=0.088$. Both are positive and the ordering reverses.
+A later price cannot be substituted for $Z$ in the inequality.
+
+\subsection{The effect of a floor}
+Consider the stylised terminal floor $V_+(x,z)=\max(V(x,z),0)$.
+Let $C_+(D)$ use this replacement in both terms of~\eqref{eq:cost}.
+This convention does not model liquidation on a first passage.
+\begin{proposition}\label{prop:floor}
+The pathwise ordering survives the terminal floor and
+\[
+ 0\le C(D)-C_+(D)\le K\,\E[(M_D-d)_+].
+\]
+\end{proposition}
+\begin{proof}
+The positive-part map is increasing and contracts distances. Thus the
+reduction on each path is between zero and $(-V(M_D,Z))_+$. At the
+peak the first factor of~\eqref{eq:payoff} equals $L(M_D-d)$ and the
+second lies in $[1,1-L]$. Multiplying gives the bound.
+\end{proof}
+
+\subsection{Martingales with a given terminal law}
+From now on the window has $k\ge1$ interior observation dates and one final
+observation. A price process is a discrete martingale $(S_i)_{i=0}^{k+1}$ with $S_0=b$
+and $Z=S_{k+1}$. Its $k+1$ returns are free except for the terminal law. The holder
+receives $V_+(M,Z)$, where $M$ is the largest observed price. The second factor in~\eqref{eq:payoff} is at least
+one because $Z\le M$, so the payoff is zero exactly when $M\ge d$. We call $w=\Pr(M\ge d)$ the
+wipeout probability or the touch quote.
+
+Let $\mu$ be any integrable law on $(0,\infty)$ with mean $b$.
+No intermediate marginals are prescribed. We optimise over martingales
+with that terminal law, allowing atoms to split. All probabilities use the
+same measure. Put $M=\max_{0\le i\le k+1}S_i$, $w=\Pr(M\ge d)$,
+$p=\mu([d,\infty))$ and
+\[
+ c(x,z)=V_+(b,z)-V_+(\max(x,z),z),\quad
+ g(z)=V_+(\max(b,z),z),
+\]
+and $C_0=\int c(b,z)\,\mu(dz)$.
+Here $x$ is the largest price before maturity, including the trigger.
+The extra loss on a hit is $g(z)$. Below $b$ this equals $V(b,z)$,
+between $b$ and $d$ it equals $1+L(z-1)$, and from $d$ onward it
+vanishes. Thus $g$ decreases strictly up to $d$. For fixed $z$ the
+function $c(x,z)$ is nondecreasing in $x\ge b$. Its only nonconstant
+part has derivative $K(1-z/x^2)$ where $z<x<d$, bounded by $K$.
+
+Let $Q(s)$ be the decreasing quantile of $\mu$, for $0<s<1$.
+Write $\mu_w$ for the image of Lebesgue measure on $(0,w)$ under
+$Q$. This is a submeasure of mass $w$, with a cut atom split if needed.
+
+\begin{theorem}[Sharp lower envelope]\label{th:tail}
+A quote $w\in[0,1]$ is feasible exactly when
+\begin{equation}\label{eq:tail}
+ w\ge p,\qquad \int_0^w Q(s)\,ds\ge dw.
+\end{equation}
+For every such quote and every $k\ge1$,
+\begin{equation}\label{eq:minimumtail}
+ \min C_+(w)= C_0+\int_0^w g(Q(s))\,ds.
+\end{equation}
+The minimum is convex in $w$ and has slope $g(Q(w))$ almost everywhere.
+\end{theorem}
+\begin{proof}
+Every terminal price at least $d$ forces a hit. Stop at the first
+observed hit or maturity. Conditional expectation at this bounded
+stopping time gives $\E[Z\mathbf1_{\{M\ge d\}}]\ge dw$. Among submeasures of
+$\mu$ with mass $w$, $\mu_w$ maximises the integral of $z$ and
+minimises that of $g(z)$. Indeed across a quantile cut the excess
+mass of any alternative lies below the cut and its missing mass lies
+above it. These masses are equal. This proves necessity and the lower
+bound, since the non-hit cost is at least its baseline.
+
+For $w>0$ split at the first interior date into the means of $\mu_w/w$
+and $(\mu-\mu_w)/(1-w)$ with probabilities $w,1-w$. The first mean
+is at least $d$ and the second is below $b$ by the overall mean.
+Hold each level to the last interior date, then reveal the corresponding
+conditional terminal law. On the second branch $Z<d$ almost surely,
+so the cost is exactly the baseline. This attains both requirements.
+For $w=0$ simply wait until maturity. The case $w=1$ is infeasible.
+Monotonicity of the integrand in~\eqref{eq:minimumtail} gives convexity.
+\end{proof}
+The feasibility condition is the familiar upper-tail constraint for
+martingale maxima. See Henry-Labord\`ere et al.~\cite{hlo2012} for related bounds with several
+marginals. Here a single intermediate split also attains the cost minimum.
+
+\subsection{The cost as a strip of one-touch claims}
+For $m>b$ let $\tau_m$ be the first date with $S\ge m$. Write $C_+$ for the expected cost and
+\[
+ \Lambda=\int \max\{0,-V(b,z)\}\,\mu(dz),
+\]
+which depends on the terminal law alone. The window is finite and includes its
+end, so every martingale below satisfies $S_t=\E[Z\mid\mathcal F_t]$. It is
+uniformly integrable, and optional sampling applies at every stopping time in
+the window, with discrete or continuous observation.
+
+\begin{proposition}[Strip identity]\label{prop:strip}
+Every martingale with $S_0=b$ and terminal law $\mu$ satisfies
+\begin{equation}\label{eq:strip}
+ C_+=\Lambda+K\int_b^d\Bigl\{\Bigl(1-\frac1m\Bigr)\Pr(M\ge m)
+ -\frac{\E[(S_{\tau_m}-m)\mathbf1_{\{M\ge m\}}]}{m^2}\Bigr\}\,dm .
+\end{equation}
+If paths are continuous and observed continuously, the last term is zero.
+The terminal law and the one-touch probabilities at all levels in $(b,d]$
+then determine the expected cost.
+\end{proposition}
+\begin{proof}
+For fixed $z$ we have $-\partial_xV(x,z)=K(1-z/x^2)$, and $V(d,z)=0$.
+For $M\ge Z$ this gives on each path
+\[
+ V_+(b,Z)-V_+(M,Z)=\max\{0,-V(b,Z)\}
+ +K\int_b^d\Bigl(1-\frac{Z}{m^2}\Bigr)\mathbf1_{\{M\ge m\}}\,dm .
+\]
+Indeed, if $M\ge d$ the integral is $V(b,Z)$. If $M<d$ then $Z<d$, both
+wealths are nonnegative and the integral is $V(b,Z)-V(M,Z)$. The event
+$\{M\ge m\}$ is known at $\tau_m$, so optional sampling replaces $Z$ by
+$S_{\tau_m}$ in the expectation. Split $S_{\tau_m}=m+(S_{\tau_m}-m)$.
+\end{proof}
+Payoffs of the maximum that are linear in the terminal price are classical
+candidates for such representations. See Hobson~\cite{hobson1998} for the lookback
+option. Equation~\eqref{eq:strip} applies this idea to the reset and keeps
+the overshoot of a discretely observed path, which
+drives the rate in Section~\ref{sec:frequent}.
+
+\begin{corollary}[Finitely many touch quotes]\label{co:strip}
+Let paths be continuous and observed continuously. Suppose the one-touch
+probabilities are known at the levels $b+j(d-b)/N$, $j=1,\ldots,N$, and equal $w$ at
+$d$. Then the terminal law and these quotes determine $C_+$
+up to an interval of length at most
+$K(1-1/d)(1-w)(d-b)/N$.
+\end{corollary}
+\begin{proof}
+The touch probability is nonincreasing in the level and at most one. Bound it
+on each cell by its two end values. The differences telescope.
+\end{proof}

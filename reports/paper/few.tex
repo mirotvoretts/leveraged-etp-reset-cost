@@ -1,0 +1,199 @@
+\section{Few observations}\label{sec:few}
+By Theorem~\ref{th:frequent} the wipeout probability moves the upper bound by at most
+an amount of order $1/k$. When $k$ is small this can matter.
+
+\subsection{Two terminal prices}
+Let $Z$ take two values $\ell<b$ and $u>d$. Theorem~\ref{th:sharp} in
+Appendix~\ref{app:binary} gives both sharp bounds for every $k$. The feasible quotes
+form an interval. The minimum rises linearly in $w$. The supremum is linear as well,
+and for $u$ above an explicit threshold $u_*$ it does not depend on $w$ at all
+(Corollary~\ref{co:flat}). For example, take $L=-3$, $\ell=1$, $b=1.2$, $u=1.6$ and one
+interior date. A rise of the quote from $1/3$ to $7/15$ lifts the minimum from
+$0$ to $8$ percentage points, and the supremum stays at $16$. For $u=1.4$, which is
+below the threshold, the supremum falls from $17.25$ to $16$ points as the quote
+rises over its range.
+
+With three or more terminal prices linearity can fail for both bounds.
+Appendix~\ref{app:onedate} contains a rational counterexample. The rest of this section describes the upper
+bound in general.
+
+\subsection{One interior date and many low prices}
+Without a touch constraint, maximising an expected function of
+$(X,Z)$ over a free law of the interior price $X$ under the martingale condition is the linear
+receiver problem of Kolotilin, Corrao and Wolitzky~\cite{kcw2025}, who show that
+plans with at most two terminal outcomes per interior price suffice for smooth
+objectives. Our object is the dependence of the value on the touch probability.
+
+Keep one interior date. The terminal law has one atom $u>d$ of mass $p$ and atoms
+\[
+ 0<z_1<\cdots<z_n<b,\quad \Pr(Z=z_j)=m_j>0,\quad
+ p+\sum_j m_j=1,\quad pu+\sum_j m_jz_j=b .
+\]
+For $z<b$ and $b\le x\le d$ put
+\[
+ f_z(x)=K(x-b)\Bigl(1-\frac{z}{bx}\Bigr),\quad
+ r_z(x)=\frac{x-z}{u-x},
+\]
+\[
+ D_z(x)=\frac{f_z'(x)}{r_z'(x)}
+       =\frac{K(1-z/x^2)(u-x)^2}{u-z},
+\]
+$g_z=f_z(d)$ and $R_z=r_z(d)$. Write $f_j,r_j,D_j,g_j,R_j$ for $z=z_j$.
+Let $C_0=pV_+(b,u)$ and let $F(w)$ be the supremum of the expected cost at
+hit probability $w$.
+
+\begin{lemma}[Reduction to one resource]\label{le:resource}
+$F(w)-C_0$ is the maximum of
+$\sum_j h_jg_j+\sum_j\int_{[b,d]}f_j\,d\nu_j$ over $0\le h_j\le m_j$ with
+$\sum_jh_j=w-p$ and nonnegative measures $\nu_j$ on $[b,d]$ of mass at most
+$m_j-h_j$, subject to
+$\sum_jh_jR_j+\sum_j\int r_j\,d\nu_j\le p$.
+\end{lemma}
+
+The resource is the mass of $u$. A unit of $z_j$ that visits $x$ needs $r_j(x)$ units
+of it to keep the mean. The proof and those of the next two statements are in
+Appendix~\ref{app:onedate}. By Lemma~\ref{le:shape} there, the ratio $f_z/r_z$ has a
+unique maximiser $y_z$ on $[b,d]$. Let $\eta_z$ be its maximum.
+For a resource price $\rho\ge0$ define
+\[
+ \beta_z(\rho)=\max\Bigl(0,\max_{b\le x\le d}\{f_z(x)-\rho r_z(x)\}\Bigr),
+ \qquad \chi_z(\rho)=g_z-\rho R_z-\beta_z(\rho)\le0 .
+\]
+The number $\chi_z$ is the advantage of a hit over the best use without a hit.
+Let $e_z(\rho)$ be $r_z$ at the maximiser. It is zero for $\rho>\eta_z$,
+decreases strictly from $R_z$ to $A_z=r_z(y_z)$ as $\rho$ goes from
+$\kappa_z=D_z(d)$ to $\eta_z$ if $y_z<d$, and equals $R_z$ below that range.
+At $\rho=\eta_z$ every value in $[0,A_z]$ is optimal on average.
+
+Let $h_n,h_{n-1},\ldots$ be filled in this order until their sum is $w-p$.
+Put $E=p-\sum_jh_jR_j$. The largest feasible quote is reached when $E=0$, which
+agrees with Theorem~\ref{th:tail}. Define the \emph{critical atom} $i$ by
+\[
+ \sum_{j>i}m_jR_j\le p<\sum_{j\ge i}m_jR_j .
+\]
+It exists because the mean condition reads $p=\sum_jm_jr_j(b)$.
+
+\begin{theorem}[General upper envelope and curvature]\label{th:general}
+For every feasible quote $w$,
+\begin{equation}\label{eq:general}
+ F(w)=C_0+\sum_jh_jg_j
+ +\min_{\rho\ge0}\Bigl\{\rho E+\sum_j(m_j-h_j)\beta_j(\rho)\Bigr\}.
+\end{equation}
+For the critical atom $i$, $F$ has a strictly concave open segment if and only if
+\begin{equation}\label{eq:criterion}
+ p>m_iA_i+\sum_{j>i}m_je_j(\eta_i).
+\end{equation}
+If the inequality fails, $F$ is piecewise affine with at most $n$ pieces. In
+particular it fails whenever $y_{z_i}=d$.
+\end{theorem}
+
+In words, the bound is curved when the upper mass exceeds the largest demand of the
+lower atoms at the critical rate. The price of the resource then has to move with
+the quote.
+
+\begin{corollary}[Every three-price law of this type]\label{co:triple}
+Let $n=2$, $a=z_1<c=z_2<b$ and let $t$ be the mass at $c$. Put
+\[
+ u_c=d+\Bigl(\frac1{d-b}-\frac1{d-c}+\frac1{d-c/b}-\frac1d\Bigr)^{-1}.
+\]
+If $u\ge u_c$ the upper envelope is piecewise affine for every $t$. If
+$d<u<u_c$ it has a strictly concave segment exactly when
+\begin{equation}\label{eq:window}
+ \frac{b-a}{(c-a)+(u-a)R_c}<t<\frac{b-a}{(c-a)+(u-a)A_c},
+\end{equation}
+where $R_c=(d-c)/(u-d)$, $A_c=(y-c)/(u-y)$ and $y\in(b,d)$ is the unique root of
+$D_c(y)r_c(y)=f_c(y)$. This window is never empty.
+\end{corollary}
+For $L=-3$, $b=6/5$ and prices $1,11/10,7/5$ the window is
+$2/15<t<1/(2A+1/2)$, as in Theorem~\ref{th:family}.
+
+\subsection{The optimal rate of a fixed price grid}
+The bound $K\delta$ in Theorem~\ref{th:boxes} of the appendix covers every number of
+dates.
+For one date a grid that contains $d$ does better.
+
+Let $G\ni b,d$ be a finite set of interior levels in $[b,d]$ with mesh
+$\delta$. Direct revelation of terminal prices is always allowed. Let $F_G$ be
+the value of the program in Lemma~\ref{le:resource} with every $\nu_j$ carried
+by $G$. It keeps the terminal law and the quote exact. This is a closed program, in which
+level $d$ may be used without counting a hit. On a grid of observed prices a visit to
+$d$ is a hit. Let $F_G^{\mathrm{obs}}$ be the value when every $\nu_j$ is carried by
+$G\setminus\{d\}$. Then $F_G^{\mathrm{obs}}\le F_G\le F$.
+
+\begin{theorem}[Second-order rate]\label{th:rate}
+For every feasible quote
+\[
+ 0\le F(w)-F_G(w)\le C\delta^2,\qquad
+ C=\frac18\sum_jm_j\Bigl(\max_{[b,d]}r_j'\Bigr)^2
+   \max_{[b,d]}\frac{|D_j'|}{r_j'} .
+\]
+If $F$ has a strictly concave segment, there is $c>0$ such that every set $G$
+of $N$ interior levels satisfies $\sup_w\{F(w)-F_G(w)\}\ge cN^{-2}$ for large
+$N$. The order $N^{-2}$ is therefore optimal for a grid used at all quotes, and the
+lower estimate also holds for $F_G^{\mathrm{obs}}$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{le:resource} gives $F_G\le F$. In an optimal plan for $F$ replace
+mass of atom $j$ at $x$ by a mixture of the two neighbouring grid levels that
+preserves $r_j$. Resource use and hits do not change. As a function of
+$e=r_j(x)$ the loss has second derivative $D_j'/r_j'$. The error of linear
+interpolation on a step of length at most $\delta\max r_j'$ gives $C$, with the
+maxima taken for each $j$.
+
+For the lower bound use the segment from the proof of Theorem~\ref{th:general}.
+On a compact part of it one atom $l$ is being hit, the price $\rho(w)$ increases
+strictly and avoids all $\eta_j$, and the critical atom $s=i$ keeps a mass of at
+least $\bar m>0$ at the interior level $x_s(\rho(w))$. Use the duals
+$(\rho(w),\theta(w))$ of the unrestricted problem. The loss of any plan on $G$
+is at least the sum of its complementary slackness gaps. If at least $\bar m/2$ of
+the mass of $s$ does not hit, the gap is at least $(\bar m/2)c_1\min\{\Delta^2,1\}$
+where $\Delta$ is the distance from $x_s(\rho(w))$ to $G$. To see this, note
+that mass of $s$ at a level $x$ loses
+$\beta_s(\rho)-f_s(x)+\rho r_s(x)$ against the dual bound. The derivative of this
+loss in $x$ is $(\rho-D_s(x))r_s'(x)$. It vanishes at $x_s(\rho)$, and $D_s$
+decreases there with a slope bounded away from zero, so the loss is at least a
+multiple of the squared distance. Mass of $s$ that is revealed directly loses
+$\beta_s(\rho)>0$. Otherwise at least $\bar m/2$
+more of $s$ hits than in the optimal plan. If $s<l$, its hits cost
+$\theta-\chi_s>0$ per unit. If $s=l$, equal mass must be withdrawn from the
+hits of atoms $j>l$, at cost $\chi_j-\theta>0$ per unit. This is impossible if
+there are no such atoms. Both are bounded below
+on the compact part by Lemma~\ref{le:order}, as $\chi_l<0$ there. The level $x_s(\rho)$ is
+continuous and strictly monotone in $\rho$, and $\rho(w)$ is continuous and strictly
+increasing. The levels $x_s(\rho(w))$ therefore fill an interval, and $N$ points leave some point of it at
+distance at least $c_2/N$.
+\end{proof}
+
+\begin{corollary}[A grid of observed prices]\label{co:observed}
+Let $0<\varepsilon<d-x$, where $x$ is the largest level of $G$ below $d$. For every
+feasible quote
+\[
+ 0\le F(w)-F^{\mathrm{obs}}_{G\cup\{d-\varepsilon\}}(w)\le C\delta^2+K\varepsilon .
+\]
+One extra level with $\varepsilon\le\delta^2$ thus gives an error of second order.
+Without it the error can be of first order.
+\end{corollary}
+\begin{proof}
+Take an optimal plan for $F_G$ and move the mass of every $\nu_j$ at $d$ to
+$d-\varepsilon$. Each $r_j$ increases, so the plan needs less of $u$. The freed mass
+of $u$ is revealed directly and still hits. Low hits and the terminal law do not
+change. Since $0<f_j'\le K$, the loss falls by at most $K\varepsilon$. Add the
+bound of Theorem~\ref{th:rate}.
+
+For the last claim take $L=-3$, $b=1.2$, one lower price $1$, $u=1.6$ and
+$w=p=1/3$. No low outcome can hit, and the extra loss of a plan that uses the single level $x$ is
+\[
+ J(x)=0.2\,f_1(x)\Bigl(\frac1{x-1}-\frac1{0.6}\Bigr).
+\]
+It increases on $[b,d]$ with left derivative $0.32$ at $d$. On an equally spaced grid the last
+observed level without a hit is $d-\delta$. Hence $F_G=F$ and
+$F-F_G^{\mathrm{obs}}=J(d)-J(d-\delta)=0.32\,\delta+O(\delta^2)$.
+\end{proof}
+
+\paragraph{What remains open}
+The argument needs one interior date, one terminal atom above $b$ and
+$b>1$. With several upper atoms the shadow price of the mean is a minimum of
+several functions of $x$, and Lemma~\ref{le:order} has no direct analogue.
+Atoms between $b$ and $d$ can supply mean to lower atoms. With several
+interior dates a unit of lower mass can collect loss at more than one record,
+so the problem no longer separates in this way.

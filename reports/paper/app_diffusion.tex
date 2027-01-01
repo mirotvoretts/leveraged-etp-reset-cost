@@ -1,64 +1,5 @@
-\section{Framework and a diffusion benchmark}\label{sec:model}
-
-\subsection{The comparison at the end of the window}
-Set the clock to zero when the normalised index first touches $b$ from
-below. Write $S_0=b$, $L<0$, $K=L(L-1)$ and $d=1-1/L$. Assume
-$1<b<d$, so that an immediate reset preserves positive capital.
-We condition on this start throughout. There is no overshoot. We first
-use the algebraic payoff~\eqref{eq:payoff}, without fees, further
-resets or a floor. A reference selected in hindsight specifies a
-contractual payoff. It need not describe a feasible trade at that level.
-
-Let $S$ have positive continuous paths on $[0,h]$ and let $Z=S_h$.
-Every grid $D$ contains both endpoints. Let $M_D=\max_{t\in D}S_t$
-for a finite grid or the entire interval. Define the cost per unit
-invested before the trigger by
-\begin{equation}\label{eq:cost}
- D_h(D)=V(b,Z)-V(M_D,Z),\qquad C(D)=\E[D_h(D)].
-\end{equation}
-For expectations assume $\E[\max_{t\le h}S_t]<\infty$.
-
-\begin{theorem}[Ordering on each path]\label{th:order}
-For two grids $D_1\subseteq D_2$ with maxima $m_1,m_2$,
-\begin{equation}\label{eq:identity}
- D_h(D_2)-D_h(D_1)
- =K(m_2-m_1)\left(1-\frac{Z}{m_1m_2}\right).
-\end{equation}
-The difference lies between $K(1-1/b)(m_2-m_1)$ and $K(m_2-m_1)$.
-The same bounds apply to $D_h(D_2)$ with $m_1=b$. In particular,
-the cost is positive exactly when $m_2>b$.
-\end{theorem}
-\begin{proof}
-Expand $V(x,z)=(1-L)^2+L^2z-K(x+z/x)$. Subtraction gives
-\eqref{eq:identity}. Since $0<Z\le m_2$ and $m_1\ge b>1$,
-$Z/(m_1m_2)\le1/b$. This argument also applies with the immediate
-reference $b$ in place of $m_1$, even if $Z>b$.
-\end{proof}
-
-For nested grids whose mesh tends to zero, continuity gives convergence
-of the maxima. The bounds and dominated convergence give convergence
-of mean costs. The ordering requires the right horizon. For example,
-take $L=-3$, $b=1.2$ and a window peak of $1.25$. A later close of
-$1.52$ exceeds $b\cdot1.25=1.50$. Then $V(b,1.52)=0.08$ and
-$V(1.25,1.52)=0.088$. Both are positive and the ordering reverses.
-A later price cannot be substituted for $Z$ in the inequality.
-
-\subsection{The effect of a floor}
-Consider the stylised terminal floor $V_+(x,z)=\max(V(x,z),0)$.
-Let $C_+(D)$ use this replacement in both terms of~\eqref{eq:cost}.
-This convention does not model liquidation on a first passage.
-\begin{proposition}\label{prop:floor}
-The pathwise ordering survives the terminal floor and
-\[
- 0\le C(D)-C_+(D)\le K\,\E[(M_D-d)_+].
-\]
-\end{proposition}
-\begin{proof}
-The positive-part map is increasing and contracts distances. Thus the
-reduction on each path is between zero and $(-V(M_D,Z))_+$. At the
-peak the first factor of~\eqref{eq:payoff} equals $L(M_D-d)$ and the
-second lies in $[1,1-L]$. Multiplying gives the bound.
-\end{proof}
+\section{A diffusion benchmark}\label{app:diffusion}
+This appendix evaluates the cost under geometric Brownian motion, without a floor.
 
 \subsection{A continuous benchmark}
 Assume $S_t=b\exp(\sigma W_t-\sigma^2t/2)$, where $W$ is standard
@@ -124,8 +65,8 @@ $1+L(b-1)$, which equals $0.4$ in the oil example.
 
 \subsection{Equal observation intervals}
 Take $D_n=\{jh/n:0\le j\le n\}$ and write $C_n=C(D_n)$.
-Here $n$ counts intervals, so even $n=1$ includes two endpoints. The later sections
-count the $k$ dates strictly between the endpoints, so $k=n-1$.
+Here $n$ counts intervals, so even $n=1$ includes two endpoints. The main
+text counts the $k$ dates strictly between the endpoints, so $k=n-1$.
 The following calculation uses the classical identity of
 Spitzer~\cite{spitzer1956}. Related recursions for option pricing appear
 in Petrella and Kou~\cite{petrella2004}.

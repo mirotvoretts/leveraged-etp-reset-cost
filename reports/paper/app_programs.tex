@@ -1,0 +1,189 @@
+\section{Linear programs}\label{app:programs}
+The programs need finite terminal support and leave intermediate laws free. A
+numerical interval from them would require verified solver bounds to serve as a
+machine certificate.
+
+\subsection{An exact program using only successive records}
+Suppose $\mu$ has finite support $T$ of size $n$. First restrict
+interior prices to a finite set $G$ containing $T$ and $b$. There are
+no further constraints on the timing of transitions. Because the
+objective depends only on the maximum and terminal price, most of a
+path can be discarded. Related work on efficient computation for
+lookbacks uses an enlarged state space~\cite{ekk2024}. The reduction
+below changes the clock and requires freedom over the intermediate laws.
+
+\begin{theorem}[Record flow]\label{th:record}
+Start with unit mass at $(0,b)$. From a node $(j,x)$ allow a flow to
+$(j+1,y)$ for $y\in G$, $y>x$, only if $j<k$ and $x<d$.
+Allow a terminal exit to any $z\in T$ at every node. Impose flow
+conservation and the zero-increment constraint
+\[
+ \sum_y (y-x)a_{jxy}+\sum_z(z-x)e_{jxz}=0
+\]
+on the outgoing record flows $a$ and exit flows $e$. Require
+nonnegativity, terminal totals $\sum_{j,x}e_{jxz}=\mu(\{z\})$
+and hit mass $\sum_{j,x,z}e_{jxz}\mathbf1_{\{\max(x,z)\ge d\}}=w$.
+Then the attainable costs are exactly the values of
+$\sum_{j,x,z} e_{jxz}c(x,z)$ in this program.
+\end{theorem}
+\begin{proof}
+After a record, stop at the next strictly higher interior observation
+or at maturity, whichever comes first. After a hit go directly to
+maturity. Optional sampling preserves the mean at every step. Before
+a hit the retained records and $Z$ determine the maximum. After a hit
+only $Z$ matters for cost and the hit is certain. Pool the resulting
+flows by record count and level. The constraints and cost are linear,
+so pooling preserves them.
+
+Conversely, normalise each positive node's outgoing flows to get its
+transition probabilities. Reveal the next record at the next date.
+On an exit reveal $z$ at the next date and hold it through maturity.
+This is permitted because $T\subseteq G$. An exit never requires more
+than the $k+1$ available transitions. The zero-increment constraint
+makes this a martingale. A decision to exit may be included in the
+filtration. Passing to the price filtration preserves the martingale
+property by conditioning. The resulting law has the stated cost.
+\end{proof}
+
+There are at most $1+k|G|$ record nodes and
+$O(k|G|(|G|+n))$ flow variables, compared with $n|G|^k$ full paths.
+The exact size depends on which levels are reachable. On a restricted
+price set the branch means in Theorem~\ref{th:tail} need not be
+available, so that formula is then only a lower bound.
+
+\paragraph{No single finite grid suffices}
+Take a closed interval of length $\ell>0$ strictly inside the curved
+region of Theorem~\ref{th:family} with $F_t''\le-\kappa<0$.
+A fixed finite grid feasible throughout has a piecewise affine upper
+value below $F_t$, since the attainable pairs of hit mass and cost
+are a projection of a polytope. With $J$ affine pieces one has length
+at least $\ell/J$. At its midpoint the grid value is below $F_t$ by
+at least $\kappa\ell^2/(8J^2)$, by concavity of $F_t(w)+\kappa w^2/2$.
+Thus exactness at every quote is impossible.
+
+\subsection{An enclosure for unrestricted interior prices}
+The next program keeps the terminal law and hit probability exact.
+For comparison, Guo and Ob{\l}\'oj~\cite{guo2017} study discretised marginals with relaxed martingale constraints.
+
+Partition $[b,d)$ into $N$ consecutive half-open intervals of width
+at most $\delta$, starting with bin 0. Use a final hit label $H$
+above all bins. The root means $b$. A history is a strictly increasing
+list of up to $k$ labels from $1,\ldots,N-1,H$. Stop the list at $H$.
+At every history $s$, including the empty history, introduce exit
+masses $e_{sz}\ge0$ to $z\in T$. Impose the same terminal totals as
+before and count a hit when $s$ ends in $H$ or $z\ge d$.
+
+For every nonempty prefix $s$ let $P_s$ and $J_s$ be the mass and
+terminal first moment over exits with that prefix, including its own
+exits. For a bin $[a_s,b_s)$ impose $a_sP_s\le J_s\le b_sP_s$.
+For label $H$ impose $J_s\ge dP_s$. For scoring use the lower
+endpoint $a_s$, with $a_\emptyset=b$ and $a_H=d$.
+
+\begin{theorem}[A touch-preserving enclosure]\label{th:boxes}
+Let $B_\delta$ be the maximum of $\sum_{s,z}e_{sz}c(a_s,z)$
+over this closed linear program. For any feasible quote the unrestricted
+supremum $F_k(w)$ satisfies
+\[
+ B_\delta\le F_k(w)\le B_\delta+K\delta .
+\]
+The upper endpoint can be tightened by maximising the same objective
+with upper bin endpoints, scoring the empty history at the upper end
+of bin 0 and hits at $d$.
+\end{theorem}
+\begin{proof}
+From any martingale keep only successive entries into strictly higher
+record bins before maturity, starting in bin 0 and stopping at a hit.
+A prefix is known at its entry time. Optional sampling puts the
+conditional terminal mean in that bin or above the barrier for $H$.
+The observed maximum before maturity is in the last bin, unless hit.
+Thus replacing it by its lower endpoint reduces cost by at most
+$K\delta$ per path. Upper endpoints give the reverse bound.
+
+Conversely, at each positive prefix reveal $J_s/P_s$ as its price.
+Normalise child and exit masses, revealing an exit price early and
+holding it as in Theorem~\ref{th:record}. The prices form a martingale
+by additivity of first moments. They increase weakly along prefixes.
+If all non-hit prefix means are strictly below $d$, this realises
+the exact quote and at least the lower-endpoint score.
+
+The only obstruction is a last-bin mean equal to $d$. Such a node
+has no child other than a possible hit. Its hit part consists of that
+child's exits and direct exits with $z\ge d$. If all mass hits,
+replace the node by a hit child of its parent with the same terminal
+mass. Otherwise the hit part has mean strictly above $d$ because
+all other exits are below $d$. Transfer a sufficiently small positive
+fraction of the hit part to a hit child of the parent, pooling there
+if necessary. That child has mean at least $d$, as the hit part does, and its
+history is as long as that of the node, so at most $k$. The remaining mean lies strictly between the last
+bin's lower endpoint and $d$. No ancestor moment or terminal total
+changes. The transferred mass hit before and still does, so the touch mass is the
+same. The lower score does not fall, since $c(x,z)$ is nondecreasing in $x$ and the
+new node scores at $d$. This repairs each such node without
+adding a date and proves the lower bound.
+\end{proof}
+The program has at most $n\sum_{j=0}^{\min(k,N)}\binom{N}{j}$ exit
+variables. Its error bound is uniform in $k$, but its size can grow
+quickly. It complements the polynomial finite-set program.
+
+\subsection{Checks of the record program}
+We compared the record program with a full path program on the grid
+\[
+ G=\{1,1.1,1.2,1.25,1.29,1.3,4/3,1.4\}.
+\]
+We added two uniform terminal laws. One has support
+$\{1,1.1,1.3,1.4\}$. The other adds $1.2$ to that support. Each law was tested at five feasible quotes
+and one, two and three interior dates. In all 45 comparisons both
+extrema agreed within $10^{-12}$ units of wealth. Both programs use
+the same LP solver and the same payoff. The independent part is the
+constraint system.
+
+\begin{table}[htbp]
+\caption{Number of nonnegative variables at three interior dates}
+\centering\small
+\begin{tabular*}{0.88\linewidth}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Terminal states & Full paths & Record flows\\
+\midrule
+3 & 1536 & 58\\
+4 & 2048 & 71\\
+5 & 2560 & 84\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Continuous paths under continuous observation}
+This program gives feasible costs for Proposition~\ref{prop:continuous}.
+Take levels $b=x_0<\cdots<x_n=d$ and let
+$e_{iz}\ge0$ be the mass that reaches $x_i$ but not $x_{i+1}$ and ends at
+$z\le x_i$. At $i=n$ any $z$ is allowed. Require
+\[
+ \sum_ie_{iz}=\mu(\{z\}),\qquad
+ \sum_{j\ge i}\sum_z(z-x_i)\,e_{jz}=0\quad(0\le i\le n),\qquad
+ \sum_ze_{nz}=w .
+\]
+The second condition says that paths at $x_i$ have mean $x_i$. A continuous
+martingale that moves from level to level or leaves for its final price realises
+every such mass. Its cost is at least $\sum_{i,z}e_{iz}c(x_i,z)$, with $c$ as in
+Section~\ref{sec:model}.
+Table~\ref{tab:continuous} compares the largest value with the bound.
+
+\begin{table}[htbp]
+\caption{Continuous observation, middle mass 0.2}\label{tab:continuous}
+\centering\small
+\begin{tabular*}{0.88\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{Program with equal steps}\\
+\cmidrule(l){3-5}
+Quote & Bound & 60 & 120 & 240\\
+\midrule
+0.5400 & 24.6489 & 24.4391 & 24.5438 & 24.5963\\
+0.5593 & 24.9846 & 24.7792 & 24.8818 & 24.9331\\
+0.5786 & 25.2003 & 25.0003 & 25.1002 & 25.1502\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{0.88\linewidth}\footnotesize
+Percentage points of pre-trigger wealth. The bound is that of
+Proposition~\ref{prop:continuous}. The program is evaluated up to solver tolerance.
+\end{minipage}
+\end{table}

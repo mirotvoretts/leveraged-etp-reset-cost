@@ -1,0 +1,140 @@
+\section{Numerical and empirical results}\label{sec:numerics}
+
+\subsection{Convergence in the number of dates}
+Take $L=-3$, $b=1.2$ and the law on $\{1,1.1,1.4\}$ with mass $0.2$ at $1.1$ and mean
+$b$. Here $F_\infty=25.2003$ percentage points and $\Gamma^2/2=0.11973$ in units of initial wealth.
+Figure~\ref{fig:constant} shows the scaled gap for the explicit levels of
+Theorem~\ref{th:constant}. It is $0.11402$, $0.11802$ and $0.11963$ at
+$k=4,16,256$, and the last value is within $0.1\%$ of the constant. The explicit
+levels are feasible, so the scaled gap of the best plan is no larger than the values shown.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{../figures/date_constant.pdf}
+\caption{Scaled gap $k(F_\infty-C_+)$ of the explicit observation levels, middle mass
+$0.2$. The dashed line is the constant of Theorem~\ref{th:constant}.}
+\label{fig:constant}
+\end{figure}
+
+The approximation $F_\infty-\Gamma^2/(2k)$ is already close for few dates. It gives
+$23.205$ and $23.704$ percentage points at $k=6$ and $k=8$, against $23.266$ and
+$23.731$ from the record program in Table~\ref{tab:dates}.
+
+\begin{table}[htbp]
+\caption{Record programs at six sampled quotes on a finite grid, middle mass 0.2}
+\label{tab:dates}
+\centering\small
+\begin{tabular*}{0.9\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Interior dates & Largest & Smallest & Range\\
+\midrule
+1 & 16.8019 & 15.4286 & 1.3734\\
+2 & 19.8354 & 19.7597 & 0.0757\\
+3 & 21.4514 & 21.4514 & 0.0000\\
+4 & 22.3482 & 22.3482 & 0.0000\\
+6 & 23.2657 & 23.2657 & 0.0000\\
+8 & 23.7314 & 23.7314 & 0.0000\\
+\midrule
+Limit & 25.2003 & 25.2003 & 0\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{0.9\linewidth}\footnotesize
+Percentage points of pre-trigger wealth. The rows are record programs of
+Theorem~\ref{th:record} at six quotes on one grid of 24 equal steps in $[b,d]$
+plus a level $10^{-7}$ below $d$. They are lower estimates of $F_k(w)$.
+The limit is $F_\infty$. A range of $0.0000$ is a
+result of rounding.
+\end{minipage}
+\end{table}
+
+In Table~\ref{tab:dates} the range is already zero to the displayed
+precision at three dates, well before~\eqref{eq:frequent} would require it. For two
+terminal prices Corollary~\ref{co:flat} explains such behaviour. We do not
+have a corresponding criterion for general laws.
+
+\subsection{Observed windows as an empirical benchmark}\label{sec:market}
+The bounds describe a worst case. We ask how far observed prices are from it. We
+found no public intraday record of the oil index, and it reached the trigger on
+few days. We therefore apply the terms of the oil product to prices that make such
+moves more often. The product is hypothetical. The index is the spot price of a
+coin against USDT on Binance~\cite{binance}, the prior close is the last price of the
+previous UTC day, $L=-3$, $b=1.2$ and the window lasts 15 minutes. The main sample has
+8515 windows between January 2020 and November 2026 whose first price is within
+$1\%$ of the trigger. We chose this filter after seeing the data.
+Appendix~\ref{app:data} gives the sampling rules and results without the filter.
+
+Let $\hat\mu$ be the empirical law of the terminal price. Its mean is $1.1993$, with a
+95\% interval from $1.1980$ to $1.2006$. The bounds need the mean $b$, so we rescale
+$\hat\mu$ to it. This multiplies all terminal prices by about $1.0006$. The observed
+costs use the prices before this step. The law puts mass $0.022$ above $d$, so
+Theorem~\ref{th:constant} applies.
+
+\begin{table}[htbp]
+\caption{Mean cost in observed windows and upper bounds}
+\label{tab:market}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& Main & 95\% interval & All events & 2023 to 2026\\
+\midrule
+Events & 8515 & & 9141 & 3842\\
+Mean cost, one price per minute & 6.61 & 6.41 to 6.83 & 6.75 & 6.32\\
+Mean cost, one price per second & 8.33 & 8.10 to 8.62 & 8.61 & 8.09\\
+\midrule
+Plan of Theorem~\ref{th:constant}, 14 dates & 9.76 & 9.36 to 10.25 & 10.08 & 9.75\\
+Limit $F_\infty$ & 10.78 & 10.37 to 11.28 & 11.11 & 10.78\\
+Constant $\Gamma^2/2$ & 14.86 & 14.68 to 15.04 & 14.98 & 14.92\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Percentage points of pre-trigger wealth, with the terminal floor. The lower rows
+use the empirical terminal law of each sample. The intervals come from 200
+bootstrap samples of whole days, since many coins reach the trigger together. The
+main sample has 1920 days and 573 coins.
+\end{minipage}
+\end{table}
+
+With one price per minute the window has 14 interior dates. The mean cost is $6.61$
+percentage points of initial wealth. A martingale with the rescaled terminal law can
+reach at least $9.76$ points on 14 dates, by the explicit plan. The observed mean is
+$68\%$ of this value, with an interval from $65\%$ to $70\%$. The plan is feasible and
+$F_\infty$ is an upper bound, so the largest cost on 14 dates lies between them and the
+observed mean is between $61\%$ and $68\%$ of it. This range reflects that the
+largest cost is not computed exactly. It is not a confidence interval. With one
+price per second the mean cost is $8.33$ points, or $77\%$ of $F_\infty$, with an interval
+from $74\%$ to $80\%$.
+
+To first order the correction for the number of dates is $\Gamma^2/(2\cdot14)=1.06$
+points at one minute and $0.02$ points at one second. The explicit plan falls short
+of the limit by $1.03$ points at 14 dates.
+
+\begin{table}[htbp]
+\caption{Mean terminal price of windows that touch $d=4/3$}\label{tab:touches}
+\centering\small
+\begin{tabular*}{0.8\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Frequency & Windows & Mean & 95\% interval\\
+\midrule
+One minute & 357 & 1.3402 & 1.3265 to 1.3585\\
+One second & 454 & 1.3229 & 1.3111 to 1.3370\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{0.8\linewidth}\footnotesize
+Main sample, prices before rescaling, 10{,}000 bootstrap samples of whole days.
+\end{minipage}
+\end{table}
+
+A mean of $\hat\mu$ near $b$ does not show that the windows follow a martingale. Optional
+sampling at the first touch of $d$ also requires $\E[Z\mid M\ge d]\ge d$.
+Table~\ref{tab:touches} reports this mean. The estimate at one second is below $d$, and both
+intervals contain $d$. The data do not reject the condition, but they do not confirm
+it either. The intervals treat days as independent. We therefore read the comparison
+as a benchmark for the size of the cost and not as a test of the model.
+
+The law $\hat\mu$ is measured from past windows after the trigger. It is the
+conditional law that the model needs, but it is not a pricing measure, and the bound
+limits an average historical cost and not a price. Coin prices need not behave like the
+oil index, and no product with these terms on these coins is claimed to exist.

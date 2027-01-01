@@ -1,0 +1,25 @@
+\section{Data}\label{app:data}
+We take all pairs against USDT with an ASCII symbol and omit leveraged tokens.
+Delisted pairs are included. An event is the first second of a day between 1 January
+2020 and 30 November 2026 whose high is at least 20\% above the prior close. The
+turnover of the previous day must be at least ten million USDT. This gives 9141
+events. Closing prices of single seconds are divided by the price at the first
+second and multiplied by $b$, so every window starts at $b$ as in the model.
+
+In some events the price reached the trigger only within a second and was far from
+it at the end of that second. The main sample keeps the 8515 windows whose first
+price is within 1\% of the trigger. We chose this filter after seeing the data,
+and Table~\ref{tab:market} also reports all events.
+
+The list of pairs came from the exchange on 29 December 2026. It includes pairs that are no
+longer traded, but we cannot verify that it contains every pair that ever
+traded. The published table contains the 9141 events, and the published code repeats
+the download.
+
+The pooled sample contains windows with different volatility. A mixture of
+martingales that start at $b$ is again a martingale, so the bound for the pooled law is
+at least the average of the bounds for the groups in the pool, if each group has mean
+$b$. Bounds that condition on volatility could be closer to the observed cost.
+
+The cost depends more strongly on the frequency than the bound. It rises by $1.72$
+points from one price per minute to one per second, and to first order the bound rises by about one.

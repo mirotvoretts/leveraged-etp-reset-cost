@@ -1,59 +1,7 @@
-\section{Frequent observation}\label{sec:frequent}
-
-\subsection{The cost as a strip of one-touch claims}
-The curvature results above use one interior date. We now ask what remains
-when observations are frequent. Let $\mu$ be any integrable law on
-$(0,\infty)$ with mean $b$, $1<b<d$, and let $M=\max(S_0,\ldots,S_{k+1})$
-include the terminal price. For $m>b$ let $\tau_m$ be the first date with
-$S\ge m$. Write $C_+$ for the expected cost and
-\[
- \Lambda=\int \max\{0,-V(b,z)\}\,\mu(dz),
-\]
-which depends on the terminal law alone. In this section $H$ and $q$ are
-functions of a price level and replace the earlier meanings of these letters. The
-window is finite and includes its
-end, so every martingale below satisfies $S_t=\E[Z\mid\mathcal F_t]$. It is
-uniformly integrable, and optional sampling applies at every stopping time in
-the window, with discrete or continuous observation.
-
-\begin{proposition}[Strip identity]\label{prop:strip}
-Every martingale with $S_0=b$ and terminal law $\mu$ satisfies
-\begin{equation}\label{eq:strip}
- C_+=\Lambda+K\int_b^d\Bigl\{\Bigl(1-\frac1m\Bigr)\Pr(M\ge m)
- -\frac{\E[(S_{\tau_m}-m)\mathbf1_{\{M\ge m\}}]}{m^2}\Bigr\}\,dm .
-\end{equation}
-If paths are continuous and observed continuously, the last term is zero.
-The terminal law and the one-touch probabilities at all levels in $(b,d]$
-then determine the expected cost.
-\end{proposition}
-\begin{proof}
-For fixed $z$ we have $-\partial_xV(x,z)=K(1-z/x^2)$, and $V(d,z)=0$.
-For $M\ge Z$ this gives on each path
-\[
- V_+(b,Z)-V_+(M,Z)=\max\{0,-V(b,Z)\}
- +K\int_b^d\Bigl(1-\frac{Z}{m^2}\Bigr)\mathbf1_{\{M\ge m\}}\,dm .
-\]
-Indeed, if $M\ge d$ the integral is $V(b,Z)$. If $M<d$ then $Z<d$, both
-wealths are nonnegative and the integral is $V(b,Z)-V(M,Z)$. The event
-$\{M\ge m\}$ is known at $\tau_m$, so optional sampling replaces $Z$ by
-$S_{\tau_m}$ in the expectation. Split $S_{\tau_m}=m+(S_{\tau_m}-m)$.
-\end{proof}
-Payoffs of the maximum that are linear in the terminal price are classical
-candidates for such representations. See Hobson~\cite{hobson1998} for the lookback
-option. Equation~\eqref{eq:strip} applies this idea to the reset and keeps
-the overshoot of a discretely observed path, which drives the rate below.
-
-\begin{corollary}[Finitely many touch quotes]\label{co:strip}
-Let paths be continuous and observed continuously. Suppose the one-touch
-probabilities are known at the levels $b+j(d-b)/N$, $j=1,\ldots,N$, and equal $w$ at
-$d$. Then the terminal law and these quotes determine $C_+$
-up to an interval of length at most
-$K(1-1/d)(1-w)(d-b)/N$.
-\end{corollary}
-\begin{proof}
-The touch probability is nonincreasing in the level and at most one. Bound it
-on each cell by its two end values. The differences telescope.
-\end{proof}
+\section{Sharp asymptotics under discrete observation}\label{sec:frequent}
+This section asks how fast the largest expected cost approaches its limit when
+observations become frequent. The law $\mu$ is any integrable law on $(0,\infty)$ with
+mean $b$.
 
 \subsection{The rate in the number of dates}
 A quote $w$ is feasible if it satisfies the condition of Theorem~\ref{th:tail}. For
@@ -141,9 +89,8 @@ closes this gap to first order.
 
 Thus the touch quote has two different roles. The minimum
 in~\eqref{eq:minimumtail} is the same for every $k$ and increases with $w$.
-The maximum varies with $w$ by at most $K(d-b)/k$. The slopes and the strict
-concavity of Sections~\ref{sec:multi} and~\ref{sec:general} therefore matter
-only when observation is sparse. A quote at $d$ alone cannot lower this
+The maximum varies with $w$ by at most $K(d-b)/k$. The curvature described in
+Section~\ref{sec:few} therefore matters only when observation is sparse. A quote at $d$ alone cannot lower this
 upper bound by more than that amount. By Corollary~\ref{co:strip} quotes at
 intermediate levels can. Here a touch means a touch at an observation. This matters, as Proposition~\ref{prop:continuous} shows.
 
@@ -153,93 +100,6 @@ conditional law of each step in a Brownian motion by a stopping time that keeps
 the stopped motion uniformly integrable, and run it on a finite clock between the
 two times. Hence $F_k(w)$ is the same for continuous paths, as long as only the
 $k+2$ prices are observed.
-
-\begin{table}[htbp]
-\caption{Upper bound over all feasible touch quotes, middle mass 0.2}
-\label{tab:dates}
-\centering\small
-\begin{tabular*}{0.9\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
-\toprule
-Interior dates & Largest & Smallest & Range\\
-\midrule
-1 & 16.8019 & 15.4286 & 1.3734\\
-2 & 19.8354 & 19.7597 & 0.0757\\
-3 & 21.4514 & 21.4514 & 0.0000\\
-4 & 22.3482 & 22.3482 & 0.0000\\
-6 & 23.2657 & 23.2657 & 0.0000\\
-8 & 23.7314 & 23.7314 & 0.0000\\
-\midrule
-Limit & 25.2003 & 25.2003 & 0\\
-\bottomrule
-\end{tabular*}
-\par\smallskip
-\begin{minipage}{0.9\linewidth}\footnotesize
-Percentage points of pre-trigger wealth. The rows are record programs of
-Theorem~\ref{th:record} at six quotes on one grid of 24 equal steps in $[b,d]$
-plus a level $10^{-7}$ below $d$. They are lower estimates of $F_k(w)$.
-The limit is $F_\infty$.
-\end{minipage}
-\end{table}
-
-In Table~\ref{tab:dates} the range is already zero to the displayed precision
-at three dates, well before~\eqref{eq:frequent} would require it. For two
-terminal prices Corollary~\ref{co:flat} explains such behaviour. We do not
-have a corresponding criterion for general laws.
-
-\subsection{Continuous observation is different}
-The plans behind Theorem~\ref{th:frequent} wait just below the barrier and then
-jump across it from one observation to the next. A continuous path that is observed
-at all times cannot do this. Tsuzuki~\cite{tsuzuki2014} bounds one
-one-touch price given a second one for continuous martingales.
-Spoida~\cite{spoida2014} characterises the continuous models that match finitely many
-vanilla and barrier prices. See also Liu~\cite{liu2026}. The next estimate applies the first
-idea to our cost.
-
-\begin{proposition}[The quote binds under continuous observation]\label{prop:continuous}
-Let paths be continuous and observed continuously, with $\Pr(M\ge d)=w$. For
-$b<m\le d$ put
-\[
- U(m,w)=\min\Bigl\{H(m),\ \inf_{\kappa<m}
- \frac{\E[(Z-\kappa)^+\mathbf1_{\{Z<d\}}]+(d-\kappa)w}{m-\kappa}\Bigr\}.
-\]
-Then
-\[
- C_+\le\Lambda+K\int_b^d\Bigl(1-\frac1m\Bigr)U(m,w)\,dm .
-\]
-The right side is strictly below $F_\infty$ whenever $w<H(d)$.
-\end{proposition}
-\begin{proof}
-Let $B=\{m\le M<d\}$, so that $\Pr(M\ge m)=\Pr(B)+w$. Continuity gives
-$\E[Z\mathbf1_{\{M\ge m\}}]=m\Pr(M\ge m)$ and the same at $d$. Hence
-\[
- \E[(Z-\kappa)\mathbf1_B]=(m-\kappa)\Pr(M\ge m)-(d-\kappa)w .
-\]
-The left side is at most $\E[(Z-\kappa)^+\mathbf1_{\{Z<d\}}]$ because $Z<d$ on
-$B$. This proves $\Pr(M\ge m)\le U(m,w)$. Insert it into~\eqref{eq:strip}.
-For the last claim take $\kappa=d-\sqrt{d-m}$ and let $m\uparrow d$. The first
-part of the ratio tends to zero and the second to $w$, so
-$\limsup U(m,w)\le w<H(d)\le H(m)$ near $d$.
-\end{proof}
-
-For $t=0.2$ continuous observation of continuous paths allows quotes from $0.54$ to
-$H(d)\simeq0.5786$.
-Over this range the bound rises from $24.65$ to $25.20$ percentage points.
-A linear program gives feasible costs. Take levels $b=x_0<\cdots<x_n=d$ and let
-$e_{iz}\ge0$ be the mass that reaches $x_i$ but not $x_{i+1}$ and ends at
-$z\le x_i$. At $i=n$ any $z$ is allowed. Require
-\[
- \sum_ie_{iz}=\mu(\{z\}),\qquad
- \sum_{j\ge i}\sum_z(z-x_i)\,e_{jz}=0\quad(0\le i\le n),\qquad
- \sum_ze_{nz}=w .
-\]
-The second condition says that paths at $x_i$ have mean $x_i$. A continuous
-martingale that moves from level to level or leaves for its final price realises
-every such mass. Its cost is at least $\sum_{i,z}e_{iz}c(x_i,z)$, with $c$ as in
-Section~\ref{sec:multi}. The largest value is $0.05$ below the bound on 240 equal
-steps and $0.20$ below it on 60. This suggests that the
-bound is sharp, which we have not proved. The order of limits is thus
-essential. Many observations at discrete dates leave the upper bound free of the quote in the
-limit. Observation of a continuous path at all times does not.
 
 \subsection{The sharp constant}
 Suppose now that $\mu$ puts positive mass strictly above $d$ and put
@@ -365,8 +225,8 @@ at most $q(d-)-q(d-2\delta)$. This proves the lemma.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{th:constant}]
-\emph{Attainment.} Choose $x_0=b<\cdots<x_k=d$ with
-$\int_{x_{i-1}}^{x_i}\sqrt{\gamma H}=\Gamma/k$. Since $\gamma H$ is bounded below, the steps are at
+\emph{Attainment.} Choose $x_0=b<\cdots<x_k=d$ such that the integral of $\sqrt{\gamma H}$ over every
+$[x_{i-1},x_i]$ equals $\Gamma/k$. Since $\gamma H$ is bounded below, the steps are at
 most $C/k$. Use the construction of
 Theorem~\ref{th:frequent}, but on tails stop $N$ at $d-\varepsilon$ in place of
 $x_k$, with $0<\varepsilon<d-x_{k-1}$. The terminal law is still $\mu$. Tails now hit only if $Z\ge d$, and heads
@@ -451,10 +311,6 @@ $[x,1]$, and the records $x^{1-j/n}$ attain the bound. For the payoff $M$ in pla
 the reset cost the deficit is $\int(H-P)$, so $\gamma$ becomes $1/(m-q)=1/m$. Then
 $\Gamma=\int_x^1\sqrt x\,m^{-1}dm$ and $\Gamma^2/2=x(\log x)^2/2$, as in their bound.
 
-For $t=0.2$ the constant is $0.11973$ in units of initial wealth. The explicit
-levels give $k\{F_\infty-C_+\}=0.11402$, $0.11802$ and $0.11963$ at $k=4,16,256$.
-The approximation $F_\infty-\Gamma^2/(2k)$ is already close for few dates. It
-gives $23.205$ and $23.704$ percentage points at $k=6$ and $k=8$, against
-$23.266$ and $23.731$ in Table~\ref{tab:dates}.
-By Lemma~\ref{le:survival} a plan cannot save
-observations for the paths that will survive longest.
+By Lemma~\ref{le:survival} a plan cannot save observations for the paths that will
+survive longest. Section~\ref{sec:numerics} shows how close the first-order
+approximation is for few dates.

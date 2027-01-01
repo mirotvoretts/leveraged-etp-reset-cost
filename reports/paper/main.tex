@@ -12,7 +12,7 @@
 \newcommand{\WTApril}{\href{https://www.wisdomtree.eu/-/media/eu-media-files/other-documents/faq/3ois_website-statement_restrike-methodology.pdf?hash=AC0127D11709CE4C8A9A9AE3052952E7\&sc_lang=en-ch}{April event report}}
 \headers{Intraday resets in leveraged products}{Ilya Panov}
 \title{The Cost of the Worst Price: Intraday Resets in Leveraged
-Exchange-Traded Products\thanks{Working draft, 29 December 2026.}}
+Exchange-Traded Products\thanks{Working draft, 2 January 2027.}}
 \author{Ilya Panov}
 \hypersetup{pdfauthor={Ilya Panov},pdftitle={The Cost of the Worst Price:
 Intraday Resets in Leveraged Exchange-Traded Products}}
@@ -23,16 +23,18 @@ Some leveraged exchange-traded products reset their exposure during the day at
 the worst index level seen in a short window. We measure the cost of this rule
 against an immediate reset and ask how large it can be when only the
 distribution of the index at the end of the window is known. For an inverse
-product observed at $k$ dates before the end of the window, the largest
-expected cost falls short of its limit by an amount of exact order $1/k$. For
-every terminal law with mass above the wipeout level we find the constant, $\Gamma^2/2$, and the observation levels that attain it. The integral
-$\Gamma$ is explicit in the terminal law and the leverage. The probability of a
-total loss does not change this constant. It can lower the bound
-when continuous paths are observed at all times. For a small number of dates we give sharp
-bounds that use this probability, an exact criterion for their curvature and
-linear programs that compute or enclose them.
-In 8515 windows of coin prices the mean cost of a hypothetical product with
-these terms lies between 61\% and 68\% of the worst case at one observation per minute.
+product observed at $k$ dates before the end of the window, and for every terminal
+law with mass above the wipeout level, the largest expected cost falls short of its
+limit by $\Gamma^2/(2k)$ to first order. The integral $\Gamma$ is explicit in the
+terminal law and the leverage. The constant does not depend on the probability of a
+total loss, and the convergence is uniform in it. We give observation levels that
+attain the constant and a matching estimate for every admissible martingale. If a
+continuous path is observed at all times, the probability of a total loss can lower the
+bound. For one observation and a law with one price above the wipeout level and all others below
+the trigger, we give the exact upper bound, a criterion for its curvature and the
+optimal rate of a price grid. In 8515 windows of coin prices the mean cost of a
+hypothetical product with these terms lies between 61\% and 68\% of the worst case
+at one observation per minute.
 \end{abstract}
 \begin{keywords}
 leveraged exchange-traded products, martingale optimal transport, robust bounds,
@@ -42,14 +44,19 @@ running maximum, discrete monitoring, one-touch options
 91G20, 60G42, 60G44, 49Q22, 90C05
 \end{MSCcodes}
 \input{introduction}
-\input{framework}
-\input{bounds}
-\input{extension}
-\input{general}
+\input{model}
 \input{frequent}
-\input{market}
+\input{continuous}
+\input{few}
+\input{numerics}
 \input{conclusion}
 \input{disclosure}
+\appendix
+\input{app_diffusion}
+\input{app_binary}
+\input{app_onedate}
+\input{app_programs}
+\input{app_data}
 \bibliographystyle{siamplain}
 \bibliography{references}
 \end{document}

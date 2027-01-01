@@ -1,0 +1,46 @@
+\section{Continuous observation and touch quotes}\label{sec:continuous}
+The plans behind Theorem~\ref{th:frequent} wait just below the barrier and then
+jump across it from one observation to the next. A continuous path that is observed
+at all times cannot do this. Tsuzuki~\cite{tsuzuki2014} bounds one
+one-touch price given a second one for continuous martingales.
+Spoida~\cite{spoida2014} characterises the continuous models that match finitely many
+vanilla and barrier prices. See also Liu~\cite{liu2026}. The next estimate applies the first
+idea to our cost.
+
+\begin{proposition}[The quote binds under continuous observation]\label{prop:continuous}
+Let paths be continuous and observed continuously, with $\Pr(M\ge d)=w$. For
+$b<m\le d$ put
+\[
+ U(m,w)=\min\Bigl\{H(m),\ \inf_{\kappa<m}
+ \frac{\E[(Z-\kappa)^+\mathbf1_{\{Z<d\}}]+(d-\kappa)w}{m-\kappa}\Bigr\}.
+\]
+Then
+\[
+ C_+\le\Lambda+K\int_b^d\Bigl(1-\frac1m\Bigr)U(m,w)\,dm .
+\]
+The right side is strictly below $F_\infty$ whenever $w<H(d)$.
+\end{proposition}
+\begin{proof}
+Let $B=\{m\le M<d\}$, so that $\Pr(M\ge m)=\Pr(B)+w$. Continuity gives
+$\E[Z\mathbf1_{\{M\ge m\}}]=m\Pr(M\ge m)$ and the same at $d$. Hence
+\[
+ \E[(Z-\kappa)\mathbf1_B]=(m-\kappa)\Pr(M\ge m)-(d-\kappa)w .
+\]
+The left side is at most $\E[(Z-\kappa)^+\mathbf1_{\{Z<d\}}]$ because $Z<d$ on
+$B$. This proves $\Pr(M\ge m)\le U(m,w)$. Insert it into~\eqref{eq:strip}.
+For the last claim take $\kappa=d-\sqrt{d-m}$ and let $m\uparrow d$. The first
+part of the ratio tends to zero and the second to $w$, so
+$\limsup U(m,w)\le w<H(d)\le H(m)$ near $d$.
+\end{proof}
+
+As an example take $L=-3$, $b=1.2$ and a law on $\{1,1.1,1.4\}$ with mass $0.2$ at
+$1.1$. Continuous observation of continuous paths allows quotes from $0.54$ to
+$H(d)\simeq0.5786$. Over this range the bound rises from $24.65$ to $25.20$
+percentage points. A linear program in Appendix~\ref{app:programs} gives feasible
+costs. They lie at most $0.21$ percentage points below the bound on 60 equal
+steps and $0.05$ below it on 240, so the distance is close to inversely proportional to the
+number of steps. This suggests that the bound is sharp, which we have not proved.
+
+The order of limits is thus essential. Many observations at discrete dates leave the
+upper bound free of the quote in the limit. Observation of a continuous path at all
+times does not.

@@ -1,8 +1,9 @@
-\section{What a wipeout probability identifies}\label{sec:bounds}
+\section{Two terminal prices}\label{app:binary}
+The letters $H_k$, $q$, $A$, $B$ and $D$ defined in this appendix are used only here.
 
 \subsection{Information and payoff}
 Consider a fixed set of dates after the trigger. There are $k\ge1$
-interior observations and one final observation. We now allow any
+interior observations and one final observation. We allow any
 discrete martingale $(S_i)_{i=0}^{k+1}$ starting at $S_0=b$ with
 $Z=S_{k+1}\in\{\ell,u\}$, where
 \[
@@ -14,7 +15,7 @@ as in Proposition~\ref{prop:floor}. The second factor in
 when $M\ge d$. We fix $w=\Pr(M\ge d)$ under the same martingale
 measure as the terminal probabilities. A one-touch claim paying one
 at the end on this event would have value $w$ at zero interest.
-This input is hypothetical. The two disclosures do not estimate it.
+This input is hypothetical. The two disclosures in the introduction do not estimate it.
 
 The problem relates to bounds on the expected maximum of a bounded
 martingale~\cite{hill1983} and to the possible joint laws of a
@@ -286,10 +287,6 @@ maximisations for one, two and three interior dates. In 30 cases (two terminal l
 counts and five equally spaced quotes per case pair), both bounds
 agreed within $10^{-12}$ units of wealth. This is a finite check.
 
-\subsection{Limits of the result}
-The change of measure works because a binary terminal law makes the
-conditional probability of the high state affine in the index.
-For three terminal states the conditional mean no longer determines
-all such probabilities. The argument does not establish an affine
-frontier in that case. These synthetic bounds should not be read as
-estimates for either 2020 event.
+The change of measure works because a binary terminal law makes the conditional
+probability of the high state affine in the index. With three terminal states the
+conditional mean no longer determines all such probabilities.
