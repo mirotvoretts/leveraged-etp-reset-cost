@@ -1,4 +1,4 @@
-"""Exact rational checks for both inequalities in Proposition 4.2."""
+"""Exact rational checks for both inequalities in Proposition C.3."""
 
 from fractions import Fraction as Q
 from typing import Final

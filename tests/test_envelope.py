@@ -57,7 +57,7 @@ class EnvelopeTest(unittest.TestCase):
     """Compares formulas with linear programs and earlier special cases."""
 
     def test_family(self) -> None:
-        """Recovers Theorem 4.4 and its curvature window."""
+        """Recovers Theorem C.5 and its curvature window."""
         for mass in (0.1, 0.2, 0.35):
             law: records.Law = records.family_law(mass)
             for part in (0.0, 0.3, 0.6, 1.0):

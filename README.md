@@ -72,22 +72,16 @@ See the notebooks on [the diffusion benchmark](notebooks/01-monitoring-cost-ipan
 
 ## Main Results
 
-- **Theorem 4.1:** a sharp minimum under any positive integrable terminal law of the specified mean, with at least one interior observation.
-- **Proposition 4.2 and Theorem 4.3:** linear interpolation fails for both bounds. An exact upper formula is given for the same example.
-- **Theorem 4.4:** a classification of when the one-date upper bound contains a strictly concave segment. With middle mass 0.2 this occurs between approximately 49.03 and 52.10 percent hit probability.
-- **Theorem 4.5:** a reduction of the finite grid problem to record flows. No fixed finite grid can reproduce every quote on a strictly concave segment.
-- **Theorem 4.6:** a bracket for the unrestricted maximum or supremum that preserves the hit probability in the mathematical program.
+- **Theorem 3.2:** for every terminal law with mass above the wipeout level, the largest expected cost with k observation dates is below its limit by Gamma^2 / (2k) to first order. Gamma is an explicit integral. The convergence is uniform over all feasible wipeout probabilities, and explicit observation levels attain the constant.
+- **Theorem 3.1:** bounds of order 1/k for the gap at every k. If only the prices at the dates are observed, the limit does not depend on the wipeout probability.
+- **Proposition 4.1:** if a continuous path is observed at all times, the wipeout probability still lowers the upper bound.
+- **Theorem 2.3 and Proposition 2.4:** a sharp minimum under any integrable terminal law, and the cost as a strip of one-touch probabilities minus an overshoot term.
+- **Theorem 5.2 and Corollary 5.3:** the upper bound for one interior date, any inverse leverage and any number of terminal prices below the trigger, with one price above the barrier. An exact criterion for strict concavity.
+- **Theorem 5.4 and Corollary 5.5:** the error of a fixed price grid for one date is of order N^-2, and this order is optimal. A grid of observed prices needs one extra level just below the barrier.
+- **Section 6.2:** in 8515 windows of coin prices the mean cost of a hypothetical product with these terms is between 61 and 68 percent of the worst case at one observation per minute.
+- **Appendices:** a diffusion benchmark (A), two terminal prices (B), proofs and a rational counterexample for three prices (C), linear programs on record flows (D) and the data (E).
 
-- **Theorem 5.4 and Corollary 5.5:** the one-date upper bound for any inverse leverage and any number of terminal prices below the trigger, with one price above the barrier. A criterion for strict concavity, and an explicit window for three prices.
-- **Theorem 5.6:** a fixed price grid for one date has error of order N^-2, and this order is optimal.
-- **Proposition 6.1:** the expected cost equals a strip of one-touch probabilities minus an overshoot term.
-- **Theorem 6.3:** the gap between the upper bound with k dates and its limit has exact order 1/k. If prices may jump between observations, the limit does not depend on the hit probability, so the curvature above matters only when observation is sparse.
-- **Proposition 6.4:** for continuous paths the hit probability still lowers the upper bound.
-- **Theorem 6.5:** the sharp constant of that rate for every terminal law with mass above the wipeout level, with record levels that attain it.
-
-- **Section 7:** in 8515 windows of coin prices the mean cost of a hypothetical product with these terms is between 61 and 68 percent of the worst case at one observation per minute.
-
-All inputs of Sections 4 to 6 are synthetic. Section 7 uses public spot prices from Binance. The results are conditional bounds under a single reset with a terminal floor. They do not measure option prices or issuer costs.
+All inputs except those of Section 6.2 and Table 1 are synthetic. Section 6.2 uses public spot prices from Binance. The results are conditional bounds under a single reset with a terminal floor. They do not measure option prices or issuer costs.
 
 ## Reproducing the Results
 
@@ -98,27 +92,27 @@ python -m unittest discover -s tests
 jupyter lab notebooks
 ```
 
-Restart and run all cells. Each notebook rewrites its files in `reports/tables` and `reports/figures`. No downloads are needed after installation. To rebuild the event table of Section 7 from public prices, delete `data/raw` and run `python -m etp_reset.market`, which takes about 20 minutes. Sections 3 to 6 are deterministic. The simulations for Sections 1 and 2 and the bootstrap of Section 7 use `RANDOM_SEED = 20261225`.
+Restart and run all cells. Each notebook rewrites its files in `reports/tables` and `reports/figures`. No downloads are needed after installation. To rebuild the event table of Section 6.2 from public prices, delete `data/raw` and run `python -m etp_reset.market`, which takes about 20 minutes. The other notebooks are deterministic. The simulation in Appendix A and the bootstrap of Section 6.2 use `RANDOM_SEED = 20261225`.
 
 | Notebook | Paper | Module |
 |---|---|---|
-| [`01-monitoring-cost`](notebooks/01-monitoring-cost-ipanov-27_12_2026.ipynb) | Sections 1 and 2 | `restrike.py` |
-| [`02-binary-bounds`](notebooks/02-binary-bounds-ipanov-27_12_2026.ipynb) | Section 3 | `frontier.py` |
-| [`03-terminal-laws`](notebooks/03-terminal-laws-ipanov-27_12_2026.ipynb) | Section 4 | `records.py`, `certificate.py` |
-| [`04-date-limit`](notebooks/04-date-limit-ipanov-27_12_2026.ipynb) | Section 6 | `envelope.py` |
-| [`05-market-windows`](notebooks/05-market-windows-ipanov-29_12_2026.ipynb) | Section 7 | `market.py`, `envelope.py` |
+| [`01-monitoring-cost`](notebooks/01-monitoring-cost-ipanov-27_12_2026.ipynb) | Section 1, Appendix A | `restrike.py` |
+| [`02-binary-bounds`](notebooks/02-binary-bounds-ipanov-27_12_2026.ipynb) | Appendix B | `frontier.py` |
+| [`03-terminal-laws`](notebooks/03-terminal-laws-ipanov-27_12_2026.ipynb) | Section 2.3, Appendices C and D | `records.py`, `certificate.py` |
+| [`04-date-limit`](notebooks/04-date-limit-ipanov-27_12_2026.ipynb) | Sections 3, 4 and 6.1 | `envelope.py` |
+| [`05-market-windows`](notebooks/05-market-windows-ipanov-29_12_2026.ipynb) | Section 6.2 | `market.py`, `envelope.py` |
 
-### Section 4 outputs
+### Outputs for the three-price example
 
 | File | Interpretation |
 |---|---|
 | `tail_minimum.csv`, `sharp_three.csv` | Exact formulas evaluated numerically for middle mass 0.1. |
-| `record_gap.png` | Chord comparison and a rational witness for Proposition 4.2. |
+| `record_gap.png` | Chord comparison and a rational witness for Proposition C.3. |
 | `family_audit.csv` | 77 one-date full path checks with quote-dependent split levels. |
 | `curvature.csv`, `curvature.png` | Exact formula evaluated at 401 quotes for middle mass 0.2. The plotted slope uses finite differences. |
 | `record_audit.csv` | 45 fixed-grid checks of both extrema using two constraint systems and one solver. |
 | `record_bins.csv` | Lower and upper scores for the unrestricted supremum at several resolutions. |
-| `bracket_check.csv` | One-date comparison to Theorem 4.3. |
+| `bracket_check.csv` | One-date comparison to Theorem C.4. |
 
 The suffix `_pp` means percentage points. Other costs use fractions of initial wealth. The full path and bin programs use dense matrices for small validation cases. The bin error bound is independent of the number of dates, but the history count can grow combinatorially. Solver tolerances apply. The rational witness uses no linear programming.
 

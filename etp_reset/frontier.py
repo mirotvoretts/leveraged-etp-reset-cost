@@ -95,7 +95,7 @@ def log_slope(market: Market, level: float) -> float:
 
 
 def threshold(market: Market) -> float:
-    """Returns the critical high terminal price in Corollary 3.2."""
+    """Returns the critical high terminal price in Corollary B.2."""
     return market.barrier + 1.0 / log_slope(market, market.barrier)
 
 

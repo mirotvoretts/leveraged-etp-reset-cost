@@ -200,7 +200,7 @@ def path_bounds(law: Law, levels: Levels, dates: int, quote: float) -> Range:
 
 
 def record_bounds(law: Law, levels: Levels, dates: int, quote: float) -> Range:
-    """Solves the exact program on a finite price set from Theorem 4.5."""
+    """Solves the exact program on a finite price set from Theorem D.1."""
     check_set(law, levels, dates)
     program: Program = Program(law, quote)
     sources: dict[Node, Row] = {(0, law.start): program.equation(1.0)}
@@ -251,7 +251,7 @@ def bin_histories(size: int, dates: int) -> list[History]:
 
 
 def bin_bounds(law: Law, dates: int, quote: float, size: int) -> Range:
-    """Encloses only the unrestricted supremum, using Theorem 4.6."""
+    """Encloses only the unrestricted supremum, using Theorem D.2."""
     program: Program = Program(law, quote)
     edges: Vector = np.linspace(law.start, law.barrier, size + 1)
     histories: list[History] = bin_histories(size, dates)
@@ -282,7 +282,7 @@ def bin_bounds(law: Law, dates: int, quote: float, size: int) -> Range:
 
 
 def resource_ratio(end: float, level: float) -> float:
-    """Returns units of high mass per unit of lower mass in Theorem 4.3."""
+    """Returns units of high mass per unit of lower mass in Theorem C.4."""
     return (level - end) / (1.4 - level)
 
 
@@ -317,7 +317,7 @@ def split_level(end: float, rate: float | None = None) -> float:
 
 
 def upper_example(quote: float) -> float:
-    """Evaluates only the three-state, one-date upper formula of Theorem 4.3."""
+    """Evaluates only the three-state, one-date upper formula of Theorem C.4."""
     if not 0.475 <= quote <= 0.6:
         raise ValueError("The quote is infeasible for this example.")
 
@@ -348,7 +348,7 @@ def family_limit(mass: float) -> float:
 
 
 def residual_value(high: float, middle: float) -> float:
-    """Prices the unused upper mass by the three branches of Theorem 4.4."""
+    """Prices the unused upper mass by the three branches of Theorem C.5."""
     rate: float = marginal_value(1.0, split_level(1.0))
     left: float = split_level(1.1)
     right: float = split_level(1.1, rate)
