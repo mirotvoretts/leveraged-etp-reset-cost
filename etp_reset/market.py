@@ -190,9 +190,11 @@ def saved_candidates() -> list[Candidate]:
         frame: pd.DataFrame = pd.read_csv(path)
         return [Candidate(*row) for row in frame.itertuples(index=False)]
 
+    names: list[str] = symbols()
+    pd.Series(names, name="symbol").to_csv(RAW_DIR / "symbols.csv", index=False)
     with concurrent.futures.ThreadPoolExecutor(WORKERS) as pool:
         found: list[Candidate] = [
-            item for group in pool.map(candidates, symbols()) for item in group
+            item for group in pool.map(candidates, names) for item in group
         ]
     pd.DataFrame(found).to_csv(path, index=False)
     return found
