@@ -1,12 +1,14 @@
-# The Cost of the Worst Price
+# Sharp Asymptotics for Discretely Monitored Martingale Maxima
 
-**Intraday resets in leveraged exchange-traded products**
+**With applications to leveraged products**
 
 [[`Paper`](reports/paper/main.tex)] [[`Notebooks`](notebooks)] [[`Figures`](reports/figures)] [[`Tables`](reports/tables)] [[`BibTeX`](#citing-this-work)]
 
-![Sharp upper cost bound and its slope](reports/figures/curvature.png?raw=true)
+![Scaled gap between the cost of the explicit observation levels and its limit](reports/figures/date_constant.png?raw=true)
 
-A leveraged product that resets during the trading day can set its new reference at the **worst price** of an observation window. This project measures what that rule costs the holder compared with an immediate reset at the trigger. It gives sharp bounds on the expected cost when only the terminal price distribution and the probability of a total loss are known. Prices in between only have to form a martingale. The plot shows the upper bound for one three-price family: the shaded interval is where it is strictly concave.
+How much can the observed maximum of a martingale cost when only its terminal law is known and prices are seen at k dates? The question comes from leveraged products that reset during the trading day at the worst price of an observation window. This project compares that rule with an immediate reset at the trigger. For every terminal law with mass above the wipeout level, the largest expected cost lies below its limit by Gamma^2 / (2k) to first order, where Gamma is an explicit integral, and the probability of a total loss does not change this constant. The plot shows the scaled gap for the explicit observation levels and the constant as a dashed line.
+
+With a single interior date the probability of a total loss does matter. The figures below show the bounds for two and three terminal prices.
 
 <p float="left">
   <img src="reports/figures/frontier.png?raw=true" width="49%" />
@@ -125,10 +127,10 @@ The code is licensed under the [MIT license](LICENSE). The paper in `reports/pap
 If you use this work in your research, please use the following BibTeX entry.
 
 ```
-@unpublished{panov2026worstprice,
-  title={The Cost of the Worst Price: Intraday Resets in Leveraged Exchange-Traded Products},
+@unpublished{panov2027sharp,
+  title={Sharp Asymptotics for Discretely Monitored Martingale Maxima with Applications to Leveraged Products},
   author={Panov, Ilya},
   note={Working draft},
-  year={2026}
+  year={2027}
 }
 ```
